@@ -1,0 +1,27 @@
+## Translation Setup Instructions
+
+1. **Create .arb Files**:
+   - Create a `.arb` file for each language inside the `lib/l10n/` directory.
+   - Example: `intl_en.arb` (for English) and `intl_ar.arb` (for Arabic).
+   - Each file should contain translation keys and their corresponding values.
+
+2. **Generate Dart Translation Files**:
+   - After adding your `.arb` files, open the terminal in the project root.
+   - Run the following command to generate the Dart translation file:
+     ```bash
+     flutter pub run intl_utils:generate
+     ```
+
+3. **Use Translations in the App**:
+   - Use `Intl.message()` to access your translations in the UI:
+     ```dart
+     Text(Intl.message('Welcome', name: 'title'))
+     ```
+
+4. **Change Language at Runtime**:
+   - To switch the language dynamically, call the `setLocale` method:
+     ```dart
+     MyApp.setLocale(context, Locale('ar'));
+     ```
+
+Make sure all keys match across all languages, and don't forget to update `pubspec.yaml` to ensure proper localization support.

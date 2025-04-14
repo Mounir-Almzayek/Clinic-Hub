@@ -1,0 +1,197 @@
+---------------------States-----------------------
+
+abstract class ExampleState {}
+
+/// الحالة الابتدائية قبل تنفيذ أي عملية
+class ExampleInitial extends ExampleState {}
+
+/// الحالة عند بدء تحميل البيانات
+class ExampleLoading extends ExampleState {}
+
+/// الحالة بعد تحميل البيانات بنجاح
+class ExampleLoaded extends ExampleState {
+  final String data;
+  ExampleLoaded(this.data);
+}
+
+/// الحالة عند حدوث خطأ أثناء تحميل البيانات
+class ExampleError extends ExampleState {
+  final String message;
+  ExampleError(this.message);
+}
+
+/// الحالة عند إلغاء الطلب من قبل المستخدم
+class ExampleCancelled extends ExampleState {}
+
+---------------------Events-----------------------
+
+abstract class ExampleEvent {}
+
+/// حدث لتحميل البيانات مع إمكانية تمرير callbacks
+// هي الكول باكات هون هي التحديثات يلي بدنا ياها تطرأ على ال ui متل ظهور اشعار صغير من فوق او هيك شي
+class LoadExampleData extends ExampleEvent {
+  final void Function()? onDone; // يستدعى عند النجاح أو الإلغاء
+  final void Function(Object error)? onError; // يستدعى عند حدوث خطأ
+
+  LoadExampleData({this.onDone, this.onError});
+}
+
+/// حدث لإلغاء تحميل البيانات
+class CancelExampleRequest extends ExampleEvent {}
+
+---------------------Bloc-----------------------
+
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:async/async.dart';
+import 'package:dio/dio.dart';
+
+class ExampleBloc extends Bloc<ExampleEvent, ExampleState> {
+  ExampleBloc() : super(ExampleInitial()) {
+    // ربط الأحداث بالدوال الخاصة بها
+    on<LoadExampleData>(_onLoadData);
+    on<CancelExampleRequest>(_onCancel);
+  }
+
+  // كائن مسؤول عن تنفيذ المهمة بشكل مرن مع إمكانية الإلغاء وإعادة المحاولة
+  // السترينغ هون بين هدول القوسين <> هنن الموديل يلي عم يرجعلي من الريبوزتري
+  final AsyncRunner<String> _runner = AsyncRunner<String>(
+    multipleCallsBehavior: MultipleCallsBehavior.abortOld, // يلغي الطلب القديم إذا جاء طلب جديد
+    maxRetryAttempts: 2, // عدد المحاولات في حال الفشل
+    retryDelay: const Duration(seconds: 1), // المدة بين المحاولات
+    useExponentialBackoff: true, // مضاعفة الوقت بين المحاولات
+    timeout: const Duration(seconds: 10), // المهلة الزمنية للطلب الواحد
+  );
+
+  // عند استدعاء حدث التحميل
+  Future<void> _onLoadData(LoadExampleData event, Emitter<ExampleState> emit) async {
+    await _runner.run(
+      task: (cancelToken) {
+        // استدعاء البيانات من الريبو وتمرير cancelToken لـ Dio
+        return repository.fetchExampleData(cancelToken);
+      },
+      onStart: () {
+        emit(ExampleLoading()); // بدء التحميل
+      },
+      onSuccess: (data) {
+        event.onDone?.call(); // استدعاء كولباك النجاح إن وجد
+        emit(ExampleLoaded(data)); // تحميل ناجح
+      },
+      onError: (error) {
+        event.onError?.call(error); // استدعاء كولباك الخطأ إن وجد
+        emit(ExampleError(error.toString())); // حدوث خطأ
+      },
+      onCancel: () {
+        emit(ExampleCancelled()); // تم الإلغاء
+      },
+    );
+  }
+
+  // عند استدعاء حدث الإلغاء
+  Future<void> _onCancel(CancelExampleRequest event, Emitter<ExampleState> emit) async {
+    _runner.cancel(onCancel: () => emit(ExampleCancelled())); // إلغاء المهمة الجارية
+  }
+}
+
+---------------------Example----------------------
+
+ElevatedButton(
+  onPressed: () {
+    context.read<ExampleBloc>().add(
+      LoadExampleData(
+        onDone: () {
+          // مثلاً تخفي اللودينغ أو تعرض SnackBar
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(content: Text("تم بنجاح أو تم الإلغاء")),
+          );
+        },
+        onError: (error) {
+          // تعرض خطأ أو تفتح دايلوج
+          showDialog(
+            context: context,
+            builder: (_) => AlertDialog(
+              title: Text("خطأ"),
+              content: Text(error.toString()),
+            ),
+          );
+        },
+      ),
+    );
+  },
+  child: Text("تحميل البيانات"),
+),
+
+--------------------------------------------------
+
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'example_bloc.dart'; // استبدلها بمسار ملف البلوك إذا كان مختلف
+
+class ExampleScreen extends StatelessWidget {
+  const ExampleScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: const Text("مثال تحميل بيانات")),
+      body: BlocBuilder<ExampleBloc, ExampleState>(
+        builder: (context, state) {
+          if (state is ExampleLoading) {
+            return const Center(child: CircularProgressIndicator());
+          }
+
+          if (state is ExampleLoaded) {
+            return Center(
+              child: Text(
+                state.data,
+                style: const TextStyle(fontSize: 20),
+              ),
+            );
+          }
+
+          if (state is ExampleError) {
+            return Center(
+              child: Text(
+                "حدث خطأ: ${state.message}",
+                style: const TextStyle(color: Colors.red),
+              ),
+            );
+          }
+
+          if (state is ExampleCancelled) {
+            return const Center(
+              child: Text(
+                "تم إلغاء العملية",
+                style: TextStyle(color: Colors.orange),
+              ),
+            );
+          }
+
+          // الحالة الابتدائية
+          return Center(
+            child: ElevatedButton(
+              onPressed: () {
+                context.read<ExampleBloc>().add(
+                  LoadExampleData(
+                    onDone: () {
+                      print("تم بنجاح أو تم الإلغاء");
+                    },
+                    onError: (error) {
+                      print("حصل خطأ: $error");
+                    },
+                  ),
+                );
+              },
+              child: const Text("تحميل البيانات"),
+            ),
+          );
+        },
+      ),
+      floatingActionButton: FloatingActionButton(
+        onPressed: () {
+          context.read<ExampleBloc>().add(CancelExampleRequest());
+        },
+        child: const Icon(Icons.cancel),
+      ),
+    );
+  }
+}

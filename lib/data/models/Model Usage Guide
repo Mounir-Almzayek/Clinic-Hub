@@ -1,0 +1,46 @@
+📘 Quick Guide: Using QuickType to Generate Dart Models from JSON
+🎯 Goal:
+Convert any JSON (from an API or Postman) into a Dart model quickly and easily.
+
+🪜 Steps:
+1. Open QuickType:
+Direct link:
+🔗 https://app.quicktype.io/
+
+2. On the left side:
+Paste the JSON you want to convert into a model.
+
+Example:
+{
+  "name": "Cairo",
+  "main": {
+    "temp": 22.5,
+    "humidity": 60
+  },
+  "weather": [
+    {
+      "main": "Clear",
+      "description": "clear sky"
+    }
+  ],
+  "wind": {
+    "speed": 3.2
+  }
+}
+
+3. On the right side:
+From the dropdown menu at the top, change the language to: ✅ Dart
+
+Make sure the following option is enabled:
+
+✅ Null Safety (important for Flutter)
+
+4. Rename the main class (optional):
+You’ll see a default class name like Welcome.
+
+Rename it to something meaningful like UserModel.
+
+5. Copy the code:
+Copy the generated code from the right side.
+
+Paste it into a new Dart file inside your models/ folder.

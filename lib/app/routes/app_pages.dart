@@ -1,0 +1,80 @@
+import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
+import 'app_routes.dart';
+
+final GoRouter appRouter = GoRouter(
+  initialLocation: Routes.splashPath,
+  routes: [
+    // GoRoute(
+    //   path: Routes.splashPath,
+    //   name: Routes.splash,
+    //   builder: (context, state) {
+    //
+    //     final extraData = state.extra;
+    //     final queryParams = state.uri.queryParameters;
+    //     final params = state.pathParameters;
+    //
+    //     return SplashScreen(extraData: extraData, queryParams: queryParams);
+    //   },
+    // ),
+
+    // GoRoute(
+    //   path: Routes.loginPath,
+    //   name: Routes.login,
+    //   builder: (context, state) {
+    //     final params = state.pathParameters;
+    //     return LoginScreen(params: params);
+    //   },
+    // ),
+    //
+    // GoRoute(
+    //   path: Routes.verifyPath,
+    //   name: Routes.verify,
+    //   builder: (context, state) {
+    //     final extraData = state.extra;
+    //     return VerifyScreen(extraData: extraData);
+    //   },
+    // ),
+    //
+    // GoRoute(
+    //   path: Routes.requireDataPath,
+    //   name: Routes.requireData,
+    //   builder: (context, state) {
+    //     final queryParams = state.uri.queryParameters;
+    //     return RequireDataScreen(queryParams: queryParams);
+    //   },
+    // ),
+  ],
+);
+
+/// 🚀 Navigates to a new route and REPLACES the current route.
+///    This means the current page is removed from the navigation stack.
+// context.go('/home');
+
+/// ➕ Navigates to a new route and ADDS it to the navigation stack.
+///    This allows the user to press "Back" to return to the previous page.
+// context.push('/details');
+
+/// ✉️ Passes custom data (object or string) to the next screen using `extra`.
+///    You can receive it in the destination page using `state.extra`.
+// context.push('/details', extra: 'Hello from Home!');
+
+/// 🔙 Pops the current route off the stack.
+///    Used for going back programmatically (like Navigator.pop).
+// context.pop();
+
+/// 🧭 Navigates to a named route and REPLACES the current one.
+///    You can pass dynamic parameters using `params`.
+// context.goNamed('userProfile', params: {'id': '123'});
+
+/// ➕ Navigates to a named route and ADDS it to the stack.
+///    Allows back navigation and dynamic parameters.
+// context.pushNamed('userProfile', params: {'id': '456'});
+
+/// 🧭 Navigates to a named route with query parameters (e.g., ?tab=1)
+///    Query parameters are optional and shown in the URL.
+// context.pushNamed('search', queryParams: {'tab': '1'},);
+
+/// ➕ Navigates with both dynamic route parameters and additional data (`extra`).
+///    Example: /user/42 with some data object.
+// context.pushNamed('userProfile', params: {'id': '42'}, extra: {'from': 'home'});

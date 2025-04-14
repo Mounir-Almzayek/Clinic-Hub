@@ -1,0 +1,80 @@
+import 'package:zaker/data/models/api_response.dart';
+import 'package:zaker/data/models/example_model.dart';
+import 'package:zaker/data/providers/network/api_request.dart';
+
+class ExampleRepository {
+  /// مثال على طلب GET مع Query Parameters ومصادقة.
+  static Future<ExampleModel> fetchExampleWithQuery() async {
+    final request = APIRequest(
+      path: '/example-get',
+      method: HTTPMethod.get,
+      authorizationOption: AuthorizationOption.authorized,
+      dataShape: DataShape.none,
+      query: {
+        'page': '1',
+        'limit': '10',
+      },
+    );
+
+    ApiResponse response = await request.send();
+    return ExampleModel.fromJson(response.data);
+  }
+
+  /// مثال على POST مع body من نوع Map.
+  static Future<ExampleModel> createExample(Map<String, dynamic> body) async {
+    final request = APIRequest(
+      path: '/example-post',
+      method: HTTPMethod.post,
+      body: body, // او بتكون موديل ممرر فوق ونحنا منستدعي التو جيسون عليه
+      dataShape: DataShape.map,
+      bodyType: BodyType.data,
+      authorizationOption: AuthorizationOption.authorized,
+    );
+
+    ApiResponse response = await request.send();
+    return ExampleModel.fromJson(response.data);
+  }
+
+  /// مثال على POST باستخدام FormData (مفيد للصور).
+  static Future<ExampleModel> uploadImage(Map<String, dynamic> formFields) async {
+    final request = APIRequest(
+      path: '/example-upload',
+      method: HTTPMethod.post,
+      body: formFields,  // او بتكون موديل ممرر فوق ونحنا منستدعي التو جيسون عليه
+      bodyType: BodyType.formData,
+      dataShape: DataShape.map,
+      authorizationOption: AuthorizationOption.authorized,
+    );
+
+    ApiResponse response = await request.send();
+    return ExampleModel.fromJson(response.data);
+  }
+
+  /// مثال على DELETE.
+  static Future<void> deleteExample(String id) async {
+    final request = APIRequest(
+      path: '/example-delete/$id',
+      method: HTTPMethod.delete,
+      dataShape: DataShape.none,
+      authorizationOption: AuthorizationOption.authorized,
+    );
+
+    await request.send();
+  }
+
+  /// مثال على تحميل ملف (Download).
+  static Future<void> downloadExampleFile({
+    required String fileUrl,
+    required String savePath,
+  }) async {
+    final request = APIRequest(
+      path: '', // لا حاجة لمسار لأن fileUrl يُستخدم مباشرة
+      method: HTTPMethod.get,
+      requestType: RequestType.download,
+      fileUrl: fileUrl,
+      savePath: savePath,
+    );
+
+    await request.send();
+  }
+}
