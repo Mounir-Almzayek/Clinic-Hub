@@ -9,6 +9,8 @@ class AppTheme {
       // Background color for scaffold, set to white
       scaffoldBackgroundColor: Colors.white, // Set scaffold background to white
 
+      canvasColor: Colors.white,
+
       appBarTheme: AppBarTheme(
         backgroundColor: Colors.white, // Set app bar background to white
         elevation: 0, // Remove shadow from the app bar

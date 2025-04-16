@@ -1,51 +1,48 @@
-import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import '../../presentation/pages/splash/splash_page.dart';
 import 'app_routes.dart';
 
-final GoRouter appRouter = GoRouter(
-  initialLocation: Routes.splashPath,
-  routes: [
-    // GoRoute(
-    //   path: Routes.splashPath,
-    //   name: Routes.splash,
-    //   builder: (context, state) {
-    //
-    //     final extraData = state.extra;
-    //     final queryParams = state.uri.queryParameters;
-    //     final params = state.pathParameters;
-    //
-    //     return SplashScreen(extraData: extraData, queryParams: queryParams);
-    //   },
-    // ),
+class Pages{
+  static final GoRouter appRouter = GoRouter(
+    initialLocation: Routes.splashPath,
+    routes: [
+      GoRoute(
+        path: Routes.splashPath,
+        name: Routes.splash,
+        builder: (context, state) {
+          return SplashPage();
+        },
+      ),
 
-    // GoRoute(
-    //   path: Routes.loginPath,
-    //   name: Routes.login,
-    //   builder: (context, state) {
-    //     final params = state.pathParameters;
-    //     return LoginScreen(params: params);
-    //   },
-    // ),
-    //
-    // GoRoute(
-    //   path: Routes.verifyPath,
-    //   name: Routes.verify,
-    //   builder: (context, state) {
-    //     final extraData = state.extra;
-    //     return VerifyScreen(extraData: extraData);
-    //   },
-    // ),
-    //
-    // GoRoute(
-    //   path: Routes.requireDataPath,
-    //   name: Routes.requireData,
-    //   builder: (context, state) {
-    //     final queryParams = state.uri.queryParameters;
-    //     return RequireDataScreen(queryParams: queryParams);
-    //   },
-    // ),
-  ],
-);
+      // GoRoute(
+      //   path: Routes.loginPath,
+      //   name: Routes.login,
+      //   builder: (context, state) {
+      //     final params = state.pathParameters;
+      //     return LoginScreen(params: params);
+      //   },
+      // ),
+      //
+      // GoRoute(
+      //   path: Routes.verifyPath,
+      //   name: Routes.verify,
+      //   builder: (context, state) {
+      //     final extraData = state.extra;
+      //     return VerifyScreen(extraData: extraData);
+      //   },
+      // ),
+      //
+      // GoRoute(
+      //   path: Routes.requireDataPath,
+      //   name: Routes.requireData,
+      //   builder: (context, state) {
+      //     final queryParams = state.uri.queryParameters;
+      //     return RequireDataScreen(queryParams: queryParams);
+      //   },
+      // ),
+    ],
+  );
+}
 
 /// 🚀 Navigates to a new route and REPLACES the current route.
 ///    This means the current page is removed from the navigation stack.

@@ -15,7 +15,7 @@
 3. **Use Translations in the App**:
    - Use `Intl.message()` to access your translations in the UI:
      ```dart
-     Text(Intl.message('Welcome', name: 'title'))
+     Text(S.of(context).welcome)
      ```
 
 4. **Change Language at Runtime**:
