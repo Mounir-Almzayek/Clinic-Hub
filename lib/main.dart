@@ -1,6 +1,16 @@
 import 'package:flutter/material.dart';
 
-void main() {
+import 'app/service/firebase_service.dart';
+import 'app/service/network_service.dart';
+import 'app/service/storage_service.dart';
+
+void main() async{
+  WidgetsFlutterBinding.ensureInitialized();
+
+  await StorageService.init();
+  await FirebaseService.init();
+  await NetworkService.init();
+
   runApp(const MyApp());
 }
 
