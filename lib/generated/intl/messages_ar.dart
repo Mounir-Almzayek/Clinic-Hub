@@ -22,7 +22,27 @@ class MessageLookup extends MessageLookupByLibrary {
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
-    "message": MessageLookupByLibrary.simpleMessage("مرحباً بالعالم!"),
-    "title": MessageLookupByLibrary.simpleMessage("أهلاً وسهلاً"),
+    "appBarTitle": MessageLookupByLibrary.simpleMessage(
+      "نحتاج بعض المعلومات عنك!",
+    ),
+    "birthdate": MessageLookupByLibrary.simpleMessage("تاريخ الميلاد"),
+    "enterFirstName": MessageLookupByLibrary.simpleMessage("أدخل الاسم الأول"),
+    "enterLastName": MessageLookupByLibrary.simpleMessage("أدخل الاسم الأخير"),
+    "enterMiddleName": MessageLookupByLibrary.simpleMessage("أدخل اسم الأب"),
+    "enterMothersName": MessageLookupByLibrary.simpleMessage("أدخل اسم الأم"),
+    "enterNationalNumber": MessageLookupByLibrary.simpleMessage(
+      "أدخل رقم الهوية",
+    ),
+    "female": MessageLookupByLibrary.simpleMessage("انثى"),
+    "firstName": MessageLookupByLibrary.simpleMessage("الاسم الأول"),
+    "gender": MessageLookupByLibrary.simpleMessage("الجنس"),
+    "lastName": MessageLookupByLibrary.simpleMessage("الاسم الأخير"),
+    "male": MessageLookupByLibrary.simpleMessage("ذكر"),
+    "middleName": MessageLookupByLibrary.simpleMessage("اسم الأب"),
+    "mothersName": MessageLookupByLibrary.simpleMessage("اسم الأم"),
+    "nationalNumber": MessageLookupByLibrary.simpleMessage("رقم الهوية"),
+    "requiredField": MessageLookupByLibrary.simpleMessage("مطلوب"),
+    "selectBirthdate": MessageLookupByLibrary.simpleMessage("حدد تاريخ ميلادك"),
+    "submitButton": MessageLookupByLibrary.simpleMessage("إرسال"),
   };
 }

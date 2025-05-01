@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:go_router/go_router.dart';
+import '../../../app/routes/app_routes.dart';
 import '../../../app/styles/app_colors.dart';
 import '../../../business_logic/splash/splash_bloc.dart';
 import '../../../business_logic/splash/splash_state.dart';
@@ -18,7 +20,7 @@ class SplashScreen extends StatelessWidget {
         } else if (state is SplashUnregistered) {
           // TODO
         } else if (state is SplashDataNeeded) {
-          // TODO
+          context.go(Routes.fillDataPath);
         } else if (state is SplashAppReady) {
           // TODO
         }

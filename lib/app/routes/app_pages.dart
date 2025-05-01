@@ -1,4 +1,5 @@
 import 'package:go_router/go_router.dart';
+import '../../presentation/pages/fill_data/fill_data_screen.dart';
 import '../../presentation/pages/splash/splash_page.dart';
 import 'app_routes.dart';
 
@@ -14,14 +15,14 @@ class Pages{
         },
       ),
 
-      // GoRoute(
-      //   path: Routes.loginPath,
-      //   name: Routes.login,
-      //   builder: (context, state) {
-      //     final params = state.pathParameters;
-      //     return LoginScreen(params: params);
-      //   },
-      // ),
+      GoRoute(
+        path: Routes.fillDataPath,
+        name: Routes.fillData,
+        builder: (context, state) {
+          return FieldDataScreen();
+        },
+      ),
+
       //
       // GoRoute(
       //   path: Routes.verifyPath,

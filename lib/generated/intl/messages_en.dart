@@ -22,7 +22,33 @@ class MessageLookup extends MessageLookupByLibrary {
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
-    "message": MessageLookupByLibrary.simpleMessage("Hello, world!"),
-    "title": MessageLookupByLibrary.simpleMessage("Welcome"),
+    "appBarTitle": MessageLookupByLibrary.simpleMessage(
+      "We Need Some Info About You!",
+    ),
+    "birthdate": MessageLookupByLibrary.simpleMessage("Birthdate"),
+    "enterFirstName": MessageLookupByLibrary.simpleMessage("Enter first name"),
+    "enterLastName": MessageLookupByLibrary.simpleMessage("Enter last name"),
+    "enterMiddleName": MessageLookupByLibrary.simpleMessage(
+      "Enter middle name",
+    ),
+    "enterMothersName": MessageLookupByLibrary.simpleMessage(
+      "Enter mother\'s name",
+    ),
+    "enterNationalNumber": MessageLookupByLibrary.simpleMessage(
+      "Enter national number",
+    ),
+    "female": MessageLookupByLibrary.simpleMessage("Female"),
+    "firstName": MessageLookupByLibrary.simpleMessage("First Name"),
+    "gender": MessageLookupByLibrary.simpleMessage("Gender"),
+    "lastName": MessageLookupByLibrary.simpleMessage("Last Name"),
+    "male": MessageLookupByLibrary.simpleMessage("Male"),
+    "middleName": MessageLookupByLibrary.simpleMessage("Middle Name"),
+    "mothersName": MessageLookupByLibrary.simpleMessage("Mother\'s Name"),
+    "nationalNumber": MessageLookupByLibrary.simpleMessage("National Number"),
+    "requiredField": MessageLookupByLibrary.simpleMessage("Required"),
+    "selectBirthdate": MessageLookupByLibrary.simpleMessage(
+      "Select your birthdate",
+    ),
+    "submitButton": MessageLookupByLibrary.simpleMessage("Submit"),
   };
 }

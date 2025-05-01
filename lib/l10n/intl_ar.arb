@@ -1,4 +1,20 @@
 {
-  "title": "أهلاً وسهلاً",
-  "message": "مرحباً بالعالم!"
+  "appBarTitle": "نحتاج بعض المعلومات عنك!",
+  "firstName": "الاسم الأول",
+  "middleName": "اسم الأب",
+  "lastName": "الاسم الأخير",
+  "mothersName": "اسم الأم",
+  "birthdate": "تاريخ الميلاد",
+  "nationalNumber": "رقم الهوية",
+  "gender": "الجنس",
+  "submitButton": "إرسال",
+  "enterFirstName": "أدخل الاسم الأول",
+  "enterMiddleName": "أدخل اسم الأب",
+  "enterLastName": "أدخل الاسم الأخير",
+  "enterMothersName": "أدخل اسم الأم",
+  "selectBirthdate": "حدد تاريخ ميلادك",
+  "enterNationalNumber": "أدخل رقم الهوية",
+  "requiredField": "مطلوب",
+  "male": "ذكر",
+  "female": "انثى"
 }

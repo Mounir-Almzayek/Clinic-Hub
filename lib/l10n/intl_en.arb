@@ -1,4 +1,20 @@
 {
-  "title": "Welcome",
-  "message": "Hello, world!"
+  "appBarTitle": "We Need Some Info About You!",
+  "firstName": "First Name",
+  "middleName": "Middle Name",
+  "lastName": "Last Name",
+  "mothersName": "Mother's Name",
+  "birthdate": "Birthdate",
+  "nationalNumber": "National Number",
+  "gender": "Gender",
+  "submitButton": "Submit",
+  "enterFirstName": "Enter first name",
+  "enterMiddleName": "Enter middle name",
+  "enterLastName": "Enter last name",
+  "enterMothersName": "Enter mother's name",
+  "selectBirthdate": "Select your birthdate",
+  "enterNationalNumber": "Enter national number",
+  "requiredField": "Required",
+  "male": "Male",
+  "female": "Female"
 }

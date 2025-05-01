@@ -55,14 +55,139 @@ class S {
     return Localizations.of<S>(context, S);
   }
 
-  /// `Welcome`
-  String get title {
-    return Intl.message('Welcome', name: 'title', desc: '', args: []);
+  /// `We Need Some Info About You!`
+  String get appBarTitle {
+    return Intl.message(
+      'We Need Some Info About You!',
+      name: 'appBarTitle',
+      desc: '',
+      args: [],
+    );
   }
 
-  /// `Hello, world!`
-  String get message {
-    return Intl.message('Hello, world!', name: 'message', desc: '', args: []);
+  /// `First Name`
+  String get firstName {
+    return Intl.message('First Name', name: 'firstName', desc: '', args: []);
+  }
+
+  /// `Middle Name`
+  String get middleName {
+    return Intl.message('Middle Name', name: 'middleName', desc: '', args: []);
+  }
+
+  /// `Last Name`
+  String get lastName {
+    return Intl.message('Last Name', name: 'lastName', desc: '', args: []);
+  }
+
+  /// `Mother's Name`
+  String get mothersName {
+    return Intl.message(
+      'Mother\'s Name',
+      name: 'mothersName',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Birthdate`
+  String get birthdate {
+    return Intl.message('Birthdate', name: 'birthdate', desc: '', args: []);
+  }
+
+  /// `National Number`
+  String get nationalNumber {
+    return Intl.message(
+      'National Number',
+      name: 'nationalNumber',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Gender`
+  String get gender {
+    return Intl.message('Gender', name: 'gender', desc: '', args: []);
+  }
+
+  /// `Submit`
+  String get submitButton {
+    return Intl.message('Submit', name: 'submitButton', desc: '', args: []);
+  }
+
+  /// `Enter first name`
+  String get enterFirstName {
+    return Intl.message(
+      'Enter first name',
+      name: 'enterFirstName',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Enter middle name`
+  String get enterMiddleName {
+    return Intl.message(
+      'Enter middle name',
+      name: 'enterMiddleName',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Enter last name`
+  String get enterLastName {
+    return Intl.message(
+      'Enter last name',
+      name: 'enterLastName',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Enter mother's name`
+  String get enterMothersName {
+    return Intl.message(
+      'Enter mother\'s name',
+      name: 'enterMothersName',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Select your birthdate`
+  String get selectBirthdate {
+    return Intl.message(
+      'Select your birthdate',
+      name: 'selectBirthdate',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Enter national number`
+  String get enterNationalNumber {
+    return Intl.message(
+      'Enter national number',
+      name: 'enterNationalNumber',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Required`
+  String get requiredField {
+    return Intl.message('Required', name: 'requiredField', desc: '', args: []);
+  }
+
+  /// `Male`
+  String get male {
+    return Intl.message('Male', name: 'male', desc: '', args: []);
+  }
+
+  /// `Female`
+  String get female {
+    return Intl.message('Female', name: 'female', desc: '', args: []);
   }
 }
 
