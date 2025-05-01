@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:project1/app/styles/app_colors.dart';
 
 class AppTheme {
   static ThemeData get lightTheme {
@@ -7,7 +8,7 @@ class AppTheme {
       primaryColor: Colors.white, // Use white as the primary color
 
       // Background color for scaffold, set to white
-      scaffoldBackgroundColor: Colors.white, // Set scaffold background to white
+      scaffoldBackgroundColor: AppColors.background, // Set scaffold background to white
 
       canvasColor: Colors.white,
 

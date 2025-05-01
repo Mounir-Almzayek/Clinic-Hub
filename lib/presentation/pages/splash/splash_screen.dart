@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:flutter_svg/flutter_svg.dart';
+import '../../../app/styles/app_colors.dart';
 import '../../../business_logic/splash/splash_bloc.dart';
 import '../../../business_logic/splash/splash_state.dart';
 
@@ -11,17 +14,65 @@ class SplashScreen extends StatelessWidget {
     return BlocListener<SplashBloc, SplashState>(
       listener: (context, state) {
         if (state is SplashFirstLaunch) {
-
+          // TODO: Navigate or handle
         } else if (state is SplashUnregistered) {
-
+          // TODO
         } else if (state is SplashDataNeeded) {
-
+          // TODO
         } else if (state is SplashAppReady) {
-
+          // TODO
         }
       },
       child: Scaffold(
-        body: Container(),
+        body: Stack(
+          children: [
+            Container(
+              decoration: const BoxDecoration(
+                gradient: LinearGradient(
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                  colors: [
+                    AppColors.lightGreen,
+                    AppColors.darkGreen,
+                  ],
+                ),
+              ),
+            ),
+
+            Positioned(
+              top: -142.h,
+              left: -166.w,
+              child: Container(
+                width: 425.w,
+                height: 425.w,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  color: Colors.white.withOpacity(0.1),
+                ),
+              ),
+            ),
+            Positioned(
+              top: 558.h,
+              left: 104.w,
+              child: Container(
+                width: 425.w,
+                height: 425.w,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  color: Colors.white.withOpacity(0.1),
+                ),
+              ),
+            ),
+
+            Center(
+              child: SvgPicture.asset(
+                'assets/White logo.svg',
+                width: 99.w,
+                height: 99.w,
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }

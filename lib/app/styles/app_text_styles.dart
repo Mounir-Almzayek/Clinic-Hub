@@ -7,7 +7,7 @@ class AppTextStyles {
 
     return languageCode == 'ar'
         ? GoogleFonts.almarai()
-        : GoogleFonts.montserrat();
+        : GoogleFonts.mulish();
   }
 }
 
