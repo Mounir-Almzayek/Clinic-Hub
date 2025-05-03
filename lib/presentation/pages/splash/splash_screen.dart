@@ -17,8 +17,10 @@ class SplashScreen extends StatelessWidget {
       listener: (context, state) {
         if (state is SplashFirstLaunch) {
           // TODO: Navigate or handle
+          context.go(Routes.onboardingPath);
         } else if (state is SplashUnregistered) {
           // TODO
+         // context.go(Routes.homePath);
         } else if (state is SplashDataNeeded) {
           context.go(Routes.fillDataPath);
         } else if (state is SplashAppReady) {
@@ -40,7 +42,6 @@ class SplashScreen extends StatelessWidget {
                 ),
               ),
             ),
-
             Positioned(
               top: -142.h,
               left: -166.w,
@@ -65,7 +66,6 @@ class SplashScreen extends StatelessWidget {
                 ),
               ),
             ),
-
             Center(
               child: SvgPicture.asset(
                 'assets/White logo.svg',

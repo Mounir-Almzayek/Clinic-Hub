@@ -1,9 +1,12 @@
 import 'package:go_router/go_router.dart';
+import 'package:project1/presentation/pages/dashboard/dashBoard.dart';
+import 'package:project1/presentation/pages/homepage/homepage_screen.dart';
+import 'package:project1/presentation/pages/onboarding/onboarding_screen.dart';
 import '../../presentation/pages/fill_data/fill_data_screen.dart';
 import '../../presentation/pages/splash/splash_page.dart';
 import 'app_routes.dart';
 
-class Pages{
+class Pages {
   static final GoRouter appRouter = GoRouter(
     initialLocation: Routes.splashPath,
     routes: [
@@ -23,6 +26,22 @@ class Pages{
         },
       ),
 
+      GoRoute(
+        path: Routes.onboardingPath,
+        name: Routes.onboarding,
+        builder: (context, state) {
+          return OnboardingScreen();
+        },
+      ),
+
+       GoRoute(
+        path: Routes.homePath,
+        name: Routes.home,
+        builder: (context, state) {
+          return Dashboard();
+        },
+      ),
+      
       //
       // GoRoute(
       //   path: Routes.verifyPath,

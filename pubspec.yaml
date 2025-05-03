@@ -36,7 +36,7 @@ dependencies:
   cupertino_icons: ^1.0.8
   google_fonts: ^6.2.1
   shared_preferences: ^2.5.3
-  flutter_svg: ^2.0.17
+  flutter_svg: ^2.1.0
   flutter_native_splash: ^2.4.4
   flutter_screenutil: ^5.9.3
   smooth_page_indicator: ^1.2.1
@@ -54,6 +54,7 @@ dependencies:
   go_router: ^14.8.1
   flutter_localizations:
     sdk: flutter
+  percent_indicator: ^4.2.5
 
 dev_dependencies:
   flutter_test:
