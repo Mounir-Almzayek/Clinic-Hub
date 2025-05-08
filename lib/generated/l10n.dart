@@ -28,9 +28,10 @@ class S {
   static const AppLocalizationDelegate delegate = AppLocalizationDelegate();
 
   static Future<S> load(Locale locale) {
-    final name = (locale.countryCode?.isEmpty ?? false)
-        ? locale.languageCode
-        : locale.toString();
+    final name =
+        (locale.countryCode?.isEmpty ?? false)
+            ? locale.languageCode
+            : locale.toString();
     final localeName = Intl.canonicalizedLocale(name);
     return initializeMessages(localeName).then((_) {
       Intl.defaultLocale = localeName;
@@ -189,42 +190,6 @@ class S {
     return Intl.message('Female', name: 'female', desc: '', args: []);
   }
 
-  /// `Just a Tap Away`
-  String get JustATapAway {
-    return Intl.message('Just a Tap Away',
-        name: 'JustATapAway', desc: '', args: []);
-  }
-
-  /// `Skip the hassle. Start feeling better`
-  String get SkipTheHassle {
-    return Intl.message('Skip the hassle. Start feeling better',
-        name: 'SkipTheHassle', desc: '', args: []);
-  }
-
-  /// `kip the Lines`
-  String get SkipTheLines {
-    return Intl.message('Skip the Lines',
-        name: 'SkipTheLines', desc: '', args: []);
-  }
-
-  /// `Book Instantly from Your Phone`
-  String get BookInstantly {
-    return Intl.message('Book Instantly from Your Phone',
-        name: 'BookInstantly', desc: '', args: []);
-  }
-
-  /// `Access Records`
-  String get AccessRecords {
-    return Intl.message('Access Records',
-        name: 'AccessRecords', desc: '', args: []);
-  }
-
-  /// `No paperwork. Just tap to view`
-  String get NoPaperwork {
-    return Intl.message('No paperwork. Just tap to view',
-        name: 'NoPaperwork', desc: '', args: []);
-  }
-
   /// `Hello Mounier!`
   String get hello_ {
     return Intl.message('Hello Mounier!', name: 'hello_', desc: '', args: []);
@@ -236,21 +201,68 @@ class S {
   }
 
   /// `Not Completed`
-  String get NotCompleted {
-    return Intl.message('Not Completed',
-        name: 'NotCompleted', desc: '', args: []);
+  String get notCompleted {
+    return Intl.message(
+      'Not Completed',
+      name: 'notCompleted',
+      desc: '',
+      args: [],
+    );
   }
 
   /// `Daily Reminders`
-  String get DailyReminders {
-    return Intl.message('Daily Reminders',
-        name: 'DailyReminders', desc: '', args: []);
+  String get dailyReminders {
+    return Intl.message(
+      'Daily Reminders',
+      name: 'dailyReminders',
+      desc: '',
+      args: [],
+    );
   }
 
   /// `There are no medications to take.`
-  String get NoMedications {
-    return Intl.message('There are no medications to take.',
-        name: 'NoMedications', desc: '', args: []);
+  String get noMedications {
+    return Intl.message(
+      'There are no medications to take.',
+      name: 'noMedications',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `There is no previous medical record.`
+  String get noPreviousMedicalRecord {
+    return Intl.message(
+      'There is no previous medical record.',
+      name: 'noPreviousMedicalRecord',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `There are no upcoming appointments.`
+  String get noAppointments {
+    return Intl.message(
+      'There are no upcoming appointments.',
+      name: 'noAppointments',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Call us plz.`
+  String get callUs {
+    return Intl.message('Call us plz.', name: 'callUs', desc: '', args: []);
+  }
+
+  /// `No disease has been treated previously.`
+  String get noDisease {
+    return Intl.message(
+      'No disease has been treated previously.',
+      name: 'noDisease',
+      desc: '',
+      args: [],
+    );
   }
 }
 

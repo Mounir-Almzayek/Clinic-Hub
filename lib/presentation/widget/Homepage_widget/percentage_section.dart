@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:percent_indicator/circular_percent_indicator.dart';
 import 'package:project1/app/styles/app_colors.dart';
-import 'package:project1/app/styles/app_text_styles.dart';
 import 'package:project1/presentation/widget/Homepage_widget/circule_container.dart';
 
 class PercentageSection extends StatelessWidget {

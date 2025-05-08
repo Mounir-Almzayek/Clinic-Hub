@@ -20,7 +20,7 @@ class SplashScreen extends StatelessWidget {
           context.go(Routes.onboardingPath);
         } else if (state is SplashUnregistered) {
           // TODO
-         // context.go(Routes.homePath);
+          context.go(Routes.homePath);
         } else if (state is SplashDataNeeded) {
           context.go(Routes.fillDataPath);
         } else if (state is SplashAppReady) {

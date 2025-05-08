@@ -4,7 +4,8 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:project1/app/styles/app_colors.dart';
 import 'package:project1/app/styles/app_text_styles.dart';
-import 'package:project1/presentation/pages/homepage/homepage_screen.dart';
+import 'package:project1/business_logic/dashboard/dashboard_cubit.dart';
+import 'package:project1/presentation/pages/homepage/home_screen.dart';
 
 class Dashboard extends StatelessWidget {
   @override
@@ -18,7 +19,7 @@ class Dashboard extends StatelessWidget {
               child: IndexedStack(
                 index: tabIndex,
                 children: [
-                  HomepageScreen(),
+                  HomeScreen(),
                   ArchivePage(),
                   BookPage(),
                   ProfilePage(),
@@ -123,12 +124,4 @@ class ProfilePage extends StatelessWidget {
   Widget build(BuildContext context) {
     return Center(child: Text('Profile Page'));
   }
-}
-
-//////////////////////////////////////////////////// dashboard_cubit.dart
-
-class DashboardCubit extends Cubit<int> {
-  DashboardCubit() : super(0);
-
-  void changeTab(int index) => emit(index);
 }

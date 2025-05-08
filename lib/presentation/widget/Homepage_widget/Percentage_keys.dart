@@ -3,11 +3,11 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:project1/app/styles/app_colors.dart';
 import 'package:project1/app/styles/app_text_styles.dart';
 
-class ContainerText extends StatelessWidget {
+class PercentageKeys extends StatelessWidget {
   final String text;
   final Color color;
 
-  const ContainerText({
+  const PercentageKeys({
     super.key,
     required this.text,
     required this.color,

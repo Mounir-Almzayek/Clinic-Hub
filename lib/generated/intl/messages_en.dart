@@ -26,6 +26,9 @@ class MessageLookup extends MessageLookupByLibrary {
       "We Need Some Info About You!",
     ),
     "birthdate": MessageLookupByLibrary.simpleMessage("Birthdate"),
+    "callUs": MessageLookupByLibrary.simpleMessage("Call us plz."),
+    "completed": MessageLookupByLibrary.simpleMessage("Completed"),
+    "dailyReminders": MessageLookupByLibrary.simpleMessage("Daily Reminders"),
     "enterFirstName": MessageLookupByLibrary.simpleMessage("Enter first name"),
     "enterLastName": MessageLookupByLibrary.simpleMessage("Enter last name"),
     "enterMiddleName": MessageLookupByLibrary.simpleMessage(
@@ -40,11 +43,25 @@ class MessageLookup extends MessageLookupByLibrary {
     "female": MessageLookupByLibrary.simpleMessage("Female"),
     "firstName": MessageLookupByLibrary.simpleMessage("First Name"),
     "gender": MessageLookupByLibrary.simpleMessage("Gender"),
+    "hello_": MessageLookupByLibrary.simpleMessage("Hello Mounier!"),
     "lastName": MessageLookupByLibrary.simpleMessage("Last Name"),
     "male": MessageLookupByLibrary.simpleMessage("Male"),
     "middleName": MessageLookupByLibrary.simpleMessage("Middle Name"),
     "mothersName": MessageLookupByLibrary.simpleMessage("Mother\'s Name"),
     "nationalNumber": MessageLookupByLibrary.simpleMessage("National Number"),
+    "noAppointments": MessageLookupByLibrary.simpleMessage(
+      "There are no upcoming appointments.",
+    ),
+    "noDisease": MessageLookupByLibrary.simpleMessage(
+      "No disease has been treated previously.",
+    ),
+    "noMedications": MessageLookupByLibrary.simpleMessage(
+      "There are no medications to take.",
+    ),
+    "noPreviousMedicalRecord": MessageLookupByLibrary.simpleMessage(
+      "There is no previous medical record.",
+    ),
+    "notCompleted": MessageLookupByLibrary.simpleMessage("Not Completed"),
     "requiredField": MessageLookupByLibrary.simpleMessage("Required"),
     "selectBirthdate": MessageLookupByLibrary.simpleMessage(
       "Select your birthdate",
