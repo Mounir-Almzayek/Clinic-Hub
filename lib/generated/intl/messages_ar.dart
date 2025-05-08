@@ -25,8 +25,13 @@ class MessageLookup extends MessageLookupByLibrary {
     "appBarTitle": MessageLookupByLibrary.simpleMessage(
       "نحتاج بعض المعلومات عنك!",
     ),
+    "biography": MessageLookupByLibrary.simpleMessage("السيرة الذاتية"),
     "birthdate": MessageLookupByLibrary.simpleMessage("تاريخ الميلاد"),
+    "book": MessageLookupByLibrary.simpleMessage("احجز"),
+    "booking_success": MessageLookupByLibrary.simpleMessage("تم الحجز بنجاح"),
+    "calendar": MessageLookupByLibrary.simpleMessage("التقويم"),
     "callUs": MessageLookupByLibrary.simpleMessage("اتصل بنا."),
+    "categories": MessageLookupByLibrary.simpleMessage("الفئات"),
     "completed": MessageLookupByLibrary.simpleMessage("مكتمل"),
     "dailyReminders": MessageLookupByLibrary.simpleMessage("تذكير يومي"),
     "enterFirstName": MessageLookupByLibrary.simpleMessage("أدخل الاسم الأول"),
@@ -37,6 +42,9 @@ class MessageLookup extends MessageLookupByLibrary {
       "أدخل رقم الهوية",
     ),
     "female": MessageLookupByLibrary.simpleMessage("انثى"),
+    "findTopDoctor": MessageLookupByLibrary.simpleMessage(
+      "لنبحث عن\nأفضل طبيب لك!",
+    ),
     "firstName": MessageLookupByLibrary.simpleMessage("الاسم الأول"),
     "gender": MessageLookupByLibrary.simpleMessage("الجنس"),
     "hello_": MessageLookupByLibrary.simpleMessage("مرحباً منير!"),
@@ -48,6 +56,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "noAppointments": MessageLookupByLibrary.simpleMessage(
       "لا يوجد مواعيد قادمة.",
     ),
+    "noBiography": MessageLookupByLibrary.simpleMessage("لا توجد سيرة ذاتية."),
     "noDisease": MessageLookupByLibrary.simpleMessage(
       "لم يتم علاج أي مرض سابقاً.",
     ),
@@ -58,8 +67,13 @@ class MessageLookup extends MessageLookupByLibrary {
       "لا يوجد سجلات طبية سابقة.",
     ),
     "notCompleted": MessageLookupByLibrary.simpleMessage("غير مكتمل"),
+    "readLess": MessageLookupByLibrary.simpleMessage("اقرأ أقل"),
+    "readMore": MessageLookupByLibrary.simpleMessage("اقرأ المزيد"),
     "requiredField": MessageLookupByLibrary.simpleMessage("مطلوب"),
+    "search": MessageLookupByLibrary.simpleMessage("ابحث هنا..."),
     "selectBirthdate": MessageLookupByLibrary.simpleMessage("حدد تاريخ ميلادك"),
+    "specialities": MessageLookupByLibrary.simpleMessage("الاختصاصات"),
     "submitButton": MessageLookupByLibrary.simpleMessage("إرسال"),
+    "time": MessageLookupByLibrary.simpleMessage("الوقت"),
   };
 }

@@ -1,6 +1,8 @@
 import 'package:go_router/go_router.dart';
-import 'package:project1/presentation/pages/dashboard/dashBoard.dart';
+import 'package:project1/data/models/doctor_info.dart';
 import 'package:project1/presentation/pages/onboarding/onboarding_screen.dart';
+import '../../presentation/pages/book/book_page.dart';
+import '../../presentation/pages/dashboard/dash_board_page.dart';
 import '../../presentation/pages/fill_data/fill_data_screen.dart';
 import '../../presentation/pages/splash/splash_page.dart';
 import 'app_routes.dart';
@@ -37,11 +39,20 @@ class Pages {
         path: Routes.homePath,
         name: Routes.home,
         builder: (context, state) {
-          return Dashboard();
+          return DashBoardPage();
         },
       ),
-      
-      //
+
+      GoRoute(
+        path: Routes.bookingPath,
+        name: Routes.booking,
+        builder: (context, state) {
+          final extraData = state.extra as DoctorInfo;
+          return BookPage(doctorInfo: extraData,);
+        },
+      ),
+
+
       // GoRoute(
       //   path: Routes.verifyPath,
       //   name: Routes.verify,

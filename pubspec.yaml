@@ -55,6 +55,9 @@ dependencies:
   flutter_localizations:
     sdk: flutter
   percent_indicator: ^4.2.5
+  month_picker_dialog: ^6.0.3
+  collection: ^1.19.0
+  readmore: ^3.0.0
 
 dev_dependencies:
   flutter_test:

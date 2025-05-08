@@ -25,5 +25,17 @@
   "noPreviousMedicalRecord": "There is no previous medical record.",
   "noAppointments": "There are no upcoming appointments.",
   "callUs": "Call us plz.",
-  "noDisease" :"No disease has been treated previously."
+  "noDisease" :"No disease has been treated previously.",
+  "search": "Search here...",
+  "findTopDoctor": "Let’s find\nyour top doctor!",
+  "categories": "Categories",
+  "biography": "Biography",
+  "readMore": "Read more",
+  "readLess": "Read less",
+  "noBiography": "No biography available.",
+  "specialities": "Specialities",
+  "calendar": "Calendar",
+  "time": "Time",
+  "book": "Book",
+  "booking_success": "Booking successful"
 }

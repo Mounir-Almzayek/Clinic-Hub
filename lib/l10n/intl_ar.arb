@@ -25,5 +25,17 @@
   "noPreviousMedicalRecord": "لا يوجد سجلات طبية سابقة.",
   "noAppointments": "لا يوجد مواعيد قادمة.",
   "callUs": "اتصل بنا.",
-  "noDisease" :"لم يتم علاج أي مرض سابقاً."
+  "noDisease" :"لم يتم علاج أي مرض سابقاً.",
+  "search": "ابحث هنا...",
+  "findTopDoctor": "لنبحث عن\nأفضل طبيب لك!",
+  "categories": "الفئات",
+  "biography": "السيرة الذاتية",
+  "readMore": "اقرأ المزيد",
+  "readLess": "اقرأ أقل",
+  "noBiography": "لا توجد سيرة ذاتية.",
+  "specialities": "الاختصاصات",
+  "calendar": "التقويم",
+  "time": "الوقت",
+  "book": "احجز",
+  "booking_success": "تم الحجز بنجاح"
 }

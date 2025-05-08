@@ -25,8 +25,15 @@ class MessageLookup extends MessageLookupByLibrary {
     "appBarTitle": MessageLookupByLibrary.simpleMessage(
       "We Need Some Info About You!",
     ),
+    "biography": MessageLookupByLibrary.simpleMessage("Biography"),
     "birthdate": MessageLookupByLibrary.simpleMessage("Birthdate"),
+    "book": MessageLookupByLibrary.simpleMessage("Book"),
+    "booking_success": MessageLookupByLibrary.simpleMessage(
+      "Booking successful",
+    ),
+    "calendar": MessageLookupByLibrary.simpleMessage("Calendar"),
     "callUs": MessageLookupByLibrary.simpleMessage("Call us plz."),
+    "categories": MessageLookupByLibrary.simpleMessage("Categories"),
     "completed": MessageLookupByLibrary.simpleMessage("Completed"),
     "dailyReminders": MessageLookupByLibrary.simpleMessage("Daily Reminders"),
     "enterFirstName": MessageLookupByLibrary.simpleMessage("Enter first name"),
@@ -41,6 +48,9 @@ class MessageLookup extends MessageLookupByLibrary {
       "Enter national number",
     ),
     "female": MessageLookupByLibrary.simpleMessage("Female"),
+    "findTopDoctor": MessageLookupByLibrary.simpleMessage(
+      "Let’s find\nyour top doctor!",
+    ),
     "firstName": MessageLookupByLibrary.simpleMessage("First Name"),
     "gender": MessageLookupByLibrary.simpleMessage("Gender"),
     "hello_": MessageLookupByLibrary.simpleMessage("Hello Mounier!"),
@@ -52,6 +62,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "noAppointments": MessageLookupByLibrary.simpleMessage(
       "There are no upcoming appointments.",
     ),
+    "noBiography": MessageLookupByLibrary.simpleMessage(
+      "No biography available.",
+    ),
     "noDisease": MessageLookupByLibrary.simpleMessage(
       "No disease has been treated previously.",
     ),
@@ -62,10 +75,15 @@ class MessageLookup extends MessageLookupByLibrary {
       "There is no previous medical record.",
     ),
     "notCompleted": MessageLookupByLibrary.simpleMessage("Not Completed"),
+    "readLess": MessageLookupByLibrary.simpleMessage("Read less"),
+    "readMore": MessageLookupByLibrary.simpleMessage("Read more"),
     "requiredField": MessageLookupByLibrary.simpleMessage("Required"),
+    "search": MessageLookupByLibrary.simpleMessage("Search here..."),
     "selectBirthdate": MessageLookupByLibrary.simpleMessage(
       "Select your birthdate",
     ),
+    "specialities": MessageLookupByLibrary.simpleMessage("Specialities"),
     "submitButton": MessageLookupByLibrary.simpleMessage("Submit"),
+    "time": MessageLookupByLibrary.simpleMessage("Time"),
   };
 }

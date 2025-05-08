@@ -264,6 +264,86 @@ class S {
       args: [],
     );
   }
+
+  /// `Search here...`
+  String get search {
+    return Intl.message('Search here...', name: 'search', desc: '', args: []);
+  }
+
+  /// `Let’s find\nyour top doctor!`
+  String get findTopDoctor {
+    return Intl.message(
+      'Let’s find\nyour top doctor!',
+      name: 'findTopDoctor',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Categories`
+  String get categories {
+    return Intl.message('Categories', name: 'categories', desc: '', args: []);
+  }
+
+  /// `Biography`
+  String get biography {
+    return Intl.message('Biography', name: 'biography', desc: '', args: []);
+  }
+
+  /// `Read more`
+  String get readMore {
+    return Intl.message('Read more', name: 'readMore', desc: '', args: []);
+  }
+
+  /// `Read less`
+  String get readLess {
+    return Intl.message('Read less', name: 'readLess', desc: '', args: []);
+  }
+
+  /// `No biography available.`
+  String get noBiography {
+    return Intl.message(
+      'No biography available.',
+      name: 'noBiography',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Specialities`
+  String get specialities {
+    return Intl.message(
+      'Specialities',
+      name: 'specialities',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Calendar`
+  String get calendar {
+    return Intl.message('Calendar', name: 'calendar', desc: '', args: []);
+  }
+
+  /// `Time`
+  String get time {
+    return Intl.message('Time', name: 'time', desc: '', args: []);
+  }
+
+  /// `Book`
+  String get book {
+    return Intl.message('Book', name: 'book', desc: '', args: []);
+  }
+
+  /// `Booking successful`
+  String get booking_success {
+    return Intl.message(
+      'Booking successful',
+      name: 'booking_success',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {
