@@ -7,6 +7,7 @@ class Routes {
   static const String home = 'home';
   static const String search = 'search';
   static const String booking = 'booking';
+  static const String medicalRecord = 'medicalRecord';
 
   static String get splashPath => '/$splash';
   static String get onboardingPath => '/$onboarding';
@@ -16,4 +17,5 @@ class Routes {
   static String get homePath => '/$home';
   static String get searchPath => '/$search';
   static String get bookingPath => '/$booking';
+  static String get medicalRecordPath => '/$medicalRecord';
 }

@@ -344,6 +344,106 @@ class S {
       args: [],
     );
   }
+
+  /// `QR Code`
+  String get user_scan {
+    return Intl.message('QR Code', name: 'user_scan', desc: '', args: []);
+  }
+
+  /// `Medical Record`
+  String get medical_record {
+    return Intl.message(
+      'Medical Record',
+      name: 'medical_record',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Theme`
+  String get theme {
+    return Intl.message('Theme', name: 'theme', desc: '', args: []);
+  }
+
+  /// `Language`
+  String get language {
+    return Intl.message('Language', name: 'language', desc: '', args: []);
+  }
+
+  /// `About Us`
+  String get aboutUs {
+    return Intl.message('About Us', name: 'aboutUs', desc: '', args: []);
+  }
+
+  /// `Logout`
+  String get logout {
+    return Intl.message('Logout', name: 'logout', desc: '', args: []);
+  }
+
+  /// `Diagnosis :`
+  String get diagnosis {
+    return Intl.message('Diagnosis :', name: 'diagnosis', desc: '', args: []);
+  }
+
+  /// `Your Language :`
+  String get yourLanguage {
+    return Intl.message(
+      'Your Language :',
+      name: 'yourLanguage',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `English`
+  String get english {
+    return Intl.message('English', name: 'english', desc: '', args: []);
+  }
+
+  /// `Arabic`
+  String get arabic {
+    return Intl.message('Arabic', name: 'arabic', desc: '', args: []);
+  }
+
+  /// `Your Theme :`
+  String get yourTheme {
+    return Intl.message('Your Theme :', name: 'yourTheme', desc: '', args: []);
+  }
+
+  /// `Light`
+  String get light {
+    return Intl.message('Light', name: 'light', desc: '', args: []);
+  }
+
+  /// `Dark`
+  String get dark {
+    return Intl.message('Dark', name: 'dark', desc: '', args: []);
+  }
+
+  /// `Are you sure you want to log out? `
+  String get youWantToLogOut {
+    return Intl.message(
+      'Are you sure you want to log out? ',
+      name: 'youWantToLogOut',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Your progress will be saved for future visits.`
+  String get progressWillBeSaved {
+    return Intl.message(
+      'Your progress will be saved for future visits.',
+      name: 'progressWillBeSaved',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `OK`
+  String get ok {
+    return Intl.message('OK', name: 'ok', desc: '', args: []);
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

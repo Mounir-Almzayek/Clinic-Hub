@@ -15,15 +15,18 @@ class HomeScreen extends StatelessWidget {
   final List<Map<String, dynamic>> drugs = [
     {
       'title': 'Item 1',
-      'subtitle': 'This is item 1',
+      'status': 'skipped',
+      'time' : '10:00am'
     },
     {
       'title': 'Item 2',
-      'subtitle': 'This is item 2',
+      'status': 'now',
+      'time' : '10:00am'
     },
     {
       'title': 'Item 3',
-      'subtitle': 'This is item 3',
+      'status': 'waiting',
+      'time' : '10:00am'
     },
   ];
 
@@ -77,7 +80,6 @@ class HomeScreen extends StatelessWidget {
                     physics: NeverScrollableScrollPhysics(),
                     itemCount: drugs.length,
                     itemBuilder: (context, index) {
-                      final item = drugs[index];
                       return Padding(
                         padding: EdgeInsets.only(
                           left: 10.w,
@@ -85,8 +87,9 @@ class HomeScreen extends StatelessWidget {
                           bottom: 20.h,
                         ),
                         child: CostumInfo(
-                          title: item['title'],
-                          subtitle: item['subtitle'],
+                          title: drugs[index]['title'],
+                          timeToTake: drugs[index]['time'],
+                          stateOfMedication:  drugs[index]['status'],
                           leadingSvgPath: "assets/drugs.svg",
                         ),
                       );

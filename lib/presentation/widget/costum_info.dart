@@ -6,17 +6,19 @@ import 'package:project1/app/styles/app_text_styles.dart';
 
 class CostumInfo extends StatelessWidget {
   final String title;
-  final String subtitle;
+  final String timeToTake;
+  final String? stateOfMedication;
   final String leadingSvgPath;
   final String? trailingSvgPath;
   final VoidCallback? onTap;
   CostumInfo({
     super.key,
     required this.title,
-    required this.subtitle,
+    required this.timeToTake,
+     this.stateOfMedication,
     required this.leadingSvgPath,
     this.onTap,
-    this.trailingSvgPath,
+    this.trailingSvgPath
   });
 
   @override
@@ -27,7 +29,7 @@ class CostumInfo extends StatelessWidget {
         borderRadius: BorderRadius.all(Radius.circular(14.r)),
         child: Container(
           color: AppColors.brightWhite,
-          height: 75.h,
+          height: 90.h,
           width: double.infinity,
           child: Padding(
             padding: const EdgeInsets.all(15.0),
@@ -48,16 +50,21 @@ class CostumInfo extends StatelessWidget {
                         style: AppTextStyles.language(context)
                             .copyWith(fontSize: 16.sp, color: AppColors.dark),
                       ),
+                      SizedBox(height: 7.h),
                       Row(
                         children: [
                           Text(
-                            subtitle,
+                            timeToTake,
                             style: AppTextStyles.language(context)
                                 .copyWith(color: AppColors.mediumGray),
                           ),
-                          Text(" | "),
                           Text(
-                            subtitle,
+                            "  •  ",
+                            style: AppTextStyles.language(context)
+                                .copyWith(color: AppColors.darkGray),
+                          ),
+                          Text(
+                            stateOfMedication!,
                             style: AppTextStyles.language(context)
                                 .copyWith(color: AppColors.mediumGray),
                           ),

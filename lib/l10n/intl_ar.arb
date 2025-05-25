@@ -37,5 +37,21 @@
   "calendar": "التقويم",
   "time": "الوقت",
   "book": "احجز",
-  "booking_success": "تم الحجز بنجاح"
+  "booking_success": "تم الحجز بنجاح",
+  "user_scan": " رمز QR",
+  "medical_record":"السجلات الطبية",
+  "theme":"Theme",
+  "language":"اللغة",
+  "aboutUs":"About Us",
+  "logout":"تسجيل الخروج",
+    "diagnosis":"Diagnosis:",
+  "yourLanguage":"اختر اللغة:",
+  "english":"الانجليزية",
+  "arabic":"العربية",
+  "yourTheme":"Your Theme:",
+  "light":"Light",
+  "dark":"Dark",
+  "youWantToLogOut":"Are you sure you want to log out? ",
+  "progressWillBeSaved":"Your progress will be saved for future visits.",
+  "ok":"OK"
 }

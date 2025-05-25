@@ -22,9 +22,11 @@ class MessageLookup extends MessageLookupByLibrary {
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
+    "aboutUs": MessageLookupByLibrary.simpleMessage("About Us"),
     "appBarTitle": MessageLookupByLibrary.simpleMessage(
       "We Need Some Info About You!",
     ),
+    "arabic": MessageLookupByLibrary.simpleMessage("Arabic"),
     "biography": MessageLookupByLibrary.simpleMessage("Biography"),
     "birthdate": MessageLookupByLibrary.simpleMessage("Birthdate"),
     "book": MessageLookupByLibrary.simpleMessage("Book"),
@@ -36,6 +38,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "categories": MessageLookupByLibrary.simpleMessage("Categories"),
     "completed": MessageLookupByLibrary.simpleMessage("Completed"),
     "dailyReminders": MessageLookupByLibrary.simpleMessage("Daily Reminders"),
+    "dark": MessageLookupByLibrary.simpleMessage("Dark"),
+    "diagnosis": MessageLookupByLibrary.simpleMessage("Diagnosis :"),
+    "english": MessageLookupByLibrary.simpleMessage("English"),
     "enterFirstName": MessageLookupByLibrary.simpleMessage("Enter first name"),
     "enterLastName": MessageLookupByLibrary.simpleMessage("Enter last name"),
     "enterMiddleName": MessageLookupByLibrary.simpleMessage(
@@ -54,8 +59,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "firstName": MessageLookupByLibrary.simpleMessage("First Name"),
     "gender": MessageLookupByLibrary.simpleMessage("Gender"),
     "hello_": MessageLookupByLibrary.simpleMessage("Hello Mounier!"),
+    "language": MessageLookupByLibrary.simpleMessage("Language"),
     "lastName": MessageLookupByLibrary.simpleMessage("Last Name"),
+    "light": MessageLookupByLibrary.simpleMessage("Light"),
+    "logout": MessageLookupByLibrary.simpleMessage("Logout"),
     "male": MessageLookupByLibrary.simpleMessage("Male"),
+    "medical_record": MessageLookupByLibrary.simpleMessage("Medical Record"),
     "middleName": MessageLookupByLibrary.simpleMessage("Middle Name"),
     "mothersName": MessageLookupByLibrary.simpleMessage("Mother\'s Name"),
     "nationalNumber": MessageLookupByLibrary.simpleMessage("National Number"),
@@ -75,6 +84,10 @@ class MessageLookup extends MessageLookupByLibrary {
       "There is no previous medical record.",
     ),
     "notCompleted": MessageLookupByLibrary.simpleMessage("Not Completed"),
+    "ok": MessageLookupByLibrary.simpleMessage("OK"),
+    "progressWillBeSaved": MessageLookupByLibrary.simpleMessage(
+      "Your progress will be saved for future visits.",
+    ),
     "readLess": MessageLookupByLibrary.simpleMessage("Read less"),
     "readMore": MessageLookupByLibrary.simpleMessage("Read more"),
     "requiredField": MessageLookupByLibrary.simpleMessage("Required"),
@@ -84,6 +97,13 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "specialities": MessageLookupByLibrary.simpleMessage("Specialities"),
     "submitButton": MessageLookupByLibrary.simpleMessage("Submit"),
+    "theme": MessageLookupByLibrary.simpleMessage("Theme"),
     "time": MessageLookupByLibrary.simpleMessage("Time"),
+    "user_scan": MessageLookupByLibrary.simpleMessage("QR Code"),
+    "youWantToLogOut": MessageLookupByLibrary.simpleMessage(
+      "Are you sure you want to log out? ",
+    ),
+    "yourLanguage": MessageLookupByLibrary.simpleMessage("Your Language :"),
+    "yourTheme": MessageLookupByLibrary.simpleMessage("Your Theme :"),
   };
 }

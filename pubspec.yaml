@@ -58,6 +58,7 @@ dependencies:
   month_picker_dialog: ^6.0.3
   collection: ^1.19.0
   readmore: ^3.0.0
+  qr_flutter: ^4.1.0
 
 dev_dependencies:
   flutter_test:

@@ -6,8 +6,8 @@ import 'package:project1/app/styles/app_colors.dart';
 import 'package:project1/app/styles/app_text_styles.dart';
 import 'package:project1/business_logic/dashboard/dashboard_cubit.dart';
 import 'package:project1/presentation/pages/homepage/home_screen.dart';
+import 'package:project1/presentation/pages/profile/profile_screen.dart';
 import '../archive/archive_page.dart';
-import '../profile/profile_page.dart';
 import '../search/search_page.dart';
 
 class DashBoardScreen extends StatelessWidget {
@@ -25,7 +25,7 @@ class DashBoardScreen extends StatelessWidget {
                 HomeScreen(),
                 ArchivePage(),
                 SearchPage(),
-                ProfilePage(),
+                ProfileScreen(),
               ],
             ),
           ),

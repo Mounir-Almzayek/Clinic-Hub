@@ -37,5 +37,21 @@
   "calendar": "Calendar",
   "time": "Time",
   "book": "Book",
-  "booking_success": "Booking successful"
+  "booking_success": "Booking successful",
+  "user_scan": "QR Code",
+  "medical_record":"Medical Record",
+  "theme":"Theme",
+  "language":"Language",
+  "aboutUs":"About Us",
+  "logout":"Logout",
+  "diagnosis":"Diagnosis :",
+  "yourLanguage":"Your Language :",
+  "english":"English",
+  "arabic":"Arabic",
+  "yourTheme":"Your Theme :",
+  "light":"Light",
+  "dark":"Dark",
+  "youWantToLogOut":"Are you sure you want to log out? ",
+  "progressWillBeSaved":"Your progress will be saved for future visits.",
+  "ok":"OK"
 }

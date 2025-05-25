@@ -20,7 +20,7 @@ class CirculeContainer extends StatelessWidget {
       height: 60.h,
       width: 60.w,
       decoration: BoxDecoration(
-        color: AppColors.background,
+        color: AppColors.brightWhite,
         borderRadius: BorderRadius.all(Radius.circular(60.r)),
         boxShadow: [
           BoxShadow(
