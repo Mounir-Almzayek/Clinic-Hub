@@ -20,23 +20,27 @@ typedef String MessageIfAbsent(String messageStr, List<dynamic> args);
 class MessageLookup extends MessageLookupByLibrary {
   String get localeName => 'ar';
 
+  static String m0(value) => "إضافة \"${value}\"";
+
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
-    "aboutUs": MessageLookupByLibrary.simpleMessage("About Us"),
+    "aboutUs": MessageLookupByLibrary.simpleMessage("حول"),
+    "addValue": m0,
     "appBarTitle": MessageLookupByLibrary.simpleMessage(
       "نحتاج بعض المعلومات عنك!",
     ),
     "arabic": MessageLookupByLibrary.simpleMessage("العربية"),
+    "archive": MessageLookupByLibrary.simpleMessage("أرشيف"),
     "biography": MessageLookupByLibrary.simpleMessage("السيرة الذاتية"),
     "birthdate": MessageLookupByLibrary.simpleMessage("تاريخ الميلاد"),
-    "book": MessageLookupByLibrary.simpleMessage("احجز"),
+    "book": MessageLookupByLibrary.simpleMessage("حجز"),
     "booking_success": MessageLookupByLibrary.simpleMessage("تم الحجز بنجاح"),
     "calendar": MessageLookupByLibrary.simpleMessage("التقويم"),
     "callUs": MessageLookupByLibrary.simpleMessage("اتصل بنا."),
     "categories": MessageLookupByLibrary.simpleMessage("الفئات"),
     "completed": MessageLookupByLibrary.simpleMessage("مكتمل"),
     "dailyReminders": MessageLookupByLibrary.simpleMessage("تذكير يومي"),
-    "dark": MessageLookupByLibrary.simpleMessage("Dark"),
+    "dark": MessageLookupByLibrary.simpleMessage("ليلي"),
     "diagnosis": MessageLookupByLibrary.simpleMessage("Diagnosis:"),
     "english": MessageLookupByLibrary.simpleMessage("الانجليزية"),
     "enterFirstName": MessageLookupByLibrary.simpleMessage("أدخل الاسم الأول"),
@@ -53,9 +57,10 @@ class MessageLookup extends MessageLookupByLibrary {
     "firstName": MessageLookupByLibrary.simpleMessage("الاسم الأول"),
     "gender": MessageLookupByLibrary.simpleMessage("الجنس"),
     "hello_": MessageLookupByLibrary.simpleMessage("مرحباً منير!"),
+    "home": MessageLookupByLibrary.simpleMessage("رئيسية"),
     "language": MessageLookupByLibrary.simpleMessage("اللغة"),
     "lastName": MessageLookupByLibrary.simpleMessage("الاسم الأخير"),
-    "light": MessageLookupByLibrary.simpleMessage("Light"),
+    "light": MessageLookupByLibrary.simpleMessage("نهاري"),
     "logout": MessageLookupByLibrary.simpleMessage("تسجيل الخروج"),
     "male": MessageLookupByLibrary.simpleMessage("ذكر"),
     "medical_record": MessageLookupByLibrary.simpleMessage("السجلات الطبية"),
@@ -76,9 +81,10 @@ class MessageLookup extends MessageLookupByLibrary {
       "لا يوجد سجلات طبية سابقة.",
     ),
     "notCompleted": MessageLookupByLibrary.simpleMessage("غير مكتمل"),
-    "ok": MessageLookupByLibrary.simpleMessage("OK"),
+    "ok": MessageLookupByLibrary.simpleMessage("حسنا"),
+    "profile": MessageLookupByLibrary.simpleMessage("الحساب"),
     "progressWillBeSaved": MessageLookupByLibrary.simpleMessage(
-      "Your progress will be saved for future visits.",
+      "سوف يتم حفظ تقدمك من اجل زياراتك المستقبلية",
     ),
     "readLess": MessageLookupByLibrary.simpleMessage("اقرأ أقل"),
     "readMore": MessageLookupByLibrary.simpleMessage("اقرأ المزيد"),
@@ -87,13 +93,16 @@ class MessageLookup extends MessageLookupByLibrary {
     "selectBirthdate": MessageLookupByLibrary.simpleMessage("حدد تاريخ ميلادك"),
     "specialities": MessageLookupByLibrary.simpleMessage("الاختصاصات"),
     "submitButton": MessageLookupByLibrary.simpleMessage("إرسال"),
-    "theme": MessageLookupByLibrary.simpleMessage("Theme"),
+    "suggestionsLoadingError": MessageLookupByLibrary.simpleMessage(
+      "حدث خطأ أثناء تحميل الاقتراحات 😢",
+    ),
+    "theme": MessageLookupByLibrary.simpleMessage("النمط"),
     "time": MessageLookupByLibrary.simpleMessage("الوقت"),
     "user_scan": MessageLookupByLibrary.simpleMessage(" رمز QR"),
     "youWantToLogOut": MessageLookupByLibrary.simpleMessage(
-      "Are you sure you want to log out? ",
+      "هل انت متاكد من أنك تود القيام بتسجيل الخروج",
     ),
     "yourLanguage": MessageLookupByLibrary.simpleMessage("اختر اللغة:"),
-    "yourTheme": MessageLookupByLibrary.simpleMessage("Your Theme:"),
+    "yourTheme": MessageLookupByLibrary.simpleMessage("نمطك:"),
   };
 }

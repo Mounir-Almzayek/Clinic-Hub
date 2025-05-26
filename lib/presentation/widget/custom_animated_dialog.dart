@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:project1/app/enums/dialog_state.dart';
 import 'package:project1/app/styles/app_colors.dart';
-import 'package:project1/presentation/widget/aboutUs_dialog.dart';
+import 'package:project1/presentation/widget/about_us_dialog.dart';
 import 'package:project1/presentation/widget/language_dialog.dart';
 import 'package:project1/presentation/widget/logout_dialog.dart';
 import 'package:project1/presentation/widget/qr_code_dialog.dart';
@@ -16,28 +16,28 @@ class CustomAnimatedDialog extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     double height = 0;
-    late Widget witchDaialog;
+    late Widget whichDialog;
 
     switch (state) {
       case DialogState.QRCode:
-        height = 380.h;
-        witchDaialog = QrCodeDialog();
+        height = 410.h;
+        whichDialog = QrCodeDialog();
         break;
       case DialogState.Language:
-        height = 270.h;
-        witchDaialog = LanguageDialog();
+        height = 250.h;
+        whichDialog = LanguageDialog();
         break;
       case DialogState.Theme:
         height = 270.h;
-        witchDaialog = ThemeDialog();
+        whichDialog = ThemeDialog();
         break;
       case DialogState.AboutUs:
         height = 450.h;
-        witchDaialog = AboutusDialog();
+        whichDialog = AboutUsDialog();
         break;
       case DialogState.Logout:
         height = 270.h;
-        witchDaialog = LogoutDialog();
+        whichDialog = LogoutDialog();
         break;
     }
 
@@ -52,7 +52,8 @@ class CustomAnimatedDialog extends StatelessWidget {
               color: AppColors.brightWhite,
               borderRadius: BorderRadius.circular(15.r),
             ),
-            child: witchDaialog),
+            child: whichDialog,
+        ),
       ),
     );
   }

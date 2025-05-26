@@ -345,6 +345,26 @@ class S {
     );
   }
 
+  /// `An error occurred while loading suggestions 😢`
+  String get suggestionsLoadingError {
+    return Intl.message(
+      'An error occurred while loading suggestions 😢',
+      name: 'suggestionsLoadingError',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Add "{value}"`
+  String addValue(Object value) {
+    return Intl.message(
+      'Add "$value"',
+      name: 'addValue',
+      desc: '',
+      args: [value],
+    );
+  }
+
   /// `QR Code`
   String get user_scan {
     return Intl.message('QR Code', name: 'user_scan', desc: '', args: []);
@@ -443,6 +463,21 @@ class S {
   /// `OK`
   String get ok {
     return Intl.message('OK', name: 'ok', desc: '', args: []);
+  }
+
+  /// `Home`
+  String get home {
+    return Intl.message('Home', name: 'home', desc: '', args: []);
+  }
+
+  /// `Archive`
+  String get archive {
+    return Intl.message('Archive', name: 'archive', desc: '', args: []);
+  }
+
+  /// `Profile`
+  String get profile {
+    return Intl.message('Profile', name: 'profile', desc: '', args: []);
   }
 }
 

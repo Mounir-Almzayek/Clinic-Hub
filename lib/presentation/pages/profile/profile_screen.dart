@@ -1,4 +1,3 @@
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
@@ -8,10 +7,12 @@ import 'package:project1/app/routes/app_routes.dart';
 import 'package:project1/app/styles/app_colors.dart';
 import 'package:project1/app/styles/app_text_styles.dart';
 import 'package:project1/generated/l10n.dart';
-import 'package:project1/presentation/widget/dialog_profile.dart';
+import 'package:project1/presentation/widget/custom_animated_dialog.dart';
 import 'package:project1/presentation/widget/profile_info.dart';
 
 class ProfileScreen extends StatelessWidget {
+  const ProfileScreen({super.key});
+
   @override
   Widget build(BuildContext context) {
     final appLocalizations = S.of(context);
@@ -36,77 +37,102 @@ class ProfileScreen extends StatelessWidget {
                 ),
                 Positioned(
                   bottom: 0.h,
-                  right: 15.w,
-                  child: SvgPicture.asset(
-                    'assets/patient_profile.svg',
-                    width: 23.w,
-                    height: 225.w,
+                  left: Directionality.of(context) == TextDirection.rtl ? 15.w : null,
+                  right: Directionality.of(context) == TextDirection.ltr ? 15.w : null,
+                  child: Transform(
+                    alignment: Alignment.center,
+                    transform: Directionality.of(context) == TextDirection.rtl
+                        ? Matrix4.rotationY(3.1416)
+                        : Matrix4.identity(),
+                    child: SvgPicture.asset(
+                      'assets/patient_profile.svg',
+                      width: 23.w,
+                      height: 225.w,
+                    ),
                   ),
                 ),
                 Positioned(
-                    bottom: 10.h,
-                    left: 10.w,
-                    child: SizedBox(
-                      width: 240.w,
-                      child: ListTile(
-                        title: Text("Mounir Al-Mzayek"),
-                        titleTextStyle: AppTextStyles.language(context)
-                            .copyWith(
-                                fontSize: 18.sp,
-                                fontWeight: FontWeight.bold,
-                                color: AppColors.background),
-                        subtitle: Text("0967916041"),
-                        subtitleTextStyle: AppTextStyles.language(context)
-                            .copyWith(color: AppColors.mediumGray),
-                      ),
-                    ))
+                  bottom: 10.h,
+                  left: Directionality.of(context) == TextDirection.ltr ? 20.w : null,
+                  right: Directionality.of(context) == TextDirection.rtl ? 20.w : null,
+                  child: SizedBox(
+                    width: 200.w,
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          "Mounir Al-Mzayek",
+                          style: AppTextStyles.language(context).copyWith(
+                            fontSize: 18.sp,
+                            fontWeight: FontWeight.bold,
+                            color: AppColors.background,
+                          ),
+                        ),
+                        SizedBox(height: 4.h),
+                        Text(
+                          "0967916041",
+                          style: AppTextStyles.language(context).copyWith(
+                            color: AppColors.mediumGray,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
               ],
             ),
           ),
           SizedBox(height: 20.h),
-          profile_info(
-            svgPath: 'assets/user_scan.svg',
-            title: appLocalizations.user_scan,
-            onTap: () => showAnimatedDialog(
-              context,
-              state: DialogState.QRCode,
-            ),
-          ),
-          profile_info(
-            svgPath: 'assets/medical_record.svg',
-            title: appLocalizations.medical_record,
-            onTap: () => context.push(Routes.medicalRecordPath),
-          ),
-          profile_info(
-            svgPath: 'assets/translate.svg',
-            title: appLocalizations.language,
-            onTap: () => showAnimatedDialog(
-              context,
-              state: DialogState.Language,
-            ),
-          ),
-          profile_info(
-            svgPath: 'assets/theme.svg',
-            title: appLocalizations.theme,
-            onTap: () => showAnimatedDialog(
-              context,
-              state: DialogState.Theme,
-            ),
-          ),
-          profile_info(
-            svgPath: 'assets/about_us.svg',
-            title: appLocalizations.aboutUs,
-            onTap: () => showAnimatedDialog(
-              context,
-              state: DialogState.AboutUs,
-            ),
-          ),
-          profile_info(
-            svgPath: 'assets/logout.svg',
-            title: appLocalizations.logout,
-            onTap: () => showAnimatedDialog(
-              context,
-              state: DialogState.Logout,
+          Padding(
+            padding: EdgeInsets.symmetric(horizontal: 10.w),
+            child: Column(
+              children: [
+                ProfileTabs(
+                  svgPath: 'assets/user_scan.svg',
+                  title: appLocalizations.user_scan,
+                  onTap: () => showAnimatedDialog(
+                    context,
+                    state: DialogState.QRCode,
+                  ),
+                ),
+                ProfileTabs(
+                  svgPath: 'assets/medical_record.svg',
+                  title: appLocalizations.medical_record,
+                  onTap: () => context.push(Routes.medicalRecordPath),
+                ),
+                ProfileTabs(
+                  svgPath: 'assets/translate.svg',
+                  title: appLocalizations.language,
+                  onTap: () => showAnimatedDialog(
+                    context,
+                    state: DialogState.Language,
+                  ),
+                ),
+                ProfileTabs(
+                  svgPath: 'assets/theme.svg',
+                  title: appLocalizations.theme,
+                  onTap: () => showAnimatedDialog(
+                    context,
+                    state: DialogState.Theme,
+                  ),
+                ),
+                ProfileTabs(
+                  svgPath: 'assets/about_us.svg',
+                  title: appLocalizations.aboutUs,
+                  onTap: () => showAnimatedDialog(
+                    context,
+                    state: DialogState.AboutUs,
+                  ),
+                ),
+                ProfileTabs(
+                  svgPath: 'assets/logout.svg',
+                  title: appLocalizations.logout,
+                  onTap: () => showAnimatedDialog(
+                    context,
+                    state: DialogState.Logout,
+                  ),
+                ),
+              ],
             ),
           ),
         ],

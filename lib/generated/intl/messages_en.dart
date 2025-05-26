@@ -20,13 +20,17 @@ typedef String MessageIfAbsent(String messageStr, List<dynamic> args);
 class MessageLookup extends MessageLookupByLibrary {
   String get localeName => 'en';
 
+  static String m0(value) => "Add \"${value}\"";
+
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
     "aboutUs": MessageLookupByLibrary.simpleMessage("About Us"),
+    "addValue": m0,
     "appBarTitle": MessageLookupByLibrary.simpleMessage(
       "We Need Some Info About You!",
     ),
     "arabic": MessageLookupByLibrary.simpleMessage("Arabic"),
+    "archive": MessageLookupByLibrary.simpleMessage("Archive"),
     "biography": MessageLookupByLibrary.simpleMessage("Biography"),
     "birthdate": MessageLookupByLibrary.simpleMessage("Birthdate"),
     "book": MessageLookupByLibrary.simpleMessage("Book"),
@@ -59,6 +63,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "firstName": MessageLookupByLibrary.simpleMessage("First Name"),
     "gender": MessageLookupByLibrary.simpleMessage("Gender"),
     "hello_": MessageLookupByLibrary.simpleMessage("Hello Mounier!"),
+    "home": MessageLookupByLibrary.simpleMessage("Home"),
     "language": MessageLookupByLibrary.simpleMessage("Language"),
     "lastName": MessageLookupByLibrary.simpleMessage("Last Name"),
     "light": MessageLookupByLibrary.simpleMessage("Light"),
@@ -85,6 +90,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "notCompleted": MessageLookupByLibrary.simpleMessage("Not Completed"),
     "ok": MessageLookupByLibrary.simpleMessage("OK"),
+    "profile": MessageLookupByLibrary.simpleMessage("Profile"),
     "progressWillBeSaved": MessageLookupByLibrary.simpleMessage(
       "Your progress will be saved for future visits.",
     ),
@@ -97,6 +103,9 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "specialities": MessageLookupByLibrary.simpleMessage("Specialities"),
     "submitButton": MessageLookupByLibrary.simpleMessage("Submit"),
+    "suggestionsLoadingError": MessageLookupByLibrary.simpleMessage(
+      "An error occurred while loading suggestions 😢",
+    ),
     "theme": MessageLookupByLibrary.simpleMessage("Theme"),
     "time": MessageLookupByLibrary.simpleMessage("Time"),
     "user_scan": MessageLookupByLibrary.simpleMessage("QR Code"),

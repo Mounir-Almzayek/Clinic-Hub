@@ -8,6 +8,7 @@ class DoctorInfo {
   final List<SpecialityModel> specialitys;
   final String bioAr;
   final String bioEn;
+  final String workingHours; // ساعات العمل
 
   DoctorInfo({
     required this.id,
@@ -17,5 +18,6 @@ class DoctorInfo {
     required this.specialitys,
     required this.bioAr,
     required this.bioEn,
+    required this.workingHours,
   });
 }

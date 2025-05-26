@@ -1,17 +1,17 @@
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:go_router/go_router.dart';
 import 'package:project1/app/styles/app_colors.dart';
 import 'package:project1/app/styles/app_text_styles.dart';
 import 'package:project1/generated/l10n.dart';
 import 'package:project1/presentation/widget/profile_info.dart';
+import 'package:project1/presentation/widget/back_button_widget.dart';
 
 class MedicalRecordScreen extends StatelessWidget {
+  const MedicalRecordScreen({super.key});
+
   @override
   Widget build(BuildContext context) {
     final appLocalizations = S.of(context);
-    
 
     return Scaffold(
         body: Padding(
@@ -20,31 +20,8 @@ class MedicalRecordScreen extends StatelessWidget {
         children: [
           SizedBox(height: 10.h),
           Padding(
-            padding: EdgeInsets.only(left: 7.w, right: 273.w),
-            child: InkWell(
-              onTap: () => context.pop(context),
-              child: Container(
-                height: 40.h,
-                width: 40.w,
-                decoration: BoxDecoration(
-                  color: AppColors.brightWhite,
-                  borderRadius: BorderRadius.all(Radius.circular(15.r)),
-                  boxShadow: [
-                    BoxShadow(
-                      color: AppColors.lightGray,
-                      spreadRadius: 1,
-                      blurRadius: 8,
-                    )
-                  ],
-                ),
-                child: Center(
-                  child: Icon(
-                    Icons.arrow_left_rounded,
-                    size: 30.sp,
-                  ),
-                ),
-              ),
-            ),
+            padding: EdgeInsets.only(left: 7.w, right: 277.w),
+            child: CustomBackButton(),
           ),
           SizedBox(height: 10.h),
           Center(
@@ -58,8 +35,10 @@ class MedicalRecordScreen extends StatelessWidget {
               child: Center(
                 child: Text(
                   "Mounir".substring(0, 1).toUpperCase(),
-                  style: AppTextStyles.language(context)
-                      .copyWith(fontSize: 32.sp, fontWeight: FontWeight.bold,color: AppColors.brightWhite),
+                  style: AppTextStyles.language(context).copyWith(
+                      fontSize: 32.sp,
+                      fontWeight: FontWeight.bold,
+                      color: AppColors.brightWhite),
                 ),
               ),
             ),
@@ -158,34 +137,31 @@ class MedicalRecordScreen extends StatelessWidget {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          profile_info(
+                          ProfileTabs(
                               svgPath: 'assets/Stethoscope.svg',
                               title: appLocalizations.diagnosis),
                           Padding(
                             padding: EdgeInsets.only(left: 25.w),
                             child: Text(
-                              "•   " +"",
-                              style: AppTextStyles.language(context).copyWith(
-                                color: AppColors.mediumGray
-                              ),
+                              "•   " + "",
+                              style: AppTextStyles.language(context)
+                                  .copyWith(color: AppColors.mediumGray),
                             ),
                           ),
                           Padding(
                             padding: EdgeInsets.only(left: 25.w),
                             child: Text(
-                              "•   " +"" ,
-                              style: AppTextStyles.language(context).copyWith(
-                                color: AppColors.mediumGray
-                              ),
+                              "•   " + "",
+                              style: AppTextStyles.language(context)
+                                  .copyWith(color: AppColors.mediumGray),
                             ),
                           ),
                           Padding(
                             padding: EdgeInsets.only(left: 25.w),
                             child: Text(
-                              "•   " +"",
-                              style: AppTextStyles.language(context).copyWith(
-                                color: AppColors.mediumGray
-                              ),
+                              "•   " + "",
+                              style: AppTextStyles.language(context)
+                                  .copyWith(color: AppColors.mediumGray),
                             ),
                           ),
                         ],

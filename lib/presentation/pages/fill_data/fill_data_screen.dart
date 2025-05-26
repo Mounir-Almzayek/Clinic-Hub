@@ -9,6 +9,7 @@ import '../../widget/custom_text_field.dart';
 import '../../widget/gender_selection.dart';
 import '../../widget/section_title.dart';
 import '../../widget/birthdate_field.dart';
+import '../../widget/suggestion_field.dart';
 
 class FieldDataScreen extends StatelessWidget {
   FieldDataScreen({super.key});
@@ -79,10 +80,14 @@ class FieldDataScreen extends StatelessWidget {
                     SizedBox(height: 10.h),
                     SectionTitle(text: appLocalizations.firstName),
                     SizedBox(height: 10.h),
-                    CustomTextField(
+                    SuggestionField(
                       controller: _firstNameController,
                       hintText: appLocalizations.enterFirstName,
-                      validator: (v) => v?.isEmpty == true ? appLocalizations.requiredField : null,
+                      fetchSuggestions: (query) async {
+                        await Future.delayed(Duration(seconds: 3)); // 👈 لإجبار اللودينغ يظهر
+                          throw Exception();
+                          return ["mmm",query];
+                      },
                     ),
                     SizedBox(height: 28.h),
                     SectionTitle(text: appLocalizations.middleName),

@@ -88,7 +88,25 @@ class DoctorInfoWidget extends StatelessWidget {
                       fontSize: 14.sp,
                       fontWeight: FontWeight.w500,
                     ),
-                  )
+                  ),
+                  SizedBox(height: 4.h),
+                  Row(
+                    children: [
+                      Icon(
+                        Icons.access_time,
+                        size: 14.sp,
+                        color: AppColors.darkGreen,
+                      ),
+                      SizedBox(width: 8.w),
+                      Text(
+                        doctorInfo.workingHours,
+                        style: AppTextStyles.language(context).copyWith(
+                          color: AppColors.mediumGray,
+                          fontSize: 14.sp,
+                        ),
+                      ),
+                    ],
+                  ),
                 ],
               ),
             ),

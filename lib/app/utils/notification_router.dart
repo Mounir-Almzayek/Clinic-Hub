@@ -1,61 +1,81 @@
+import 'package:flutter/material.dart';
 import 'package:flutter/foundation.dart';
+import 'package:go_router/go_router.dart';
+import 'dart:convert';
 
-//TODO
-enum NotificationType { test, category, unknown }
+enum NotificationType {
+  appointmentReminder,
+  medicationReminder,
+  appointmentCancelled,
+}
 
 abstract class NotificationAction {
-  void execute(Map<String, dynamic> data);
+  void execute(Map<String, dynamic> data, BuildContext context);
 }
 
-class TestNotificationAction implements NotificationAction {
+class AppointmentReminderAction implements NotificationAction {
   @override
-  void execute(Map<String, dynamic> data) {
-    //TODO
-  }
-}
-
-class CategoryNotificationAction implements NotificationAction {
-  @override
-  void execute(Map<String, dynamic> data) {
-    //TODO
-  }
-}
-
-class UnknownNotificationAction implements NotificationAction {
-  @override
-  void execute(Map<String, dynamic> data) {
-    if (kDebugMode) {
-      print("Unknown notification type. Data: $data");
+  void execute(Map<String, dynamic> data, BuildContext context) {
+    if (data.containsKey('appointmentId')) {
+      context.push('/appointment/${data['appointmentId']}');
     }
   }
 }
 
+class MedicationReminderAction implements NotificationAction {
+  @override
+  void execute(Map<String, dynamic> data, BuildContext context) {
+    if (data.containsKey('medicationId')) {
+      context.push('/medication/${data['medicationId']}');
+    }
+  }
+}
+
+class AppointmentCancelledAction implements NotificationAction {
+  @override
+  void execute(Map<String, dynamic> data, BuildContext context) {
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(data['reason'] ?? 'تم إلغاء الموعد'),
+        duration: const Duration(seconds: 3),
+      ),
+    );
+  }
+}
+
 class NotificationRouter {
-  NotificationType _getNotificationType(Map<String, dynamic> data) {
-    switch (data['type']) {
-      case 'test':
-        return NotificationType.test;
-      case 'category':
-        return NotificationType.category;
+  NotificationType _getNotificationType(String type) {
+    switch (type) {
+      case 'appointment_reminder':
+        return NotificationType.appointmentReminder;
+      case 'medication_reminder':
+        return NotificationType.medicationReminder;
+      case 'appointment_cancelled':
+        return NotificationType.appointmentCancelled;
       default:
-        return NotificationType.unknown;
+        return NotificationType.appointmentReminder;
     }
   }
 
   NotificationAction _getAction(NotificationType type) {
     switch (type) {
-      case NotificationType.test:
-        return TestNotificationAction();
-      case NotificationType.category:
-        return CategoryNotificationAction();
-      default:
-        return UnknownNotificationAction();
+      case NotificationType.appointmentReminder:
+        return AppointmentReminderAction();
+      case NotificationType.medicationReminder:
+        return MedicationReminderAction();
+      case NotificationType.appointmentCancelled:
+        return AppointmentCancelledAction();
     }
   }
 
-  void route(Map<String, dynamic> data) {
-    final type = _getNotificationType(data);
-    final action = _getAction(type);
-    action.execute(data);
+  void route(String payload, BuildContext context) {
+    try {
+      final data = jsonDecode(payload) as Map<String, dynamic>;
+      final type = _getNotificationType(data['type'] as String);
+      final action = _getAction(type);
+      action.execute(data, context);
+    } catch (e) {
+      debugPrint('Error routing notification: $e');
+    }
   }
 }

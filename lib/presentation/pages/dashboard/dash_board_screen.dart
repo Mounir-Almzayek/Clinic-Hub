@@ -9,12 +9,16 @@ import 'package:project1/presentation/pages/homepage/home_screen.dart';
 import 'package:project1/presentation/pages/profile/profile_screen.dart';
 import '../archive/archive_page.dart';
 import '../search/search_page.dart';
+import '../../../generated/l10n.dart';
+
 
 class DashBoardScreen extends StatelessWidget {
   const DashBoardScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
+    final appLocalizations = S.of(context);
+
     return BlocBuilder<DashboardCubit, int>(
       builder: (context, tabIndex) {
         return Scaffold(
@@ -52,25 +56,25 @@ class DashBoardScreen extends StatelessWidget {
                   isSelected: tabIndex == 0,
                   icon: 'assets/home.svg',
                   iconS: 'assets/home.svg',
-                  label: 'Home',
+                  label: appLocalizations.home,
                 ),
                 _bottomNavigationBarItem(
                   isSelected: tabIndex == 1,
                   icon: 'assets/archive.svg',
                   iconS: 'assets/archive.svg',
-                  label: 'Archive',
+                  label: appLocalizations.archive,
                 ),
                 _bottomNavigationBarItem(
                   isSelected: tabIndex == 2,
                   icon: 'assets/book.svg',
                   iconS: 'assets/book.svg',
-                  label: 'Book',
+                  label: appLocalizations.book,
                 ),
                 _bottomNavigationBarItem(
                   isSelected: tabIndex == 3,
                   icon: 'assets/profile.svg',
                   iconS: 'assets/profile.svg',
-                  label: 'Profile',
+                  label: appLocalizations.profile,
                 ),
               ],
             ),
