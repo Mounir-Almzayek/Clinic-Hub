@@ -9,7 +9,7 @@ import 'app/service/storage_service.dart';
 import 'data/repositories/settings_local_repository.dart';
 import 'generated/l10n.dart';
 
-void main() async{
+void main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
   await StorageService.init();

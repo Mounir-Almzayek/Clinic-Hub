@@ -15,7 +15,6 @@ class OnboardingScreen extends StatefulWidget {
 class _OnboardingScreenState extends State<OnboardingScreen> {
   int currentPage = 0;
   PageController _pageController = PageController();
-  
 
   List<Map<String, String>> onboardingData = [
     {
@@ -47,7 +46,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
             child: SvgPicture.asset(
               "assets/background.svg",
               width: 325.w,
-              height: 270.h, 
+              height: 270.h,
             ),
           ),
           Positioned(

@@ -1,5 +1,6 @@
 import 'package:go_router/go_router.dart';
 import 'package:project1/data/models/doctor_info.dart';
+import 'package:project1/presentation/pages/login/login_screen.dart';
 import 'package:project1/presentation/pages/onboarding/onboarding_screen.dart';
 import '../../presentation/pages/book/book_page.dart';
 import '../../presentation/pages/dashboard/dash_board_page.dart';
@@ -9,7 +10,7 @@ import 'app_routes.dart';
 
 class Pages {
   static final GoRouter appRouter = GoRouter(
-    initialLocation: Routes.splashPath,
+    initialLocation: Routes.loginPath,
     routes: [
       GoRoute(
         path: Routes.splashPath,
@@ -19,6 +20,13 @@ class Pages {
         },
       ),
 
+      GoRoute(
+        path: Routes.loginPath,
+        name: Routes.login,
+        builder: (context, state) {
+          return LoginSwitcher();
+        },
+      ),
       GoRoute(
         path: Routes.fillDataPath,
         name: Routes.fillData,
@@ -35,7 +43,7 @@ class Pages {
         },
       ),
 
-       GoRoute(
+      GoRoute(
         path: Routes.homePath,
         name: Routes.home,
         builder: (context, state) {
@@ -48,10 +56,11 @@ class Pages {
         name: Routes.booking,
         builder: (context, state) {
           final extraData = state.extra as DoctorInfo;
-          return BookPage(doctorInfo: extraData,);
+          return BookPage(
+            doctorInfo: extraData,
+          );
         },
       ),
-
 
       // GoRoute(
       //   path: Routes.verifyPath,
