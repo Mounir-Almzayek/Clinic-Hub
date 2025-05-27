@@ -5,6 +5,7 @@ import 'package:project1/presentation/pages/medicalRecord/medical_record_screen.
 import '../../presentation/pages/book/book_page.dart';
 import '../../presentation/pages/dashboard/dash_board_page.dart';
 import '../../presentation/pages/fill_data/fill_data_screen.dart';
+import '../../presentation/pages/login/login_screen.dart';
 import '../../presentation/pages/splash/splash_page.dart';
 import 'app_routes.dart';
 
@@ -20,6 +21,13 @@ class Pages {
         },
       ),
 
+      GoRoute(
+        path: Routes.loginPath,
+        name: Routes.login,
+        builder: (context, state) {
+          return LoginSwitcher();
+        },
+      ),
       GoRoute(
         path: Routes.fillDataPath,
         name: Routes.fillData,
