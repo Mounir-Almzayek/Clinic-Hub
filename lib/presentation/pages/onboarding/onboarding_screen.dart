@@ -8,13 +8,15 @@ import 'package:project1/presentation/widget/circle_button.dart';
 import 'package:project1/presentation/widget/onboarding_widget/container_column.dart';
 
 class OnboardingScreen extends StatefulWidget {
+  const OnboardingScreen({super.key});
+
   @override
   _OnboardingScreenState createState() => _OnboardingScreenState();
 }
 
 class _OnboardingScreenState extends State<OnboardingScreen> {
   int currentPage = 0;
-  PageController _pageController = PageController();
+  final PageController _pageController = PageController();
 
   List<Map<String, String>> onboardingData = [
     {
@@ -75,7 +77,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
           ),
           Positioned(
             bottom: 0,
-            child: container_column(
+            child: ContainerColumn(
               onboardingData: onboardingData,
               currentPage: currentPage,
             ),
@@ -104,7 +106,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
         curve: Curves.easeInOut,
       );
     } else {
-      context.go(Routes.homePath);
+      context.go(Routes.userHomePath);
     }
   }
 }

@@ -30,7 +30,7 @@ class SelectableCategories extends StatelessWidget {
           color: isSelected ? AppColors.darkGreen : AppColors.brightWhite,
           boxShadow: [
             BoxShadow(
-              color: Colors.black.withOpacity(0.05),
+              color: Colors.black.withValues(alpha:0.05),
               blurRadius: 4,
               offset: Offset(0, 2),
             ),

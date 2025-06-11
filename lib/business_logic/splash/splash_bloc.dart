@@ -1,4 +1,5 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
+import '../../app/enums/user_role.dart';
 import '../../data/repositories/auth_local_repository.dart';
 import '../../data/repositories/settings_local_repository.dart';
 import 'splash_event.dart';
@@ -9,12 +10,14 @@ class SplashBloc extends Bloc<SplashEvent, SplashState> {
     on<SplashCheckStatus>(_onCheckStatus);
   }
 
-  void _onCheckStatus(SplashCheckStatus event, Emitter<SplashState> emit) async {
+  void _onCheckStatus(
+      SplashCheckStatus event, Emitter<SplashState> emit) async {
     await Future.delayed(const Duration(milliseconds: 800));
 
     final isFirstTime = SettingsLocalRepository.isAppOpenedForFirstTime();
     final token = AuthLocalRepository.retrieveToken();
-    final isDataRequired = AuthLocalRepository.isUserDataRequired();
+    final isFilledData = AuthLocalRepository.isFilledData();
+    final role = AuthLocalRepository.retrieveRole();
 
     if (isFirstTime) {
       SettingsLocalRepository.markAppAsOpened();
@@ -27,11 +30,15 @@ class SplashBloc extends Bloc<SplashEvent, SplashState> {
       return;
     }
 
-    if (isDataRequired) {
+    if (!isFilledData) {
       emit(SplashDataNeeded());
       return;
     }
 
-    emit(SplashAppReady());
+    if (role == UserRole.doctor) {
+      emit(SplashAppReadyAsDoctor());
+    } else {
+      emit(SplashAppReadyAsUser());
+    }
   }
 }

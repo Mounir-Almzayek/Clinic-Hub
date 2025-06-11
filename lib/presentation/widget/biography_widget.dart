@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:project1/app/styles/app_colors.dart';
 import 'package:project1/app/styles/app_text_styles.dart';
 import 'package:readmore/readmore.dart';

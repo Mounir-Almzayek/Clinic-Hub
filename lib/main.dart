@@ -28,8 +28,10 @@ class MyApp extends StatelessWidget {
       designSize: const Size(360, 800),
       minTextAdapt: true,
       builder: (context, child) {
-        Future.microtask(() => FirebaseService.init(context));
-        Future.microtask(() => LocalNotificationService.initialize(context));
+        Future.microtask(() {
+          FirebaseService.init(context);
+          LocalNotificationService.initialize(context);
+        });
         return MultiBlocProvider(
           providers: [
             BlocProvider<LanguageCubit>(

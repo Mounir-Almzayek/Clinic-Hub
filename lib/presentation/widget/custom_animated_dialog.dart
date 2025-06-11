@@ -15,28 +15,22 @@ class CustomAnimatedDialog extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    double height = 0;
     late Widget whichDialog;
 
     switch (state) {
-      case DialogState.QRCode:
-        height = 410.h;
+      case DialogState.qrCode:
         whichDialog = QrCodeDialog();
         break;
-      case DialogState.Language:
-        height = 250.h;
+      case DialogState.language:
         whichDialog = LanguageDialog();
         break;
-      case DialogState.Theme:
-        height = 270.h;
+      case DialogState.theme:
         whichDialog = ThemeDialog();
         break;
-      case DialogState.AboutUs:
-        height = 450.h;
+      case DialogState.aboutUs:
         whichDialog = AboutUsDialog();
         break;
-      case DialogState.Logout:
-        height = 270.h;
+      case DialogState.logout:
         whichDialog = LogoutDialog();
         break;
     }
@@ -46,7 +40,6 @@ class CustomAnimatedDialog extends StatelessWidget {
         color: Colors.transparent,
         child: Container(
             width: 300.w,
-            height: height,
             padding: const EdgeInsets.all(25),
             decoration: BoxDecoration(
               color: AppColors.brightWhite,

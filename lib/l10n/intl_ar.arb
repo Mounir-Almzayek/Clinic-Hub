@@ -17,7 +17,7 @@
   "requiredField": "مطلوب",
   "male": "ذكر",
   "female": "انثى",
-  "hello_": "مرحباً منير!",
+  "hello": "مرحبا {value}!",
   "completed": "مكتمل",
   "notCompleted": "غير مكتمل",
   "dailyReminders": "تذكير يومي",
@@ -58,5 +58,37 @@
   "ok":"حسنا",
   "home": "رئيسية",
   "archive": "أرشيف",
-  "profile": "الحساب"
+  "profile": "الحساب",
+  "loginAs": "أدخل رقم هاتفك المحمول لإكمال تسجيل الدخول كـ {role}",
+  "@loginAs": {
+    "placeholders": {
+      "role": {
+        "type": "String"
+      }
+    }
+  },
+  "doctor": "طبيب",
+  "patient": "مريض",
+  "phoneNumber": "رقم الهاتف",
+  "sendCode": "إرسال الرمز",
+  "phoneEmpty": "الرجاء إدخال رقم الهاتف",
+  "phoneInvalid": "يجب أن يكون رقم الهاتف 10 أرقام ويبدأ بـ 09",
+  "verificationCodeSent": "تم إرسال رمز التحقق إليك بنجاح.",
+  "useItHere": "استخدمه هنا.",
+  "checkCode": "التحقق من الرمز",
+  "otpEmpty": "الرجاء إدخال رمز التحقق",
+  "otpIncomplete": "الرجاء إدخال جميع الأرقام الأربعة لرمز التحقق",
+  "verificationSuccess": "تم التحقق بنجاح",
+  "completeProfile": "الرجاء إكمال ملفك الشخصي",
+  "enterCode": "أدخل رمز التحقق",
+  "@enterCode": {
+    "description": "Text shown in the OTP input field"
+  },
+  "doctorDetail": "معلومات الطبيب",
+  "howCanIHelpYou": "كيف يمكنني تقديم المساعدة",
+  "scanQrCode": "مسح رمز QR",
+  "askPatientToOpenQr": "اطلب من المريض فتح رمز QR الخاص بملفه الشخصي.",
+  "todaySessions": "جلسات اليوم",
+  "remaining": "متبقي",
+  "tapToScan": "اضغط لمسح QR المريض"
 }

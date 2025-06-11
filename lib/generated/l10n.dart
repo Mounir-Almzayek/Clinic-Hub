@@ -190,9 +190,14 @@ class S {
     return Intl.message('Female', name: 'female', desc: '', args: []);
   }
 
-  /// `Hello Mounier!`
-  String get hello_ {
-    return Intl.message('Hello Mounier!', name: 'hello_', desc: '', args: []);
+  /// `Hello {value}!`
+  String hello(Object value) {
+    return Intl.message(
+      'Hello $value!',
+      name: 'hello',
+      desc: '',
+      args: [value],
+    );
   }
 
   /// `Completed`
@@ -270,10 +275,10 @@ class S {
     return Intl.message('Search here...', name: 'search', desc: '', args: []);
   }
 
-  /// `Let’s find\nyour top doctor!`
+  /// `Let's find\nyour top doctor!`
   String get findTopDoctor {
     return Intl.message(
-      'Let’s find\nyour top doctor!',
+      'Let\'s find\nyour top doctor!',
       name: 'findTopDoctor',
       desc: '',
       args: [],
@@ -478,6 +483,196 @@ class S {
   /// `Profile`
   String get profile {
     return Intl.message('Profile', name: 'profile', desc: '', args: []);
+  }
+
+  /// `Enter your phone number to complete your login as a {role}`
+  String loginAs(Object role) {
+    return Intl.message(
+      'Enter your phone number to complete your login as a $role',
+      name: 'loginAs',
+      desc: '',
+      args: [role],
+    );
+  }
+
+  /// `Doctor`
+  String get doctor {
+    return Intl.message('Doctor', name: 'doctor', desc: '', args: []);
+  }
+
+  /// `Patient`
+  String get patient {
+    return Intl.message('Patient', name: 'patient', desc: '', args: []);
+  }
+
+  /// `Phone number`
+  String get phoneNumber {
+    return Intl.message(
+      'Phone number',
+      name: 'phoneNumber',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Send code`
+  String get sendCode {
+    return Intl.message('Send code', name: 'sendCode', desc: '', args: []);
+  }
+
+  /// `Please enter your phone number`
+  String get phoneEmpty {
+    return Intl.message(
+      'Please enter your phone number',
+      name: 'phoneEmpty',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Phone number must be 10 digits and start with 09`
+  String get phoneInvalid {
+    return Intl.message(
+      'Phone number must be 10 digits and start with 09',
+      name: 'phoneInvalid',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `A verification code has been sent to you successfully.`
+  String get verificationCodeSent {
+    return Intl.message(
+      'A verification code has been sent to you successfully.',
+      name: 'verificationCodeSent',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Use it here.`
+  String get useItHere {
+    return Intl.message('Use it here.', name: 'useItHere', desc: '', args: []);
+  }
+
+  /// `Check the code`
+  String get checkCode {
+    return Intl.message(
+      'Check the code',
+      name: 'checkCode',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Please enter the verification code`
+  String get otpEmpty {
+    return Intl.message(
+      'Please enter the verification code',
+      name: 'otpEmpty',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Please enter all 4 digits of the verification code`
+  String get otpIncomplete {
+    return Intl.message(
+      'Please enter all 4 digits of the verification code',
+      name: 'otpIncomplete',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Verification successful`
+  String get verificationSuccess {
+    return Intl.message(
+      'Verification successful',
+      name: 'verificationSuccess',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Please complete your profile`
+  String get completeProfile {
+    return Intl.message(
+      'Please complete your profile',
+      name: 'completeProfile',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Enter verification code`
+  String get enterCode {
+    return Intl.message(
+      'Enter verification code',
+      name: 'enterCode',
+      desc: 'Text shown in the OTP input field',
+      args: [],
+    );
+  }
+
+  /// `Doctor Detail`
+  String get doctorDetail {
+    return Intl.message(
+      'Doctor Detail',
+      name: 'doctorDetail',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `How can i help you`
+  String get howCanIHelpYou {
+    return Intl.message(
+      'How can i help you',
+      name: 'howCanIHelpYou',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Scan QR Code`
+  String get scanQrCode {
+    return Intl.message('Scan QR Code', name: 'scanQrCode', desc: '', args: []);
+  }
+
+  /// `Ask the patient to open their profile's QR code.`
+  String get askPatientToOpenQr {
+    return Intl.message(
+      'Ask the patient to open their profile\'s QR code.',
+      name: 'askPatientToOpenQr',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Today's Sessions`
+  String get todaySessions {
+    return Intl.message(
+      'Today\'s Sessions',
+      name: 'todaySessions',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Remaining`
+  String get remaining {
+    return Intl.message('Remaining', name: 'remaining', desc: '', args: []);
+  }
+
+  /// `Tap to scan patient's QR code`
+  String get tapToScan {
+    return Intl.message(
+      'Tap to scan patient\'s QR code',
+      name: 'tapToScan',
+      desc: '',
+      args: [],
+    );
   }
 }
 

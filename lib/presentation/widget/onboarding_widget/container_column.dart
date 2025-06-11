@@ -3,11 +3,11 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:project1/app/styles/app_colors.dart';
 import 'package:smooth_page_indicator/smooth_page_indicator.dart';
 
-class container_column extends StatelessWidget {
+class ContainerColumn extends StatelessWidget {
   final List<Map<String, String>> onboardingData;
   final int currentPage;
 
-  const container_column({
+  const ContainerColumn({
     super.key,
     required this.onboardingData,
     required this.currentPage,

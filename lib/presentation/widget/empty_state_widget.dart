@@ -9,7 +9,7 @@ import 'package:project1/generated/l10n.dart';
 class EmptyStateWidget extends StatelessWidget {
   final EmptyState state;
 
-  EmptyStateWidget({super.key, required this.state});
+  const EmptyStateWidget({super.key, required this.state});
 
   @override
   Widget build(BuildContext context) {
@@ -38,10 +38,7 @@ class EmptyStateWidget extends StatelessWidget {
         svgPath = 'assets/call_us.svg';
         message = appLocalizations.noDisease;
         break;
-      default:
-        svgPath = 'assets/call_us.svg';
-        message = 'There is no result';
-    }
+      }
 
     return Column(
       children: [

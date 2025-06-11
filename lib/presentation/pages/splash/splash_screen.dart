@@ -16,15 +16,15 @@ class SplashScreen extends StatelessWidget {
     return BlocListener<SplashBloc, SplashState>(
       listener: (context, state) {
         if (state is SplashFirstLaunch) {
-          // TODO: Navigate or handle
-          context.go(Routes.onboardingPath);
+          context.go(Routes.onboarding);
         } else if (state is SplashUnregistered) {
-          // TODO
-          context.go(Routes.homePath);
+          context.go(Routes.userHomePath);
         } else if (state is SplashDataNeeded) {
           context.go(Routes.fillDataPath);
-        } else if (state is SplashAppReady) {
-          // TODO
+        } else if (state is SplashAppReadyAsDoctor) {
+          context.go(Routes.doctorHomePath);
+        } else if (state is SplashAppReadyAsUser) {
+          context.go(Routes.userHomePath);
         }
       },
       child: Scaffold(
@@ -50,7 +50,7 @@ class SplashScreen extends StatelessWidget {
                 height: 425.w,
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
-                  color: Colors.white.withOpacity(0.1),
+                  color: Colors.white.withValues(alpha: 0.1),
                 ),
               ),
             ),
@@ -62,7 +62,7 @@ class SplashScreen extends StatelessWidget {
                 height: 425.w,
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
-                  color: Colors.white.withOpacity(0.1),
+                  color: Colors.white.withValues(alpha: 0.1),
                 ),
               ),
             ),

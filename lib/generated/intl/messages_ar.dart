@@ -22,6 +22,11 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static String m0(value) => "إضافة \"${value}\"";
 
+  static String m1(value) => "مرحبا ${value}!";
+
+  static String m2(role) =>
+      "أدخل رقم هاتفك المحمول لإكمال تسجيل الدخول كـ ${role}";
+
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
     "aboutUs": MessageLookupByLibrary.simpleMessage("حول"),
@@ -31,6 +36,9 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "arabic": MessageLookupByLibrary.simpleMessage("العربية"),
     "archive": MessageLookupByLibrary.simpleMessage("أرشيف"),
+    "askPatientToOpenQr": MessageLookupByLibrary.simpleMessage(
+      "اطلب من المريض فتح رمز QR الخاص بملفه الشخصي.",
+    ),
     "biography": MessageLookupByLibrary.simpleMessage("السيرة الذاتية"),
     "birthdate": MessageLookupByLibrary.simpleMessage("تاريخ الميلاد"),
     "book": MessageLookupByLibrary.simpleMessage("حجز"),
@@ -38,11 +46,18 @@ class MessageLookup extends MessageLookupByLibrary {
     "calendar": MessageLookupByLibrary.simpleMessage("التقويم"),
     "callUs": MessageLookupByLibrary.simpleMessage("اتصل بنا."),
     "categories": MessageLookupByLibrary.simpleMessage("الفئات"),
+    "checkCode": MessageLookupByLibrary.simpleMessage("التحقق من الرمز"),
+    "completeProfile": MessageLookupByLibrary.simpleMessage(
+      "الرجاء إكمال ملفك الشخصي",
+    ),
     "completed": MessageLookupByLibrary.simpleMessage("مكتمل"),
     "dailyReminders": MessageLookupByLibrary.simpleMessage("تذكير يومي"),
     "dark": MessageLookupByLibrary.simpleMessage("ليلي"),
     "diagnosis": MessageLookupByLibrary.simpleMessage("Diagnosis:"),
+    "doctor": MessageLookupByLibrary.simpleMessage("طبيب"),
+    "doctorDetail": MessageLookupByLibrary.simpleMessage("معلومات الطبيب"),
     "english": MessageLookupByLibrary.simpleMessage("الانجليزية"),
+    "enterCode": MessageLookupByLibrary.simpleMessage("أدخل رمز التحقق"),
     "enterFirstName": MessageLookupByLibrary.simpleMessage("أدخل الاسم الأول"),
     "enterLastName": MessageLookupByLibrary.simpleMessage("أدخل الاسم الأخير"),
     "enterMiddleName": MessageLookupByLibrary.simpleMessage("أدخل اسم الأب"),
@@ -56,11 +71,15 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "firstName": MessageLookupByLibrary.simpleMessage("الاسم الأول"),
     "gender": MessageLookupByLibrary.simpleMessage("الجنس"),
-    "hello_": MessageLookupByLibrary.simpleMessage("مرحباً منير!"),
+    "hello": m1,
     "home": MessageLookupByLibrary.simpleMessage("رئيسية"),
+    "howCanIHelpYou": MessageLookupByLibrary.simpleMessage(
+      "كيف يمكنني تقديم المساعدة",
+    ),
     "language": MessageLookupByLibrary.simpleMessage("اللغة"),
     "lastName": MessageLookupByLibrary.simpleMessage("الاسم الأخير"),
     "light": MessageLookupByLibrary.simpleMessage("نهاري"),
+    "loginAs": m2,
     "logout": MessageLookupByLibrary.simpleMessage("تسجيل الخروج"),
     "male": MessageLookupByLibrary.simpleMessage("ذكر"),
     "medical_record": MessageLookupByLibrary.simpleMessage("السجلات الطبية"),
@@ -82,23 +101,47 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "notCompleted": MessageLookupByLibrary.simpleMessage("غير مكتمل"),
     "ok": MessageLookupByLibrary.simpleMessage("حسنا"),
+    "otpEmpty": MessageLookupByLibrary.simpleMessage("الرجاء إدخال رمز التحقق"),
+    "otpIncomplete": MessageLookupByLibrary.simpleMessage(
+      "الرجاء إدخال جميع الأرقام الأربعة لرمز التحقق",
+    ),
+    "patient": MessageLookupByLibrary.simpleMessage("مريض"),
+    "phoneEmpty": MessageLookupByLibrary.simpleMessage(
+      "الرجاء إدخال رقم الهاتف",
+    ),
+    "phoneInvalid": MessageLookupByLibrary.simpleMessage(
+      "يجب أن يكون رقم الهاتف 10 أرقام ويبدأ بـ 09",
+    ),
+    "phoneNumber": MessageLookupByLibrary.simpleMessage("رقم الهاتف"),
     "profile": MessageLookupByLibrary.simpleMessage("الحساب"),
     "progressWillBeSaved": MessageLookupByLibrary.simpleMessage(
       "سوف يتم حفظ تقدمك من اجل زياراتك المستقبلية",
     ),
     "readLess": MessageLookupByLibrary.simpleMessage("اقرأ أقل"),
     "readMore": MessageLookupByLibrary.simpleMessage("اقرأ المزيد"),
+    "remaining": MessageLookupByLibrary.simpleMessage("متبقي"),
     "requiredField": MessageLookupByLibrary.simpleMessage("مطلوب"),
+    "scanQrCode": MessageLookupByLibrary.simpleMessage("مسح رمز QR"),
     "search": MessageLookupByLibrary.simpleMessage("ابحث هنا..."),
     "selectBirthdate": MessageLookupByLibrary.simpleMessage("حدد تاريخ ميلادك"),
+    "sendCode": MessageLookupByLibrary.simpleMessage("إرسال الرمز"),
     "specialities": MessageLookupByLibrary.simpleMessage("الاختصاصات"),
     "submitButton": MessageLookupByLibrary.simpleMessage("إرسال"),
     "suggestionsLoadingError": MessageLookupByLibrary.simpleMessage(
       "حدث خطأ أثناء تحميل الاقتراحات 😢",
     ),
+    "tapToScan": MessageLookupByLibrary.simpleMessage("اضغط لمسح QR المريض"),
     "theme": MessageLookupByLibrary.simpleMessage("النمط"),
     "time": MessageLookupByLibrary.simpleMessage("الوقت"),
+    "todaySessions": MessageLookupByLibrary.simpleMessage("جلسات اليوم"),
+    "useItHere": MessageLookupByLibrary.simpleMessage("استخدمه هنا."),
     "user_scan": MessageLookupByLibrary.simpleMessage(" رمز QR"),
+    "verificationCodeSent": MessageLookupByLibrary.simpleMessage(
+      "تم إرسال رمز التحقق إليك بنجاح.",
+    ),
+    "verificationSuccess": MessageLookupByLibrary.simpleMessage(
+      "تم التحقق بنجاح",
+    ),
     "youWantToLogOut": MessageLookupByLibrary.simpleMessage(
       "هل انت متاكد من أنك تود القيام بتسجيل الخروج",
     ),

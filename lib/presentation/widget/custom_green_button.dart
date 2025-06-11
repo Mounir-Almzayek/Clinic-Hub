@@ -27,7 +27,7 @@ class CustomGreenButton extends StatelessWidget {
       child: Container(
         decoration: BoxDecoration(
           color: disabled
-              ? AppColors.mediumGreen
+              ? AppColors.darkGreen.withValues(alpha: 0.5)
               : AppColors.darkGreen,
           borderRadius: BorderRadius.circular(14.r),
         ),

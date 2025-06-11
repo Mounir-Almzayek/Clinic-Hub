@@ -8,12 +8,17 @@ class BirthdateField extends StatelessWidget {
   final String hintText;
   final String? errorText;
   final TextEditingController controller;
+  final ValueChanged<String>? onChanged;
+  final String? Function(String?)? validator;
+
 
   const BirthdateField({
     super.key,
     required this.hintText,
     this.errorText,
     required this.controller,
+    this.onChanged,
+    this.validator,
   });
 
   Future<void> _selectDate(BuildContext context) async {
@@ -34,7 +39,10 @@ class BirthdateField extends StatelessWidget {
     final isRtl = Localizations.localeOf(context).languageCode == 'ar';
 
     return TextFormField(
+      onChanged: onChanged,
       controller: controller,
+      validator: validator,
+      autovalidateMode: AutovalidateMode.onUserInteraction,
       readOnly: true,
       onTap: () => _selectDate(context),
       decoration: InputDecoration(

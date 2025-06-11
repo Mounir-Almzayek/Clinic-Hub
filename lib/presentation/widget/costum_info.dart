@@ -4,14 +4,14 @@ import 'package:flutter_svg/svg.dart';
 import 'package:project1/app/styles/app_colors.dart';
 import 'package:project1/app/styles/app_text_styles.dart';
 
-class CostumInfo extends StatelessWidget {
+class CustomInfo extends StatelessWidget {
   final String title;
   final String timeToTake;
   final String? stateOfMedication;
   final String leadingSvgPath;
   final String? trailingSvgPath;
   final VoidCallback? onTap;
-  CostumInfo({
+  const CustomInfo({
     super.key,
     required this.title,
     required this.timeToTake,
@@ -29,10 +29,9 @@ class CostumInfo extends StatelessWidget {
         borderRadius: BorderRadius.all(Radius.circular(14.r)),
         child: Container(
           color: AppColors.brightWhite,
-          height: 90.h,
           width: double.infinity,
           child: Padding(
-            padding: const EdgeInsets.all(15.0),
+            padding: EdgeInsets.all(15.w),
             child: Row(
               children: [
                 SizedBox(
@@ -50,26 +49,12 @@ class CostumInfo extends StatelessWidget {
                         style: AppTextStyles.language(context)
                             .copyWith(fontSize: 16.sp, color: AppColors.dark),
                       ),
-                      SizedBox(height: 7.h),
-                      Row(
-                        children: [
-                          Text(
-                            timeToTake,
-                            style: AppTextStyles.language(context)
-                                .copyWith(color: AppColors.mediumGray),
-                          ),
-                          Text(
-                            "  •  ",
-                            style: AppTextStyles.language(context)
-                                .copyWith(color: AppColors.darkGray),
-                          ),
-                          Text(
-                            stateOfMedication!,
-                            style: AppTextStyles.language(context)
-                                .copyWith(color: AppColors.mediumGray),
-                          ),
-                        ],
-                      )
+                      SizedBox(height: 5.h),
+                      Text(
+                        "$timeToTake  •  ${stateOfMedication!}",
+                        style: AppTextStyles.language(context)
+                            .copyWith(color: AppColors.mediumGray),
+                      ),
                     ],
                   ),
                 ),

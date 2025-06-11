@@ -62,8 +62,10 @@ class FirebaseService {
 
   static Future<void> _getDeviceToken() async {
     _fcmToken = await _messaging.getToken();
-    if (_fcmToken != null && kDebugMode) {
-      print("FCM Token: $_fcmToken");
+    if (_fcmToken != null) {
+      if (kDebugMode) {
+        print("FCM Token: $_fcmToken");
+      }
     }
   }
 

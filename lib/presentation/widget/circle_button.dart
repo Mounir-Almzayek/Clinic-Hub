@@ -6,7 +6,7 @@ class CircleButton extends StatelessWidget {
   final Icon icon;
   final Function() onPressed;
 
-  CircleButton({
+  const CircleButton({
     super.key,
     required this.icon,
     required this.onPressed,

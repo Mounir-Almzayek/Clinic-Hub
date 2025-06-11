@@ -1,6 +1,6 @@
 class APIConfig {
-  static const String host = "nerd-back.point-dev.net";
-  // static const String apiKey = 'pk.2bf11c9ca2f6f9284a05229be07b1c0f';
+  static const String host =
+      "clininc-system-awekndb3p-abdulrahmanabdos-projects.vercel.app/api";
 
   static String get baseUrl => "https://$host";
   static String get appAPI => "$baseUrl/api";

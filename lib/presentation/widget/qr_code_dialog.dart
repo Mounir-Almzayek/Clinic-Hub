@@ -14,6 +14,7 @@ class QrCodeDialog extends StatelessWidget {
     final appLocalizations = S.of(context);
 
     return Column(
+      mainAxisSize: MainAxisSize.min,
       children: [
         SizedBox(height: 20.h),
         Center(

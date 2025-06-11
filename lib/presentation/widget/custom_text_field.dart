@@ -68,12 +68,12 @@ class CustomTextField extends StatelessWidget {
         ),
         suffixIcon: suffixSvg != null
             ? GestureDetector(
-          onTap: onSuffixTap,
-          child: Padding(
-            padding: EdgeInsets.all(12.r),
-            child: SvgPicture.asset(suffixSvg!),
-          ),
-        )
+                onTap: onSuffixTap,
+                child: Padding(
+                  padding: EdgeInsets.all(12.r),
+                  child: SvgPicture.asset(suffixSvg!),
+                ),
+              )
             : null,
       ),
       style: AppTextStyles.language(context).copyWith(

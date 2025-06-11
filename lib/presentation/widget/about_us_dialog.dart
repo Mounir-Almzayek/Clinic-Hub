@@ -14,6 +14,7 @@ class AboutUsDialog extends StatelessWidget {
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
+      mainAxisSize: MainAxisSize.min,
       children: [
         Text(
           "${appLocalizations.aboutUs} :",
@@ -25,7 +26,8 @@ class AboutUsDialog extends StatelessWidget {
         CustomGreenButton(
             onTap: () => context.pop(),
             isLoading: false,
-            buttonText: appLocalizations.ok)
+            buttonText: appLocalizations.ok,
+        )
       ],
     );
   }

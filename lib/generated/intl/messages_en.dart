@@ -22,6 +22,11 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static String m0(value) => "Add \"${value}\"";
 
+  static String m1(value) => "Hello ${value}!";
+
+  static String m2(role) =>
+      "Enter your phone number to complete your login as a ${role}";
+
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
     "aboutUs": MessageLookupByLibrary.simpleMessage("About Us"),
@@ -31,6 +36,9 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "arabic": MessageLookupByLibrary.simpleMessage("Arabic"),
     "archive": MessageLookupByLibrary.simpleMessage("Archive"),
+    "askPatientToOpenQr": MessageLookupByLibrary.simpleMessage(
+      "Ask the patient to open their profile\'s QR code.",
+    ),
     "biography": MessageLookupByLibrary.simpleMessage("Biography"),
     "birthdate": MessageLookupByLibrary.simpleMessage("Birthdate"),
     "book": MessageLookupByLibrary.simpleMessage("Book"),
@@ -40,11 +48,20 @@ class MessageLookup extends MessageLookupByLibrary {
     "calendar": MessageLookupByLibrary.simpleMessage("Calendar"),
     "callUs": MessageLookupByLibrary.simpleMessage("Call us plz."),
     "categories": MessageLookupByLibrary.simpleMessage("Categories"),
+    "checkCode": MessageLookupByLibrary.simpleMessage("Check the code"),
+    "completeProfile": MessageLookupByLibrary.simpleMessage(
+      "Please complete your profile",
+    ),
     "completed": MessageLookupByLibrary.simpleMessage("Completed"),
     "dailyReminders": MessageLookupByLibrary.simpleMessage("Daily Reminders"),
     "dark": MessageLookupByLibrary.simpleMessage("Dark"),
     "diagnosis": MessageLookupByLibrary.simpleMessage("Diagnosis :"),
+    "doctor": MessageLookupByLibrary.simpleMessage("Doctor"),
+    "doctorDetail": MessageLookupByLibrary.simpleMessage("Doctor Detail"),
     "english": MessageLookupByLibrary.simpleMessage("English"),
+    "enterCode": MessageLookupByLibrary.simpleMessage(
+      "Enter verification code",
+    ),
     "enterFirstName": MessageLookupByLibrary.simpleMessage("Enter first name"),
     "enterLastName": MessageLookupByLibrary.simpleMessage("Enter last name"),
     "enterMiddleName": MessageLookupByLibrary.simpleMessage(
@@ -58,15 +75,19 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "female": MessageLookupByLibrary.simpleMessage("Female"),
     "findTopDoctor": MessageLookupByLibrary.simpleMessage(
-      "Let’s find\nyour top doctor!",
+      "Let\'s find\nyour top doctor!",
     ),
     "firstName": MessageLookupByLibrary.simpleMessage("First Name"),
     "gender": MessageLookupByLibrary.simpleMessage("Gender"),
-    "hello_": MessageLookupByLibrary.simpleMessage("Hello Mounier!"),
+    "hello": m1,
     "home": MessageLookupByLibrary.simpleMessage("Home"),
+    "howCanIHelpYou": MessageLookupByLibrary.simpleMessage(
+      "How can i help you",
+    ),
     "language": MessageLookupByLibrary.simpleMessage("Language"),
     "lastName": MessageLookupByLibrary.simpleMessage("Last Name"),
     "light": MessageLookupByLibrary.simpleMessage("Light"),
+    "loginAs": m2,
     "logout": MessageLookupByLibrary.simpleMessage("Logout"),
     "male": MessageLookupByLibrary.simpleMessage("Male"),
     "medical_record": MessageLookupByLibrary.simpleMessage("Medical Record"),
@@ -90,25 +111,53 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "notCompleted": MessageLookupByLibrary.simpleMessage("Not Completed"),
     "ok": MessageLookupByLibrary.simpleMessage("OK"),
+    "otpEmpty": MessageLookupByLibrary.simpleMessage(
+      "Please enter the verification code",
+    ),
+    "otpIncomplete": MessageLookupByLibrary.simpleMessage(
+      "Please enter all 4 digits of the verification code",
+    ),
+    "patient": MessageLookupByLibrary.simpleMessage("Patient"),
+    "phoneEmpty": MessageLookupByLibrary.simpleMessage(
+      "Please enter your phone number",
+    ),
+    "phoneInvalid": MessageLookupByLibrary.simpleMessage(
+      "Phone number must be 10 digits and start with 09",
+    ),
+    "phoneNumber": MessageLookupByLibrary.simpleMessage("Phone number"),
     "profile": MessageLookupByLibrary.simpleMessage("Profile"),
     "progressWillBeSaved": MessageLookupByLibrary.simpleMessage(
       "Your progress will be saved for future visits.",
     ),
     "readLess": MessageLookupByLibrary.simpleMessage("Read less"),
     "readMore": MessageLookupByLibrary.simpleMessage("Read more"),
+    "remaining": MessageLookupByLibrary.simpleMessage("Remaining"),
     "requiredField": MessageLookupByLibrary.simpleMessage("Required"),
+    "scanQrCode": MessageLookupByLibrary.simpleMessage("Scan QR Code"),
     "search": MessageLookupByLibrary.simpleMessage("Search here..."),
     "selectBirthdate": MessageLookupByLibrary.simpleMessage(
       "Select your birthdate",
     ),
+    "sendCode": MessageLookupByLibrary.simpleMessage("Send code"),
     "specialities": MessageLookupByLibrary.simpleMessage("Specialities"),
     "submitButton": MessageLookupByLibrary.simpleMessage("Submit"),
     "suggestionsLoadingError": MessageLookupByLibrary.simpleMessage(
       "An error occurred while loading suggestions 😢",
     ),
+    "tapToScan": MessageLookupByLibrary.simpleMessage(
+      "Tap to scan patient\'s QR code",
+    ),
     "theme": MessageLookupByLibrary.simpleMessage("Theme"),
     "time": MessageLookupByLibrary.simpleMessage("Time"),
+    "todaySessions": MessageLookupByLibrary.simpleMessage("Today\'s Sessions"),
+    "useItHere": MessageLookupByLibrary.simpleMessage("Use it here."),
     "user_scan": MessageLookupByLibrary.simpleMessage("QR Code"),
+    "verificationCodeSent": MessageLookupByLibrary.simpleMessage(
+      "A verification code has been sent to you successfully.",
+    ),
+    "verificationSuccess": MessageLookupByLibrary.simpleMessage(
+      "Verification successful",
+    ),
     "youWantToLogOut": MessageLookupByLibrary.simpleMessage(
       "Are you sure you want to log out? ",
     ),

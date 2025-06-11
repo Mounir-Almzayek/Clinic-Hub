@@ -1,7 +1,7 @@
 enum DialogState {
-  QRCode,
-  Language,
-  Theme,
-  AboutUs,
-  Logout
+  qrCode,
+  language,
+  theme,
+  aboutUs,
+  logout,
 }

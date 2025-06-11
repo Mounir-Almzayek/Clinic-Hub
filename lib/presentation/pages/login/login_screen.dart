@@ -1,96 +1,151 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:go_router/go_router.dart';
+import 'package:project1/app/enums/user_role.dart';
+import 'package:project1/app/routes/app_routes.dart';
 import 'package:project1/app/styles/app_colors.dart';
-import 'package:project1/presentation/pages/login/otp_screen.dart';
+import 'package:project1/business_logic/login/login_bloc.dart';
+import 'package:project1/business_logic/login/login_event.dart';
+import 'package:project1/business_logic/login/login_state.dart';
+import 'package:project1/generated/l10n.dart';
 import 'package:project1/presentation/widget/custom_green_button.dart';
 import 'package:project1/presentation/widget/custom_text_field.dart';
 import 'package:project1/presentation/widget/onboarding_widget/square_button.dart';
+import '../../../app/styles/app_text_styles.dart';
 
-class LoginSwitcher extends StatefulWidget {
-  const LoginSwitcher({super.key});
+class LoginScreen extends StatelessWidget {
+  LoginScreen({super.key});
 
-  @override
-  _LoginSwitcherState createState() => _LoginSwitcherState();
-}
-
-class _LoginSwitcherState extends State<LoginSwitcher> {
-  bool isDoctor = false;
-
-  void toggleUserType() {
-    setState(() {
-      isDoctor = !isDoctor;
-    });
-  }
+  final TextEditingController _phoneController = TextEditingController();
 
   @override
   Widget build(BuildContext context) {
-    final String userTypeText = isDoctor ? "Doctor" : "Patient";
-    final Icon icon =
-        isDoctor ? Icon(Icons.medical_services) : Icon(Icons.person);
-    TextEditingController controller = TextEditingController();
-    return Scaffold(
-      backgroundColor: AppColors.background,
-      body: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 24.0, vertical: 16.0),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Align(
-                alignment: Alignment.topRight,
-                child: SquareButton(
-                  icon: icon,
-                  onPressed: toggleUserType,
-                ),
-              ),
-              Center(
-                child: Column(
-                  children: [
-                    SizedBox(height: 160),
-                    RichText(
-                      text: TextSpan(
-                        style: TextStyle(
-                          fontSize: 16,
-                          color: Colors.grey.shade700,
+    return BlocConsumer<LoginBloc, LoginState>(
+      listener: (context, state) {
+        if (state is LoginInitial) {
+          _phoneController.text = state.request.phoneNumber;
+        }
+        if (state is LoginSuccess) {
+          context.pushNamed(Routes.verify, extra: {
+            'phoneNumber': state.phoneNumber,
+            'role': state.role,
+          });
+          Future.delayed(const Duration(seconds: 3), () {
+            context.read<LoginBloc>().add(ResetState());
+          });
+        } else if (state is LoginFailure) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(content: Text(state.message)),
+          );
+          Future.delayed(const Duration(seconds: 3), () {
+            context.read<LoginBloc>().add(ResetState());
+          });
+        }
+      },
+      builder: (context, state) {
+        final isDoctor = state is LoginInitial
+            ? state.request.role == UserRole.doctor
+            : false;
+        final String userTypeText =
+            isDoctor ? S.of(context).doctor : S.of(context).patient;
+        final Icon icon = isDoctor
+            ? Icon(Icons.medical_services_rounded)
+            : Icon(Icons.person_rounded);
+
+        void toggleUserType() {
+          context
+              .read<LoginBloc>()
+              .add(SetRole(isDoctor ? UserRole.user : UserRole.doctor));
+        }
+
+        void sendCode() {
+          if (state is LoginInitial) {
+            context.read<LoginBloc>().add(SendLoginRequest(state.request));
+          }
+        }
+
+        String? validatePhone(String? value) {
+          if (value == null || value.isEmpty) {
+            return S.of(context).phoneEmpty;
+          }
+          if (value.length != 10 || !value.startsWith('09')) {
+            return S.of(context).phoneInvalid;
+          }
+          return null;
+        }
+
+        return Scaffold(
+          backgroundColor: AppColors.background,
+          body: SafeArea(
+            child: Padding(
+              padding:
+                  EdgeInsets.symmetric(horizontal: 24.0.w, vertical: 20.0.h),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Align(
+                    alignment: Alignment.topRight,
+                    child: SquareButton(
+                      icon: icon,
+                      onPressed: toggleUserType,
+                    ),
+                  ),
+                  Center(
+                    child: Column(
+                      children: [
+                        SizedBox(height: 160.h),
+                        Text.rich(
+                          TextSpan(
+                            children: [
+                              TextSpan(
+                                text: S.of(context).loginAs(''),
+                                style: AppTextStyles.language(context).copyWith(
+                                  fontSize: 16.sp,
+                                  color: AppColors.mediumGray,
+                                ),
+                              ),
+                              TextSpan(
+                                text: userTypeText,
+                                style: AppTextStyles.language(context).copyWith(
+                                  fontSize: 16.sp,
+                                  color: AppColors.darkGreen,
+                                  fontWeight: FontWeight.bold,
+                                ),
+                              ),
+                            ],
+                          ),
+                          textAlign: TextAlign.start,
                         ),
-                        children: [
-                          TextSpan(
-                            text:
-                                'Enter your number or email to complete your login as a ',
-                          ),
-                          TextSpan(
-                            text: userTypeText,
-                            style: TextStyle(
-                              fontWeight: FontWeight.w700,
-                              color: AppColors.mediumGreen,
-                            ),
-                          ),
-                        ],
-                      ),
+                        SizedBox(height: 50.h),
+                        CustomTextField(
+                          controller: _phoneController,
+                          hintText: S.of(context).phoneNumber,
+                          keyboardType: TextInputType.numberWithOptions(),
+                          validator: validatePhone,
+                          onChanged: (value) {
+                            context
+                                .read<LoginBloc>()
+                                .add(SetPhoneNumber(value));
+                          },
+                        ),
+                        SizedBox(height: 40.h),
+                        CustomGreenButton(
+                          onTap: sendCode,
+                          disabled:
+                              validatePhone(_phoneController.text) != null,
+                          isLoading: state is LoginLoading,
+                          buttonText: S.of(context).sendCode,
+                        ),
+                      ],
                     ),
-                    SizedBox(height: 50),
-                    CustomTextField(
-                      controller: controller,
-                      hintText: 'Phone number',
-                      keyboardType: TextInputType.numberWithOptions(),
-                    ),
-                    SizedBox(height: 50),
-                    CustomGreenButton(
-                      onTap: () {
-                        Navigator.push(
-                            context,
-                            MaterialPageRoute(
-                                builder: (context) => OtpScreen()));
-                      },
-                      isLoading: false,
-                      buttonText: 'Send code',
-                    )
-                  ],
-                ),
-              )
-            ],
+                  )
+                ],
+              ),
+            ),
           ),
-        ),
-      ),
+        );
+      },
     );
   }
 }

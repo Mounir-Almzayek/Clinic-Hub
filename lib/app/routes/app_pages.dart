@@ -1,73 +1,97 @@
 import 'package:go_router/go_router.dart';
+import 'package:project1/app/enums/user_role.dart';
 import 'package:project1/data/models/doctor_info.dart';
+import 'package:project1/presentation/pages/doctor_dashboard/doctor_dash_board_page.dart';
 import 'package:project1/presentation/pages/onboarding/onboarding_screen.dart';
-import 'package:project1/presentation/pages/medicalRecord/medical_record_screen.dart';
-import '../../presentation/pages/book/book_page.dart';
-import '../../presentation/pages/dashboard/dash_board_page.dart';
-import '../../presentation/pages/fill_data/fill_data_screen.dart';
-import '../../presentation/pages/login/login_screen.dart';
+import 'package:project1/presentation/pages/user_dashboard/user_dash_board_page.dart';
+import '../../presentation/pages/fill_data/fill_data_page.dart';
+import '../../presentation/pages/login/login_page.dart';
 import '../../presentation/pages/splash/splash_page.dart';
+import '../../presentation/pages/user_book/user_book_page.dart';
+import '../../presentation/pages/user_medical_record/user_medical_record_screen.dart';
+import '../../presentation/pages/doctor_qr_scan/doctor_qr_scan_page.dart';
 import 'app_routes.dart';
+import 'package:project1/presentation/pages/verification/verification_page.dart';
 
 class Pages {
   static final GoRouter appRouter = GoRouter(
-    initialLocation: Routes.splashPath,
+    initialLocation: Routes.doctorHomePath,
     routes: [
       GoRoute(
         path: Routes.splashPath,
         name: Routes.splash,
         builder: (context, state) {
-          return SplashPage();
+          return const SplashPage();
         },
       ),
-
+      GoRoute(
+        path: Routes.onboardingPath,
+        name: Routes.onboarding,
+        builder: (context, state) {
+          return const OnboardingScreen();
+        },
+      ),
       GoRoute(
         path: Routes.loginPath,
         name: Routes.login,
         builder: (context, state) {
-          return LoginSwitcher();
+          return const LoginPage();
+        },
+      ),
+      GoRoute(
+        path: Routes.verifyPath,
+        name: Routes.verify,
+        builder: (context, state) {
+          final extraData = state.extra as Map<String, dynamic>;
+          return VerificationPage(
+            phoneNumber: extraData['phoneNumber'] as String,
+            role: extraData['role'] as UserRole,
+          );
         },
       ),
       GoRoute(
         path: Routes.fillDataPath,
         name: Routes.fillData,
         builder: (context, state) {
-          return FieldDataScreen();
+          return const FillDataPage();
         },
       ),
-
       GoRoute(
-        path: Routes.onboardingPath,
-        name: Routes.onboarding,
+        path: Routes.userHomePath,
+        name: Routes.userHome,
         builder: (context, state) {
-          return OnboardingScreen();
+          return const UserDashBoardPage();
         },
       ),
-
       GoRoute(
-        path: Routes.homePath,
-        name: Routes.home,
-        builder: (context, state) {
-          return DashBoardPage();
-        },
-      ),
-
-      GoRoute(
-        path: Routes.bookingPath,
-        name: Routes.booking,
+        path: Routes.userBookingPath,
+        name: Routes.userBooking,
         builder: (context, state) {
           final extraData = state.extra as DoctorInfo;
-          return BookPage(
+          return UserBookPage(
             doctorInfo: extraData,
           );
         },
       ),
-
       GoRoute(
-        path: Routes.medicalRecordPath,
-        name: Routes.medicalRecord,
+        path: Routes.userMedicalRecordPath,
+        name: Routes.userMedicalRecord,
         builder: (context, state) {
-          return MedicalRecordScreen();
+          return const UserMedicalRecordScreen();
+        },
+      ),
+      GoRoute(
+        path: Routes.doctorHomePath,
+        name: Routes.doctorHome,
+        builder: (context, state) {
+          return const DoctorDashBoardPage();
+        },
+      ),
+      GoRoute(
+        path: Routes.doctorQrScanPath,
+        name: Routes.doctorQrScan,
+        builder: (context, state) {
+          return const DoctorQrScanPage();
         },
       ),
 

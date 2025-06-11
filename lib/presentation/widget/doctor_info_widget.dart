@@ -30,7 +30,7 @@ class DoctorInfoWidget extends StatelessWidget {
           borderRadius: BorderRadius.circular(16.0),
           boxShadow: [
             BoxShadow(
-              color: Colors.black.withOpacity(0.05),
+              color: Colors.black.withValues(alpha: 0.05),
               blurRadius: 20,
               offset: Offset(0, 2),
             ),
@@ -89,24 +89,24 @@ class DoctorInfoWidget extends StatelessWidget {
                       fontWeight: FontWeight.w500,
                     ),
                   ),
-                  SizedBox(height: 4.h),
-                  Row(
-                    children: [
-                      Icon(
-                        Icons.access_time,
-                        size: 14.sp,
-                        color: AppColors.darkGreen,
-                      ),
-                      SizedBox(width: 8.w),
-                      Text(
-                        doctorInfo.workingHours,
-                        style: AppTextStyles.language(context).copyWith(
-                          color: AppColors.mediumGray,
-                          fontSize: 14.sp,
-                        ),
-                      ),
-                    ],
-                  ),
+                  // SizedBox(height: 4.h),
+                  // Row(
+                  //   children: [
+                  //     Icon(
+                  //       Icons.access_time,
+                  //       size: 14.sp,
+                  //       color: AppColors.darkGreen,
+                  //     ),
+                  //     SizedBox(width: 8.w),
+                  //     Text(
+                  //       doctorInfo.workingHours,
+                  //       style: AppTextStyles.language(context).copyWith(
+                  //         color: AppColors.mediumGray,
+                  //         fontSize: 14.sp,
+                  //       ),
+                  //     ),
+                  //   ],
+                  // ),
                 ],
               ),
             ),

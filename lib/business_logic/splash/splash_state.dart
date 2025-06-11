@@ -8,4 +8,6 @@ class SplashUnregistered extends SplashState {}
 
 class SplashDataNeeded extends SplashState {}
 
-class SplashAppReady extends SplashState {}
+class SplashAppReadyAsDoctor extends SplashState {}
+
+class SplashAppReadyAsUser extends SplashState {}

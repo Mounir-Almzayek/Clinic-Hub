@@ -84,9 +84,6 @@ class APIRequest {
   /// The type of request (default is RequestType.request).
   RequestType requestType;
 
-  /// The shape of the data being sent (default is DataShape.map).
-  DataShape dataShape;
-
   /// Option to indicate if the request requires authorization.
   AuthorizationOption authorizationOption;
 
@@ -106,7 +103,6 @@ class APIRequest {
     this.body,
     this.bodyType = BodyType.data,
     this.requestType = RequestType.request,
-    this.dataShape = DataShape.map,
     this.authorizationOption = AuthorizationOption.authorized,
     this.fileUrl,
     this.savePath,
@@ -122,32 +118,6 @@ class APIRequest {
         headers['Authorization'] = "Bearer $token";
         break;
       case AuthorizationOption.unauthorized:
-        break;
-    }
-
-    switch (method) {
-      case HTTPMethod.get:
-      case HTTPMethod.delete:
-        dataShape = DataShape.none;
-        break;
-      case HTTPMethod.post:
-      case HTTPMethod.put:
-      case HTTPMethod.patch:
-        break;
-    }
-
-    // Validate and adjust the body based on the expected data shape.
-    switch (dataShape) {
-      case DataShape.map:
-        assert(
-            body is Map, "Expected body to be a Map when using DataShape.map");
-        break;
-      case DataShape.list:
-        assert(body is List,
-            "Expected body to be a List when using DataShape.list");
-        break;
-      case DataShape.none:
-        body = null;
         break;
     }
 
