@@ -20,41 +20,56 @@ class CustomSearchField extends StatelessWidget {
     final isRtl = Localizations.localeOf(context).languageCode == 'ar';
     final appLocalizations = S.of(context);
 
-    return TextFormField(
-      controller: controller,
-      keyboardType: TextInputType.text,
-      onChanged: (text) {
-        onChanged?.call(text);
-      },
-      decoration: InputDecoration(
-        hintText: appLocalizations.search,
-        hintStyle: AppTextStyles.language(context).copyWith(
+    return Container(
+      decoration: BoxDecoration(
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withOpacity(0.05),
+            blurRadius: 4,
+            offset: Offset(0, 4),
+          ),
+        ],
+        borderRadius: BorderRadius.circular(64.r),
+      ),
+      child: TextFormField(
+        controller: controller,
+        keyboardType: TextInputType.text,
+        onChanged: (text) {
+          onChanged?.call(text);
+        },
+        decoration: InputDecoration(
+          hintText: appLocalizations.search,
+          hintStyle: AppTextStyles.language(context).copyWith(
+            fontSize: 16.sp,
+            color: AppColors.mediumGray,
+            fontWeight: FontWeight.w300,
+          ),
+          filled: true,
+          fillColor: AppColors.brightWhite,
+          border: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(64.r),
+            borderSide: BorderSide.none,
+          ),
+          enabledBorder: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(64.r),
+            borderSide: BorderSide.none,
+          ),
+          focusedBorder: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(64.r),
+            borderSide: BorderSide.none,
+          ),
+          prefixIcon: Padding(
+            padding: EdgeInsets.all(12.r),
+            child: SvgPicture.asset("assets/search.svg"),
+          ),
+        ),
+        style: AppTextStyles.language(context).copyWith(
           fontSize: 16.sp,
-          color: AppColors.mediumGray,
+          color: AppColors.dark,
           fontWeight: FontWeight.w300,
         ),
-        filled: true,
-        fillColor: AppColors.brightWhite,
-        border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(64.r),
-        ),
-        enabledBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(64.r),
-        ),
-        focusedBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(64.r),
-        ),
-        prefixIcon: Padding(
-          padding: EdgeInsets.all(12.r),
-          child: SvgPicture.asset("assets/search.svg"),
-        ),
+        textAlign: isRtl ? TextAlign.right : TextAlign.left,
       ),
-      style: AppTextStyles.language(context).copyWith(
-        fontSize: 16.sp,
-        color: AppColors.dark,
-        fontWeight: FontWeight.w300,
-      ),
-      textAlign: isRtl ? TextAlign.right : TextAlign.left,
     );
   }
 }

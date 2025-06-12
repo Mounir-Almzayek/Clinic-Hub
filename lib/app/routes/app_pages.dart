@@ -15,7 +15,7 @@ import 'package:project1/presentation/pages/verification/verification_page.dart'
 
 class Pages {
   static final GoRouter appRouter = GoRouter(
-    initialLocation: Routes.doctorHomePath,
+    initialLocation: Routes.userHomePath,
     routes: [
       GoRoute(
         path: Routes.splashPath,
