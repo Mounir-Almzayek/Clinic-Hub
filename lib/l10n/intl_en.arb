@@ -83,5 +83,13 @@
   "askPatientToOpenQr": "Ask the patient to open their profile's QR code.",
   "todaySessions": "Today's Sessions",
   "remaining": "Remaining",
-  "tapToScan": "Tap to scan patient's QR code"
+  "tapToScan": "Tap to scan patient's QR code",
+  "previous": "Previous",
+  "complete": "Complete",
+  "upcoming": "Upcoming",
+  "pleaseConfirm": "Please confirm",
+  "cancelAppointmentConfirmation": "Do you want to cancel your appointment?",
+  "done": "Done",
+  "recipeDetails": "Recipe Details",
+  "analysis": "Analysis"
 }

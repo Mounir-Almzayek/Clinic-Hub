@@ -27,7 +27,7 @@ class UserDashBoardScreen extends StatelessWidget {
               index: tabIndex,
               children: [
                 UserHomeScreen(),
-                UserArchiveScreen(),
+                UserArchivePage(),
                 UserSearchPage(),
                 UserProfileScreen(),
               ],

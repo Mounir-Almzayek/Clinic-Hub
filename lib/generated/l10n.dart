@@ -674,6 +674,61 @@ class S {
       args: [],
     );
   }
+
+  /// `Previous`
+  String get previous {
+    return Intl.message('Previous', name: 'previous', desc: '', args: []);
+  }
+
+  /// `Complete`
+  String get complete {
+    return Intl.message('Complete', name: 'complete', desc: '', args: []);
+  }
+
+  /// `Upcoming`
+  String get upcoming {
+    return Intl.message('Upcoming', name: 'upcoming', desc: '', args: []);
+  }
+
+  /// `Please confirm`
+  String get pleaseConfirm {
+    return Intl.message(
+      'Please confirm',
+      name: 'pleaseConfirm',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Do you want to cancel your appointment?`
+  String get cancelAppointmentConfirmation {
+    return Intl.message(
+      'Do you want to cancel your appointment?',
+      name: 'cancelAppointmentConfirmation',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Done`
+  String get done {
+    return Intl.message('Done', name: 'done', desc: '', args: []);
+  }
+
+  /// `Recipe Details`
+  String get recipeDetails {
+    return Intl.message(
+      'Recipe Details',
+      name: 'recipeDetails',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Analysis`
+  String get analysis {
+    return Intl.message('Analysis', name: 'analysis', desc: '', args: []);
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

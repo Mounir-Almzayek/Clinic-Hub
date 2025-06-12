@@ -31,6 +31,7 @@ class MessageLookup extends MessageLookupByLibrary {
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
     "aboutUs": MessageLookupByLibrary.simpleMessage("About Us"),
     "addValue": m0,
+    "analysis": MessageLookupByLibrary.simpleMessage("Analysis"),
     "appBarTitle": MessageLookupByLibrary.simpleMessage(
       "We Need Some Info About You!",
     ),
@@ -47,8 +48,12 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "calendar": MessageLookupByLibrary.simpleMessage("Calendar"),
     "callUs": MessageLookupByLibrary.simpleMessage("Call us plz."),
+    "cancelAppointmentConfirmation": MessageLookupByLibrary.simpleMessage(
+      "Do you want to cancel your appointment?",
+    ),
     "categories": MessageLookupByLibrary.simpleMessage("Categories"),
     "checkCode": MessageLookupByLibrary.simpleMessage("Check the code"),
+    "complete": MessageLookupByLibrary.simpleMessage("Complete"),
     "completeProfile": MessageLookupByLibrary.simpleMessage(
       "Please complete your profile",
     ),
@@ -58,6 +63,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "diagnosis": MessageLookupByLibrary.simpleMessage("Diagnosis :"),
     "doctor": MessageLookupByLibrary.simpleMessage("Doctor"),
     "doctorDetail": MessageLookupByLibrary.simpleMessage("Doctor Detail"),
+    "done": MessageLookupByLibrary.simpleMessage("Done"),
     "english": MessageLookupByLibrary.simpleMessage("English"),
     "enterCode": MessageLookupByLibrary.simpleMessage(
       "Enter verification code",
@@ -125,12 +131,15 @@ class MessageLookup extends MessageLookupByLibrary {
       "Phone number must be 10 digits and start with 09",
     ),
     "phoneNumber": MessageLookupByLibrary.simpleMessage("Phone number"),
+    "pleaseConfirm": MessageLookupByLibrary.simpleMessage("Please confirm"),
+    "previous": MessageLookupByLibrary.simpleMessage("Previous"),
     "profile": MessageLookupByLibrary.simpleMessage("Profile"),
     "progressWillBeSaved": MessageLookupByLibrary.simpleMessage(
       "Your progress will be saved for future visits.",
     ),
     "readLess": MessageLookupByLibrary.simpleMessage("Read less"),
     "readMore": MessageLookupByLibrary.simpleMessage("Read more"),
+    "recipeDetails": MessageLookupByLibrary.simpleMessage("Recipe Details"),
     "remaining": MessageLookupByLibrary.simpleMessage("Remaining"),
     "requiredField": MessageLookupByLibrary.simpleMessage("Required"),
     "scanQrCode": MessageLookupByLibrary.simpleMessage("Scan QR Code"),
@@ -150,6 +159,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "theme": MessageLookupByLibrary.simpleMessage("Theme"),
     "time": MessageLookupByLibrary.simpleMessage("Time"),
     "todaySessions": MessageLookupByLibrary.simpleMessage("Today\'s Sessions"),
+    "upcoming": MessageLookupByLibrary.simpleMessage("Upcoming"),
     "useItHere": MessageLookupByLibrary.simpleMessage("Use it here."),
     "user_scan": MessageLookupByLibrary.simpleMessage("QR Code"),
     "verificationCodeSent": MessageLookupByLibrary.simpleMessage(

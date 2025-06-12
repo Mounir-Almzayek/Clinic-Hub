@@ -1,6 +1,7 @@
 import 'package:go_router/go_router.dart';
 import 'package:project1/app/enums/user_role.dart';
 import 'package:project1/data/models/doctor_info.dart';
+import 'package:project1/data/models/recipe_response.dart';
 import 'package:project1/presentation/pages/doctor_dashboard/doctor_dash_board_page.dart';
 import 'package:project1/presentation/pages/onboarding/onboarding_screen.dart';
 import 'package:project1/presentation/pages/user_dashboard/user_dash_board_page.dart';
@@ -10,6 +11,7 @@ import '../../presentation/pages/splash/splash_page.dart';
 import '../../presentation/pages/user_book/user_book_page.dart';
 import '../../presentation/pages/user_medical_record/user_medical_record_screen.dart';
 import '../../presentation/pages/doctor_qr_scan/doctor_qr_scan_page.dart';
+import '../../presentation/pages/user_recipe _details/user_recipe_details_screen.dart';
 import 'app_routes.dart';
 import 'package:project1/presentation/pages/verification/verification_page.dart';
 
@@ -92,6 +94,14 @@ class Pages {
         name: Routes.doctorQrScan,
         builder: (context, state) {
           return const DoctorQrScanPage();
+        },
+      ),
+      GoRoute(
+        path: Routes.userRecipeDetailsPath,
+        name: Routes.userRecipeDetails,
+        builder: (context, state) {
+          final recipe = state.extra as RecipeResponse;
+          return UserRecipeDetailsScreen(recipe: recipe);
         },
       ),
 
