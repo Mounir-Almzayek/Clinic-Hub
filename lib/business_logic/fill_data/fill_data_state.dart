@@ -4,17 +4,26 @@ abstract class FillDataState {}
 
 class FillDataInitial extends FillDataState {
   final FillDataRequest request;
-  FillDataInitial({required this.request});
+
+  FillDataInitial({
+    required this.request,
+  });
 }
 
 class FillDataLoading extends FillDataState {}
 
 class FillDataSuccess extends FillDataState {
-  final FillDataRequest request;
-  FillDataSuccess(this.request);
+  final String message;
+
+  FillDataSuccess({
+    required this.message,
+  });
 }
 
 class FillDataFailure extends FillDataState {
-  final String message;
-  FillDataFailure(this.message);
+  final String error;
+
+  FillDataFailure({
+    required this.error,
+  });
 }

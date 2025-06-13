@@ -10,7 +10,7 @@ class BookingBloc extends Bloc<BookingEvent, BookingState> {
     on<ConfirmBooking>((event, emit) async {
       await bookingRunner.run(
         task: (_) async {
-          await Future.delayed(Duration(milliseconds: 500));
+          await Future.delayed(const Duration(milliseconds: 500));
         },
         onStart: (){
           emit(BookingLoading());

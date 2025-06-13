@@ -5,18 +5,34 @@ abstract class LoginState {}
 
 class LoginInitial extends LoginState {
   final LoginRequest request;
-  LoginInitial({required this.request});
+
+  LoginInitial({
+    required this.request,
+  });
 }
 
 class LoginLoading extends LoginState {}
 
 class LoginSuccess extends LoginState {
+  final String message;
   final String phoneNumber;
   final UserRole role;
-  LoginSuccess(this.phoneNumber, this.role);
+
+  LoginSuccess({
+    required this.phoneNumber,
+    required this.role,
+    required this.message,
+  });
 }
 
 class LoginFailure extends LoginState {
-  final String message;
-  LoginFailure(this.message);
+  final String error;
+
+  LoginFailure({
+    required this.error,
+  });
+}
+
+class LoginUnauthorized extends LoginState {
+  LoginUnauthorized();
 }

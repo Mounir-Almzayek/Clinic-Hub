@@ -60,7 +60,7 @@ class CustomInfo extends StatelessWidget {
                 ),
                 SizedBox(width: 20.w),
                 trailingSvgPath == null
-                    ? SizedBox()
+                    ? const SizedBox()
                     : SizedBox(
                         height: 20.h,
                         width: 20.w,

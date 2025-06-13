@@ -12,7 +12,7 @@ class DayBloc extends Bloc<DayEvent, DayState> {
     on<FetchAvailableDays>((event, emit) async {
       await dayRunner.run(
         task: (_) async {
-          await Future.delayed(Duration(milliseconds: 500));
+          await Future.delayed(const Duration(milliseconds: 500));
           final days = List.generate(7, (i) => AvailableDay(date: DateTime(event.month.year, event.month.month, i + 1)));
           return days.mapIndexed((i, e) => i == 0 ? e.copyWith(isSelected: true) : e).toList();
         },

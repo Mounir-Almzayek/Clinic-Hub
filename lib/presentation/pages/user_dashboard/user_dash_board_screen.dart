@@ -5,7 +5,6 @@ import 'package:flutter_svg/svg.dart';
 import 'package:project1/app/styles/app_colors.dart';
 import 'package:project1/app/styles/app_text_styles.dart';
 import 'package:project1/business_logic/dashboard/dashboard_cubit.dart';
-import 'package:project1/presentation/pages/user_archive/user_archive_screen.dart';
 import 'package:project1/presentation/pages/user_profile/user_profile_screen.dart';
 import '../../../generated/l10n.dart';
 import '../user_archive/user_archive_page.dart';
@@ -27,9 +26,9 @@ class UserDashBoardScreen extends StatelessWidget {
               index: tabIndex,
               children: [
                 UserHomeScreen(),
-                UserArchivePage(),
-                UserSearchPage(),
-                UserProfileScreen(),
+                const UserArchivePage(),
+                const UserSearchPage(),
+                const UserProfileScreen(),
               ],
             ),
           ),
@@ -93,7 +92,7 @@ class UserDashBoardScreen extends StatelessWidget {
       icon: TweenAnimationBuilder<double>(
         tween: Tween<double>(
             begin: isSelected ? 1.1 : 1, end: isSelected ? 1.1 : 1),
-        duration: Duration(milliseconds: 300),
+        duration: const Duration(milliseconds: 300),
         builder: (context, scale, child) {
           return Transform.scale(
             scale: scale,

@@ -102,7 +102,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   void nextPage() {
     if (currentPage < onboardingData.length - 1) {
       _pageController.nextPage(
-        duration: Duration(milliseconds: 300),
+        duration: const Duration(milliseconds: 300),
         curve: Curves.easeInOut,
       );
     } else {

@@ -32,7 +32,7 @@ class SelectableCategories extends StatelessWidget {
             BoxShadow(
               color: Colors.black.withValues(alpha:0.05),
               blurRadius: 4,
-              offset: Offset(0, 2),
+              offset: const Offset(0, 2),
             ),
           ],
         ),
@@ -42,7 +42,7 @@ class SelectableCategories extends StatelessWidget {
             width: size * 0.5,
             height: size * 0.5,
             color: isSelected ? AppColors.brightWhite : AppColors.dark,
-            placeholderBuilder: (context) => Loader(),
+            placeholderBuilder: (context) => const Loader(),
           ),
         ),
       ),

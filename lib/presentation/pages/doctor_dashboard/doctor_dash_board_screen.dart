@@ -23,7 +23,7 @@ class DoctorDashBoardScreen extends StatelessWidget {
           body: SafeArea(
             child: IndexedStack(
               index: tabIndex,
-              children: [
+              children: const [
                 DoctorHomeScreen(),
                 DoctorArchivePage(),
                 DoctorProfileScreen(),
@@ -84,7 +84,7 @@ class DoctorDashBoardScreen extends StatelessWidget {
       icon: TweenAnimationBuilder<double>(
         tween: Tween<double>(
             begin: isSelected ? 1.1 : 1, end: isSelected ? 1.1 : 1),
-        duration: Duration(milliseconds: 300),
+        duration: const Duration(milliseconds: 300),
         builder: (context, scale, child) {
           return Transform.scale(
             scale: scale,

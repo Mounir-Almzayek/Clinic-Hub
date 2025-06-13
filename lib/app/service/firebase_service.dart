@@ -126,7 +126,7 @@ class FirebaseService {
       id: id,
     );
 
-    Timer timer = Timer.periodic(Duration(minutes: 5), (_) {
+    Timer timer = Timer.periodic(const Duration(minutes: 5), (_) {
       if (kDebugMode) {
         print('Repeating notification:');
         print('Title: $title');

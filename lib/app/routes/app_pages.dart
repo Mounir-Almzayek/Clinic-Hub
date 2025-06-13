@@ -12,6 +12,7 @@ import '../../presentation/pages/user_book/user_book_page.dart';
 import '../../presentation/pages/user_medical_record/user_medical_record_screen.dart';
 import '../../presentation/pages/doctor_qr_scan/doctor_qr_scan_page.dart';
 import '../../presentation/pages/user_recipe _details/user_recipe_details_screen.dart';
+import '../../presentation/pages/doctor_medical_options/doctor_medical_options_screen.dart';
 import 'app_routes.dart';
 import 'package:project1/presentation/pages/verification/verification_page.dart';
 
@@ -102,6 +103,13 @@ class Pages {
         builder: (context, state) {
           final recipe = state.extra as RecipeResponse;
           return UserRecipeDetailsScreen(recipe: recipe);
+        },
+      ),
+      GoRoute(
+        path: Routes.doctorMedicalOptionsPath,
+        name: Routes.doctorMedicalOptions,
+        builder: (context, state) {
+          return const DoctorMedicalOptionsScreen();
         },
       ),
 

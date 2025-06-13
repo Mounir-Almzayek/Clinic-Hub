@@ -25,7 +25,7 @@ class PercentageKeys extends StatelessWidget {
               color: color,
               borderRadius: BorderRadius.all(Radius.circular(60.r)),
               border: Border.all(),
-              boxShadow: [
+              boxShadow: const [
                 BoxShadow(
                   color: AppColors.lightGray,
                   spreadRadius: 2,

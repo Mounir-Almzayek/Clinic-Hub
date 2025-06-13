@@ -36,15 +36,19 @@ class FieldDataScreen extends StatelessWidget {
           _motherNameController.text = state.request.motherName;
           _birthdateController.text = state.request.birthdate;
           _nationalNumberController.text = state.request.nationalNumber;
-        }
-        if (state is FillDataSuccess) {
+        } else if (state is FillDataSuccess) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(
+              content: Text(state.message),
+            ),
+          );
           context.go(Routes.userHomePath);
           Future.delayed(const Duration(seconds: 3), () {
             context.read<FillDataBloc>().add(ResetState());
           });
         } else if (state is FillDataFailure) {
           ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text(state.message)),
+            SnackBar(content: Text(state.error)),
           );
           Future.delayed(const Duration(seconds: 3), () {
             context.read<FillDataBloc>().add(ResetState());

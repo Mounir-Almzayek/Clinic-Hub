@@ -19,19 +19,19 @@ class CustomAnimatedDialog extends StatelessWidget {
 
     switch (state) {
       case DialogState.qrCode:
-        whichDialog = QrCodeDialog();
+        whichDialog = const QrCodeDialog();
         break;
       case DialogState.language:
-        whichDialog = LanguageDialog();
+        whichDialog = const LanguageDialog();
         break;
       case DialogState.theme:
-        whichDialog = ThemeDialog();
+        whichDialog = const ThemeDialog();
         break;
       case DialogState.aboutUs:
-        whichDialog = AboutUsDialog();
+        whichDialog = const AboutUsDialog();
         break;
       case DialogState.logout:
-        whichDialog = LogoutDialog();
+        whichDialog = const LogoutDialog();
         break;
     }
 

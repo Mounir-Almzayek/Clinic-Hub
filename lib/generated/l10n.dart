@@ -729,6 +729,41 @@ class S {
   String get analysis {
     return Intl.message('Analysis', name: 'analysis', desc: '', args: []);
   }
+
+  /// `Medical Record`
+  String get medicalRecord {
+    return Intl.message(
+      'Medical Record',
+      name: 'medicalRecord',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Prescription`
+  String get prescription {
+    return Intl.message(
+      'Prescription',
+      name: 'prescription',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `or`
+  String get or {
+    return Intl.message('or', name: 'or', desc: '', args: []);
+  }
+
+  /// `Sorry, you don't have permission to access with this role`
+  String get unauthorizedRole {
+    return Intl.message(
+      'Sorry, you don\'t have permission to access with this role',
+      name: 'unauthorizedRole',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

@@ -21,7 +21,7 @@ class AboutUsDialog extends StatelessWidget {
           style: AppTextStyles.language(context).copyWith(fontSize: 20.sp),
         ),
         SizedBox(height: 10.h),
-        Expanded(child: SizedBox()),
+        const Expanded(child: SizedBox()),
         SizedBox(height: 10.h),
         CustomGreenButton(
             onTap: () => context.pop(),

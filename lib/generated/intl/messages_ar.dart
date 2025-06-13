@@ -88,6 +88,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "loginAs": m2,
     "logout": MessageLookupByLibrary.simpleMessage("تسجيل الخروج"),
     "male": MessageLookupByLibrary.simpleMessage("ذكر"),
+    "medicalRecord": MessageLookupByLibrary.simpleMessage("السجل الطبي"),
     "medical_record": MessageLookupByLibrary.simpleMessage("السجلات الطبية"),
     "middleName": MessageLookupByLibrary.simpleMessage("اسم الأب"),
     "mothersName": MessageLookupByLibrary.simpleMessage("اسم الأم"),
@@ -107,6 +108,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "notCompleted": MessageLookupByLibrary.simpleMessage("غير مكتمل"),
     "ok": MessageLookupByLibrary.simpleMessage("حسنا"),
+    "or": MessageLookupByLibrary.simpleMessage("أو"),
     "otpEmpty": MessageLookupByLibrary.simpleMessage("الرجاء إدخال رمز التحقق"),
     "otpIncomplete": MessageLookupByLibrary.simpleMessage(
       "الرجاء إدخال جميع الأرقام الأربعة لرمز التحقق",
@@ -120,6 +122,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "phoneNumber": MessageLookupByLibrary.simpleMessage("رقم الهاتف"),
     "pleaseConfirm": MessageLookupByLibrary.simpleMessage("يرجى التأكيد"),
+    "prescription": MessageLookupByLibrary.simpleMessage("الوصفة الطبية"),
     "previous": MessageLookupByLibrary.simpleMessage("السابق"),
     "profile": MessageLookupByLibrary.simpleMessage("الحساب"),
     "progressWillBeSaved": MessageLookupByLibrary.simpleMessage(
@@ -143,6 +146,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "theme": MessageLookupByLibrary.simpleMessage("النمط"),
     "time": MessageLookupByLibrary.simpleMessage("الوقت"),
     "todaySessions": MessageLookupByLibrary.simpleMessage("جلسات اليوم"),
+    "unauthorizedRole": MessageLookupByLibrary.simpleMessage(
+      "عذراً، ليس لديك الصلاحية للوصول بهذا الدور",
+    ),
     "upcoming": MessageLookupByLibrary.simpleMessage("القادم"),
     "useItHere": MessageLookupByLibrary.simpleMessage("استخدمه هنا."),
     "user_scan": MessageLookupByLibrary.simpleMessage(" رمز QR"),

@@ -14,7 +14,7 @@ class DoctorHomeScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final appLocalizations = S.of(context);
     // TODO: Replace with actual user name from your user model
-    final String userName = "Mounir";
+    const String userName = "Mounir";
 
     return Scaffold(
       body: Padding(
@@ -26,9 +26,9 @@ class DoctorHomeScreen extends StatelessWidget {
           child: ListView(
             children: [
               SizedBox(height: 50.h),
-              WelcomeWidget(userName: userName),
+              const WelcomeWidget(userName: userName),
               SizedBox(height: 40.h),
-              TodaySessionsCard(
+              const TodaySessionsCard(
                 totalSessions: 8,
                 completedSessions: 5,
               ),

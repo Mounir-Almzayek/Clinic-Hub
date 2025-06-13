@@ -38,7 +38,7 @@ class SuggestionField extends StatelessWidget {
       },
       loadingBuilder: (context) => SizedBox(
         height: 30.h,
-        child: Center(child: Loader()),
+        child: const Center(child: Loader()),
       ),
       errorBuilder: (context, error) {
         return SizedBox(

@@ -30,8 +30,8 @@ class VerificationScreen extends StatelessWidget {
     return BlocConsumer<VerificationBloc, VerificationState>(
       listener: (context, state) {
         if (state is VerificationSuccess) {
-          if (state.response.role == UserRole.doctor) {
-            context.go(Routes.userHome);
+          if (role == UserRole.doctor) {
+            context.go(Routes.doctorHome);
           } else if (state.response.filledData) {
             context.go(Routes.fillDataPath);
           } else {
@@ -42,7 +42,7 @@ class VerificationScreen extends StatelessWidget {
           });
         } else if (state is VerificationFailure) {
           ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text(state.message)),
+            SnackBar(content: Text(state.error)),
           );
           Future.delayed(const Duration(seconds: 3), () {
             context.read<VerificationBloc>().add(ResetState(phoneNumber, role));
@@ -77,7 +77,7 @@ class VerificationScreen extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  CustomBackButton(),
+                  const CustomBackButton(),
                   SizedBox(height: 160.h),
                   Text.rich(
                     TextSpan(

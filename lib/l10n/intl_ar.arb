@@ -98,5 +98,9 @@
   "cancelAppointmentConfirmation": "هل تريد إلغاء موعدك؟",
   "done": "تأكيد",
   "recipeDetails": "تفاصيل الوصفة",
-  "analysis": "تحليل"
+  "analysis": "تحليل",
+  "medicalRecord": "السجل الطبي",
+  "prescription": "الوصفة الطبية",
+  "or": "أو",
+  "unauthorizedRole": "عذراً، ليس لديك الصلاحية للوصول بهذا الدور"
 }

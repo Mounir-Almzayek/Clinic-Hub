@@ -25,8 +25,12 @@ class LoginScreen extends StatelessWidget {
       listener: (context, state) {
         if (state is LoginInitial) {
           _phoneController.text = state.request.phoneNumber;
-        }
-        if (state is LoginSuccess) {
+        } else if (state is LoginSuccess) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(
+              content: Text(state.message),
+            ),
+          );
           context.pushNamed(Routes.verify, extra: {
             'phoneNumber': state.phoneNumber,
             'role': state.role,
@@ -34,9 +38,20 @@ class LoginScreen extends StatelessWidget {
           Future.delayed(const Duration(seconds: 3), () {
             context.read<LoginBloc>().add(ResetState());
           });
+        } else if (state is LoginUnauthorized) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(
+              content: Text(S.of(context).unauthorizedRole),
+            ),
+          );
+          Future.delayed(const Duration(seconds: 3), () {
+            context.read<LoginBloc>().add(ResetState());
+          });
         } else if (state is LoginFailure) {
           ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text(state.message)),
+            SnackBar(
+              content: Text(state.error),
+            ),
           );
           Future.delayed(const Duration(seconds: 3), () {
             context.read<LoginBloc>().add(ResetState());
@@ -50,8 +65,8 @@ class LoginScreen extends StatelessWidget {
         final String userTypeText =
             isDoctor ? S.of(context).doctor : S.of(context).patient;
         final Icon icon = isDoctor
-            ? Icon(Icons.medical_services_rounded)
-            : Icon(Icons.person_rounded);
+            ? const Icon(Icons.medical_services_rounded)
+            : const Icon(Icons.person_rounded);
 
         void toggleUserType() {
           context
@@ -121,7 +136,7 @@ class LoginScreen extends StatelessWidget {
                         CustomTextField(
                           controller: _phoneController,
                           hintText: S.of(context).phoneNumber,
-                          keyboardType: TextInputType.numberWithOptions(),
+                          keyboardType: const TextInputType.numberWithOptions(),
                           validator: validatePhone,
                           onChanged: (value) {
                             context

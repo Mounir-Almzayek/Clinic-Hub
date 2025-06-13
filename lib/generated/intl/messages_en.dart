@@ -96,6 +96,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "loginAs": m2,
     "logout": MessageLookupByLibrary.simpleMessage("Logout"),
     "male": MessageLookupByLibrary.simpleMessage("Male"),
+    "medicalRecord": MessageLookupByLibrary.simpleMessage("Medical Record"),
     "medical_record": MessageLookupByLibrary.simpleMessage("Medical Record"),
     "middleName": MessageLookupByLibrary.simpleMessage("Middle Name"),
     "mothersName": MessageLookupByLibrary.simpleMessage("Mother\'s Name"),
@@ -117,6 +118,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "notCompleted": MessageLookupByLibrary.simpleMessage("Not Completed"),
     "ok": MessageLookupByLibrary.simpleMessage("OK"),
+    "or": MessageLookupByLibrary.simpleMessage("or"),
     "otpEmpty": MessageLookupByLibrary.simpleMessage(
       "Please enter the verification code",
     ),
@@ -132,6 +134,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "phoneNumber": MessageLookupByLibrary.simpleMessage("Phone number"),
     "pleaseConfirm": MessageLookupByLibrary.simpleMessage("Please confirm"),
+    "prescription": MessageLookupByLibrary.simpleMessage("Prescription"),
     "previous": MessageLookupByLibrary.simpleMessage("Previous"),
     "profile": MessageLookupByLibrary.simpleMessage("Profile"),
     "progressWillBeSaved": MessageLookupByLibrary.simpleMessage(
@@ -159,6 +162,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "theme": MessageLookupByLibrary.simpleMessage("Theme"),
     "time": MessageLookupByLibrary.simpleMessage("Time"),
     "todaySessions": MessageLookupByLibrary.simpleMessage("Today\'s Sessions"),
+    "unauthorizedRole": MessageLookupByLibrary.simpleMessage(
+      "Sorry, you don\'t have permission to access with this role",
+    ),
     "upcoming": MessageLookupByLibrary.simpleMessage("Upcoming"),
     "useItHere": MessageLookupByLibrary.simpleMessage("Use it here."),
     "user_scan": MessageLookupByLibrary.simpleMessage("QR Code"),

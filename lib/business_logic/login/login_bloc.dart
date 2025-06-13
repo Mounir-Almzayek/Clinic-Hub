@@ -1,21 +1,25 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:project1/data/models/login_response.dart';
 import '../../app/enums/user_role.dart';
 import '../../app/utils/async_runner.dart';
+import '../../data/models/api_response.dart';
 import '../../data/models/login_request.dart';
 import '../../data/repositories/auth_remote_repository.dart';
 import 'login_event.dart';
 import 'login_state.dart';
 
 class LoginBloc extends Bloc<LoginEvent, LoginState> {
-  final AsyncRunner<void> loginRunner = AsyncRunner();
+  final AsyncRunner<ApiResponse> loginRunner = AsyncRunner();
 
   LoginBloc()
-      : super(LoginInitial(
-          request: LoginRequest(
-            phoneNumber: '',
-            role: UserRole.user,
+      : super(
+          LoginInitial(
+            request: LoginRequest(
+              phoneNumber: '',
+              role: UserRole.user,
+            ),
           ),
-        )) {
+        ) {
     on<SetPhoneNumber>(_onSetPhoneNumber);
     on<SetRole>(_onSetRole);
     on<SendLoginRequest>(_onSendLoginRequest);
@@ -54,11 +58,23 @@ class LoginBloc extends Bloc<LoginEvent, LoginState> {
       onStart: () {
         emit(LoginLoading());
       },
-      onSuccess: (_) {
-        emit(LoginSuccess(event.request.phoneNumber, event.request.role));
+      onSuccess: (response) {
+        LoginResponse loginResponse = LoginResponse.fromJson(response.data);
+        if (loginResponse.check) {
+          emit(LoginSuccess(
+            phoneNumber: event.request.phoneNumber,
+            role: event.request.role,
+            message: response.message.toString(),
+          ));
+          return;
+        } else {
+          emit(LoginUnauthorized());
+        }
       },
       onError: (error) {
-        emit(LoginFailure(error.toString()));
+        emit(LoginFailure(
+          error: error.toString(),
+        ));
       },
     );
   }

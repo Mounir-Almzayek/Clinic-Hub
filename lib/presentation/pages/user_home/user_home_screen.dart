@@ -24,7 +24,7 @@ class UserHomeScreen extends StatelessWidget {
     double percentage = 0.40;
     final appLocalizations = S.of(context);
     // TODO: Replace with actual user name from your user model
-    final String userName = "Mounir";
+    const String userName = "Mounir";
 
     return Scaffold(
       body: Padding(
@@ -36,7 +36,7 @@ class UserHomeScreen extends StatelessWidget {
           child: ListView(
             children: <Widget>[
               SizedBox(height: 40.h),
-              WelcomeWidget(userName: userName),
+              const WelcomeWidget(userName: userName),
               SizedBox(height: 30.h),
               PercentageSection(percentage: percentage),
               SizedBox(height: 10.h),
@@ -54,12 +54,12 @@ class UserHomeScreen extends StatelessWidget {
               ),
               SizedBox(height: 20.h),
               drugs.isEmpty
-                  ? EmptyStateWidget(
+                  ? const EmptyStateWidget(
                       state: EmptyState.noMedications,
                     )
                   : ListView.builder(
                       shrinkWrap: true,
-                      physics: NeverScrollableScrollPhysics(),
+                      physics: const NeverScrollableScrollPhysics(),
                       itemCount: drugs.length,
                       itemBuilder: (context, index) {
                         return Padding(

@@ -2,6 +2,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:project1/app/service/firebase_service.dart';
 import '../../app/enums/user_role.dart';
 import '../../app/utils/async_runner.dart';
+import '../../data/models/api_response.dart';
 import '../../data/models/verification_request.dart';
 import '../../data/models/verification_response.dart';
 import '../../data/repositories/auth_remote_repository.dart';
@@ -10,17 +11,19 @@ import 'verification_event.dart';
 import 'verification_state.dart';
 
 class VerificationBloc extends Bloc<VerificationEvent, VerificationState> {
-  final AsyncRunner<VerificationResponse> verificationRunner = AsyncRunner();
+  final AsyncRunner<ApiResponse> verificationRunner = AsyncRunner();
 
   VerificationBloc()
-      : super(VerificationInitial(
-          request: VerificationRequest(
-            phoneNumber: '',
-            role: UserRole.user,
-            fcmToken: FirebaseService.fcmToken.toString(),
-            otpCode: '',
+      : super(
+          VerificationInitial(
+            request: VerificationRequest(
+              phoneNumber: '',
+              role: UserRole.user,
+              fcmToken: FirebaseService.fcmToken.toString(),
+              otpCode: '',
+            ),
           ),
-        )) {
+        ) {
     on<SetOtpCode>(_onSetOtpCode);
     on<SetPhoneNumber>(_onSetPhoneNumber);
     on<SetRole>(_onSetRole);
@@ -46,20 +49,26 @@ class VerificationBloc extends Bloc<VerificationEvent, VerificationState> {
   void _onSetOtpCode(SetOtpCode event, Emitter<VerificationState> emit) {
     final currentState = state as VerificationInitial;
     currentState.request.setOtpCode = event.otpCode;
-    emit(VerificationInitial(request: currentState.request));
+    emit(VerificationInitial(
+      request: currentState.request,
+    ));
   }
 
   void _onSetPhoneNumber(
       SetPhoneNumber event, Emitter<VerificationState> emit) {
     final currentState = state as VerificationInitial;
     currentState.request.setPhoneNumber = event.phoneNumber;
-    emit(VerificationInitial(request: currentState.request));
+    emit(VerificationInitial(
+      request: currentState.request,
+    ));
   }
 
   void _onSetRole(SetRole event, Emitter<VerificationState> emit) {
     final currentState = state as VerificationInitial;
     currentState.request.setRole = event.role;
-    emit(VerificationInitial(request: currentState.request));
+    emit(VerificationInitial(
+      request: currentState.request,
+    ));
   }
 
   Future<void> _onSendVerificationRequest(
@@ -74,17 +83,27 @@ class VerificationBloc extends Bloc<VerificationEvent, VerificationState> {
         emit(VerificationLoading());
       },
       onSuccess: (response) async {
+        VerificationResponse verificationResponse =
+            VerificationResponse.fromJson(response.data);
+
         // Save token, role and user data requirement status
-        await AuthLocalRepository.saveToken(response.token);
-        await AuthLocalRepository.saveRole(response.role);
+        await AuthLocalRepository.saveToken(
+          verificationResponse.token,
+        );
+        await AuthLocalRepository.saveRole(
+          event.request.role,
+        );
         await AuthLocalRepository.setFilledData(
-            response.filledData
+          verificationResponse.filledData,
         );
 
-        emit(VerificationSuccess(response));
+        emit(VerificationSuccess(
+          response: verificationResponse,
+          message: response.message.toString(),
+        ));
       },
       onError: (error) {
-        emit(VerificationFailure(error.toString()));
+        emit(VerificationFailure(error: error.toString()));
       },
     );
   }

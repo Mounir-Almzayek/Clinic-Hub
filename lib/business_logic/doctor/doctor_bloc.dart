@@ -95,7 +95,7 @@ class DoctorBloc extends Bloc<DoctorEvent, DoctorState> {
         emit(DoctorLoading());
       },
       task: (_) async {
-        await Future.delayed(Duration(milliseconds: 500));
+        await Future.delayed(const Duration(milliseconds: 500));
         final docs = _allDoctors
             .where((doc) =>
                 doc.specialitys.any((s) => s.id == event.speciality.id))
@@ -116,7 +116,7 @@ class DoctorBloc extends Bloc<DoctorEvent, DoctorState> {
     emit(DoctorLoading());
     await doctorRunner.run(
       task: (_) async {
-        await Future.delayed(Duration(milliseconds: 400));
+        await Future.delayed(const Duration(milliseconds: 400));
         return _allDoctors
             .where((d) =>
                 d.nameAr.contains(event.query) ||

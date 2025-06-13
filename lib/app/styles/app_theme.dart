@@ -12,7 +12,7 @@ class AppTheme {
 
       canvasColor: Colors.white,
 
-      appBarTheme: AppBarTheme(
+      appBarTheme: const AppBarTheme(
         backgroundColor: Colors.white, // Set app bar background to white
         elevation: 0, // Remove shadow from the app bar
         titleTextStyle: TextStyle(color: Colors.black), // Set app bar text color to black
@@ -22,7 +22,7 @@ class AppTheme {
         style: ElevatedButton.styleFrom(
           foregroundColor: Colors.black, // Set text color inside button to black
           backgroundColor: Colors.white, // Set button background to white
-          side: BorderSide(color: Colors.black), // Add a black border to the button
+          side: const BorderSide(color: Colors.black), // Add a black border to the button
         ),
       ),
 
@@ -33,11 +33,11 @@ class AppTheme {
         ),
       ),
 
-      iconTheme: IconThemeData(
+      iconTheme: const IconThemeData(
         color: Colors.black, // Set icon color to black
       ),
 
-      inputDecorationTheme: InputDecorationTheme(
+      inputDecorationTheme: const InputDecorationTheme(
         border: OutlineInputBorder(
           borderSide: BorderSide(color: Colors.black), // Set border color to black
         ),
@@ -47,7 +47,7 @@ class AppTheme {
         hintStyle: TextStyle(color: Colors.grey), // Set hint text color to grey
       ),
 
-      textTheme: TextTheme(
+      textTheme: const TextTheme(
         bodyLarge: TextStyle(color: Colors.black), // Set body text color to black
         bodyMedium: TextStyle(color: Colors.black), // Set additional body text color to black
         displayLarge: TextStyle(color: Colors.black), // Set headline text color to black

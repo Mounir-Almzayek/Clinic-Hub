@@ -107,7 +107,7 @@ class UserBookScreen extends StatelessWidget {
                       ),
                     );
                   } else {
-                    return SizedBox();
+                    return const SizedBox();
                   }
                 },
               ),
@@ -139,7 +139,7 @@ class UserBookScreen extends StatelessWidget {
                     ),
                   );
                 }
-                return SizedBox();
+                return const SizedBox();
               },
             ),
             SizedBox(height: 30.h),
@@ -147,7 +147,7 @@ class UserBookScreen extends StatelessWidget {
               listener: (context, state) {
                 if (state is BookingSuccess) {
                   ScaffoldMessenger.of(context).showSnackBar(
-                    SnackBar(content: Text("appLocalizations.booking_success")),
+                    const SnackBar(content: Text("appLocalizations.booking_success")),
                   );
                 } else if (state is BookingFailure) {
                   ScaffoldMessenger.of(context).showSnackBar(

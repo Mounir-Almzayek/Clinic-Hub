@@ -24,7 +24,7 @@ class SpecialityBloc extends Bloc<SpecialityEvent, SpecialityState> {
   Future<void> _onLoad(LoadSpecialities event, Emitter<SpecialityState> emit) async {
     await specialityRunner.run(
       task: (_) async {
-        await Future.delayed(Duration(milliseconds: 500));
+        await Future.delayed(const Duration(milliseconds: 500));
         return _allSpecialities;
       },
       onStart: (){

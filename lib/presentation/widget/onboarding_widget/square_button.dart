@@ -17,7 +17,7 @@ class SquareButton extends StatelessWidget {
       decoration: BoxDecoration(
         color: AppColors.brightWhite,
         borderRadius: BorderRadius.circular(15),
-        boxShadow: [
+        boxShadow: const [
           BoxShadow(
             color: Colors.black12,
             blurRadius: 4,

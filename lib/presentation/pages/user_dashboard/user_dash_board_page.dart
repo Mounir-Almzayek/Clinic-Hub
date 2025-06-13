@@ -10,7 +10,7 @@ class UserDashBoardPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return BlocProvider(
       create: (_) => DashboardCubit(),
-      child: UserDashBoardScreen(),
+      child: const UserDashBoardScreen(),
     );
   }
 }

@@ -14,7 +14,7 @@ class UserMedicalRecordScreen extends StatelessWidget {
     final appLocalizations = S.of(context);
 
     return Scaffold(
-      appBar: CustomAppBar(
+      appBar: const CustomAppBar(
         title: "",
       ),
       body: Padding(
@@ -61,7 +61,7 @@ class UserMedicalRecordScreen extends StatelessWidget {
                   decoration: BoxDecoration(
                     color: AppColors.brightWhite,
                     borderRadius: BorderRadius.all(Radius.circular(10.r)),
-                    boxShadow: [
+                    boxShadow: const [
                       BoxShadow(
                         color: AppColors.lightGray,
                         offset: Offset(-3, 3),
@@ -82,7 +82,7 @@ class UserMedicalRecordScreen extends StatelessWidget {
                   decoration: BoxDecoration(
                     color: AppColors.brightWhite,
                     borderRadius: BorderRadius.all(Radius.circular(10.r)),
-                    boxShadow: [
+                    boxShadow: const [
                       BoxShadow(
                         color: AppColors.lightGray,
                         offset: Offset(-3, 3),
@@ -107,7 +107,7 @@ class UserMedicalRecordScreen extends StatelessWidget {
             SizedBox(height: 30.h),
             ListView.separated(
               shrinkWrap: true,
-              physics: NeverScrollableScrollPhysics(),
+              physics: const NeverScrollableScrollPhysics(),
               itemCount: 5,
               separatorBuilder: (context, index) {
                 return SizedBox(height: 20.h);
@@ -122,7 +122,7 @@ class UserMedicalRecordScreen extends StatelessWidget {
                       decoration: BoxDecoration(
                         color: AppColors.brightWhite,
                         borderRadius: BorderRadius.all(Radius.circular(10.r)),
-                        boxShadow: [
+                        boxShadow: const [
                           BoxShadow(
                             color: AppColors.lightGray,
                             offset: Offset(0, 3),

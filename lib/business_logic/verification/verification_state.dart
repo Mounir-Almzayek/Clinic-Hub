@@ -5,17 +5,28 @@ abstract class VerificationState {}
 
 class VerificationInitial extends VerificationState {
   final VerificationRequest request;
-  VerificationInitial({required this.request});
+
+  VerificationInitial({
+    required this.request,
+  });
 }
 
 class VerificationLoading extends VerificationState {}
 
 class VerificationSuccess extends VerificationState {
+  final String message;
   final VerificationResponse response;
-  VerificationSuccess(this.response);
+
+  VerificationSuccess({
+    required this.response,
+    required this.message,
+  });
 }
 
 class VerificationFailure extends VerificationState {
-  final String message;
-  VerificationFailure(this.message);
+  final String error;
+
+  VerificationFailure({
+    required this.error,
+  });
 }

@@ -49,13 +49,13 @@ class FillDataRequest {
 
   Map<String, dynamic> toJson() {
     return {
-      'first_name': firstName,
-      'middle_name': middleName,
-      'last_name': lastName,
-      'mother_name': motherName,
-      'birthdate': birthdate,
-      'national_number': nationalNumber,
-      'gender': gender.toString().split('.').last,
+      'FirstName': firstName,
+      'MiddleName': middleName,
+      'LastName': lastName,
+      'MotherName': motherName,
+      'BirthDay': birthdate,
+      'NationalNumber': nationalNumber,
+      'Gender': gender.toString().split('.').last,
     };
   }
 }

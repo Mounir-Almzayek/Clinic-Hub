@@ -91,5 +91,9 @@
   "cancelAppointmentConfirmation": "Do you want to cancel your appointment?",
   "done": "Done",
   "recipeDetails": "Recipe Details",
-  "analysis": "Analysis"
+  "analysis": "Analysis",
+  "medicalRecord": "Medical Record",
+  "prescription": "Prescription",
+  "or": "or",
+  "unauthorizedRole": "Sorry, you don't have permission to access with this role"
 }

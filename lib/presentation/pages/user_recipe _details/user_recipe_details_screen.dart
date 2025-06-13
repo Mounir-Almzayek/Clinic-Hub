@@ -1,9 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:project1/app/styles/app_colors.dart';
-import 'package:project1/app/styles/app_text_styles.dart';
 import 'package:project1/data/models/recipe_response.dart';
-import 'package:project1/presentation/widget/onboarding_widget/square_button.dart';
 import 'package:project1/presentation/widget/diagnosis_info_card.dart';
 import 'package:project1/presentation/widget/analysis_info_card.dart';
 import '../../widget/custom_app_bar.dart';
