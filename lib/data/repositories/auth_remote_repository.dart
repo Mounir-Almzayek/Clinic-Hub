@@ -21,7 +21,7 @@ class AuthRemoteRepository {
     required VerificationRequest verifyUserRequest,
   }) async {
     final request = APIRequest(
-      path: '/verif',
+      path: '/verify',
       method: HTTPMethod.post,
       body: verifyUserRequest.toJson(),
       authorizationOption: AuthorizationOption.unauthorized,

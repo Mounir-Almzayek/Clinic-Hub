@@ -43,4 +43,22 @@ class SendFillDataRequest extends FillDataEvent {
   SendFillDataRequest(this.request);
 }
 
-class ResetState extends FillDataEvent {}
+class ResetState extends FillDataEvent {
+  final String firstName;
+  final String middleName;
+  final String lastName;
+  final String motherName;
+  final String birthdate;
+  final String nationalNumber;
+  final Gender gender;
+
+  ResetState({
+    this.firstName = '',
+    this.middleName = '',
+    this.lastName = '',
+    this.motherName = '',
+    this.birthdate = '',
+    this.nationalNumber = '',
+    this.gender = Gender.male,
+  });
+}

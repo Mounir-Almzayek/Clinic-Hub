@@ -1,12 +1,12 @@
 enum UserRole {
-  user,
+  patient,
   doctor;
 
   @override
   String toString() {
     switch (this) {
-      case UserRole.user:
-        return 'user';
+      case UserRole.patient:
+        return 'patient';
       case UserRole.doctor:
         return 'doctor';
     }

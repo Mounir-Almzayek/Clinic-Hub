@@ -31,11 +31,11 @@ class VerificationScreen extends StatelessWidget {
       listener: (context, state) {
         if (state is VerificationSuccess) {
           if (role == UserRole.doctor) {
-            context.go(Routes.doctorHome);
-          } else if (state.response.filledData) {
+            context.go(Routes.doctorHomePath);
+          } else if (!state.response.filledData) {
             context.go(Routes.fillDataPath);
           } else {
-            context.go(Routes.userHome);
+            context.go(Routes.userHomePath);
           }
           Future.delayed(const Duration(seconds: 3), () {
             context.read<VerificationBloc>().add(ResetState(phoneNumber, role));
@@ -52,6 +52,8 @@ class VerificationScreen extends StatelessWidget {
       builder: (context, state) {
         void checkCode() {
           if (state is VerificationInitial) {
+            context.read<VerificationBloc>().add(SetPhoneNumber(phoneNumber));
+            context.read<VerificationBloc>().add(SetRole(role));
             context
                 .read<VerificationBloc>()
                 .add(SendVerificationRequest(state.request));
@@ -74,64 +76,66 @@ class VerificationScreen extends StatelessWidget {
             child: Padding(
               padding:
                   EdgeInsets.symmetric(horizontal: 24.0.w, vertical: 20.0.h),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  const CustomBackButton(),
-                  SizedBox(height: 160.h),
-                  Text.rich(
-                    TextSpan(
-                      children: [
-                        TextSpan(
-                          text: S.of(context).verificationCodeSent,
-                          style: AppTextStyles.language(context).copyWith(
-                            fontSize: 16.sp,
-                            color: AppColors.mediumGray,
+              child: SingleChildScrollView(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    const CustomBackButton(),
+                    SizedBox(height: 160.h),
+                    Text.rich(
+                      TextSpan(
+                        children: [
+                          TextSpan(
+                            text: S.of(context).verificationCodeSent,
+                            style: AppTextStyles.language(context).copyWith(
+                              fontSize: 16.sp,
+                              color: AppColors.mediumGray,
+                            ),
                           ),
-                        ),
-                        TextSpan(
-                          text: S.of(context).useItHere,
-                          style: AppTextStyles.language(context).copyWith(
-                            fontSize: 16.sp,
-                            color: AppColors.darkGreen,
-                            fontWeight: FontWeight.bold,
+                          TextSpan(
+                            text: S.of(context).useItHere,
+                            style: AppTextStyles.language(context).copyWith(
+                              fontSize: 16.sp,
+                              color: AppColors.darkGreen,
+                              fontWeight: FontWeight.bold,
+                            ),
                           ),
-                        ),
-                      ],
+                        ],
+                      ),
+                      textAlign: TextAlign.start,
                     ),
-                    textAlign: TextAlign.start,
-                  ),
-                  SizedBox(height: 50.h),
-                  PinCodeTextField(
-                    appContext: context,
-                    length: 4,
-                    controller: _otpController,
-                    keyboardType: TextInputType.number,
-                    animationType: AnimationType.fade,
-                    onChanged: (value) {
-                      context.read<VerificationBloc>().add(SetOtpCode(value));
-                    },
-                    pinTheme: PinTheme(
-                      shape: PinCodeFieldShape.box,
-                      borderRadius: BorderRadius.circular(12.r),
-                      fieldHeight: 55.h,
-                      fieldWidth: 55.w,
-                      activeColor: AppColors.darkGreen,
-                      selectedColor: AppColors.darkGray,
-                      inactiveColor: AppColors.lightGray,
-                      activeFillColor: AppColors.brightWhite,
-                      selectedFillColor: AppColors.brightWhite,
-                      inactiveFillColor: AppColors.brightWhite,
+                    SizedBox(height: 50.h),
+                    PinCodeTextField(
+                      appContext: context,
+                      length: 4,
+                      controller: _otpController,
+                      keyboardType: TextInputType.number,
+                      animationType: AnimationType.fade,
+                      onChanged: (value) {
+                        context.read<VerificationBloc>().add(SetOtpCode(value));
+                      },
+                      pinTheme: PinTheme(
+                        shape: PinCodeFieldShape.box,
+                        borderRadius: BorderRadius.circular(12.r),
+                        fieldHeight: 55.h,
+                        fieldWidth: 55.w,
+                        activeColor: AppColors.darkGreen,
+                        selectedColor: AppColors.darkGray,
+                        inactiveColor: AppColors.lightGray,
+                        activeFillColor: AppColors.brightWhite,
+                        selectedFillColor: AppColors.brightWhite,
+                        inactiveFillColor: AppColors.brightWhite,
+                      ),
                     ),
-                  ),
-                  SizedBox(height: 40.h),
-                  CustomGreenButton(
-                    onTap: checkCode,
-                    disabled: validateOTP(_otpController.text) != null,
-                    isLoading: state is VerificationLoading,
-                    buttonText: S.of(context).checkCode,
-                  ),
-                ],
+                    SizedBox(height: 40.h),
+                    CustomGreenButton(
+                      onTap: checkCode,
+                      disabled: validateOTP(_otpController.text) != null,
+                      isLoading: state is VerificationLoading,
+                      buttonText: S.of(context).checkCode,
+                    ),
+                  ],
+                ),
               ),
             ),
           ),

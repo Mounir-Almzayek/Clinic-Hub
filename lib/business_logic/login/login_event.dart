@@ -18,4 +18,9 @@ class SendLoginRequest extends LoginEvent {
   SendLoginRequest(this.request);
 }
 
-class ResetState extends LoginEvent {}
+class ResetState extends LoginEvent {
+  final String phoneNumber;
+  final UserRole role;
+
+  ResetState(this.phoneNumber, this.role);
+}

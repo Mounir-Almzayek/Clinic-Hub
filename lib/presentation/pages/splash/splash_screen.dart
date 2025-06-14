@@ -16,9 +16,9 @@ class SplashScreen extends StatelessWidget {
     return BlocListener<SplashBloc, SplashState>(
       listener: (context, state) {
         if (state is SplashFirstLaunch) {
-          context.go(Routes.onboarding);
+          context.go(Routes.onboardingPath);
         } else if (state is SplashUnregistered) {
-          context.go(Routes.userHomePath);
+          context.go(Routes.loginPath);
         } else if (state is SplashDataNeeded) {
           context.go(Routes.fillDataPath);
         } else if (state is SplashAppReadyAsDoctor) {

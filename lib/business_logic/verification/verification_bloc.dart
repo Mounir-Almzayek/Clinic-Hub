@@ -18,7 +18,7 @@ class VerificationBloc extends Bloc<VerificationEvent, VerificationState> {
           VerificationInitial(
             request: VerificationRequest(
               phoneNumber: '',
-              role: UserRole.user,
+              role: UserRole.patient,
               fcmToken: FirebaseService.fcmToken.toString(),
               otpCode: '',
             ),
@@ -87,13 +87,13 @@ class VerificationBloc extends Bloc<VerificationEvent, VerificationState> {
             VerificationResponse.fromJson(response.data);
 
         // Save token, role and user data requirement status
-        await AuthLocalRepository.saveToken(
+        AuthLocalRepository.saveToken(
           verificationResponse.token,
         );
-        await AuthLocalRepository.saveRole(
+        AuthLocalRepository.saveRole(
           event.request.role,
         );
-        await AuthLocalRepository.setFilledData(
+        AuthLocalRepository.setFilledData(
           verificationResponse.filledData,
         );
 

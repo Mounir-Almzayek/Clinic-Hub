@@ -23,8 +23,8 @@ class ContainerColumn extends StatelessWidget {
       decoration: BoxDecoration(
           color: AppColors.background,
           borderRadius: BorderRadius.only(
-            topLeft: Radius.circular(60.r),
-            topRight: Radius.circular(60.r),
+            topLeft: Radius.circular(40.r),
+            topRight: Radius.circular(40.r),
           ),
           border: Border(
             top: BorderSide(
@@ -36,7 +36,7 @@ class ContainerColumn extends StatelessWidget {
             BoxShadow(
               color: AppColors.lightGray,
               spreadRadius: 2,
-              blurRadius: 18,
+              blurRadius: 8,
             )
           ]),
       child: Column(
@@ -51,7 +51,7 @@ class ContainerColumn extends StatelessWidget {
             child: Text(
               onboardingData[currentPage]["title"]!,
               key: ValueKey(onboardingData[currentPage]["title"]),
-              style: AppTextStyles.language(context).copyWith(fontSize: 22, fontWeight: FontWeight.bold),
+              style: AppTextStyles.language(context).copyWith(fontSize: 24, fontWeight: FontWeight.w600),
               textAlign: TextAlign.center,
             ),
           ),
@@ -62,9 +62,10 @@ class ContainerColumn extends StatelessWidget {
               onboardingData[currentPage]["description"]!,
               key: ValueKey(onboardingData[currentPage]["description"]),
               textAlign: TextAlign.center,
+              style: AppTextStyles.language(context).copyWith(fontSize: 18, fontWeight: FontWeight.w300),
             ),
           ),
-          SizedBox(height: 90.h),
+          SizedBox(height: 70.h),
           AnimatedSmoothIndicator(
             activeIndex: currentPage,
             count: onboardingData.length,

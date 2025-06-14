@@ -42,11 +42,11 @@ class AuthLocalRepository {
   static UserRole retrieveRole() {
     String? roleValue = StorageService.getString(_roleKey);
     if (roleValue == null || roleValue.isEmpty) {
-      return UserRole.user; // Default role
+      return UserRole.patient; // Default role
     }
     return UserRole.values.firstWhere(
       (role) => role.toString() == roleValue,
-      orElse: () => UserRole.user,
+      orElse: () => UserRole.patient,
     );
   }
 

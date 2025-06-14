@@ -106,7 +106,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
         curve: Curves.easeInOut,
       );
     } else {
-      context.go(Routes.userHomePath);
+      context.go(Routes.loginPath);
     }
   }
 }

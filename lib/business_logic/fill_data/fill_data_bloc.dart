@@ -36,13 +36,13 @@ class FillDataBloc extends Bloc<FillDataEvent, FillDataState> {
       emit(
         FillDataInitial(
           request: FillDataRequest(
-            firstName: '',
-            middleName: '',
-            lastName: '',
-            motherName: '',
-            birthdate: '',
-            nationalNumber: '',
-            gender: Gender.male,
+            firstName: event.firstName,
+            middleName: event.middleName,
+            lastName: event.lastName,
+            motherName: event.motherName,
+            birthdate: event.birthdate,
+            nationalNumber: event.nationalNumber,
+            gender: event.gender,
           ),
         ),
       );
@@ -51,58 +51,52 @@ class FillDataBloc extends Bloc<FillDataEvent, FillDataState> {
 
   void _onSetFirstName(SetFirstName event, Emitter<FillDataState> emit) {
     final currentState = state as FillDataInitial;
-    currentState.request.setFirstName = event.firstName;
     emit(FillDataInitial(
-      request: currentState.request,
+      request: currentState.request.copyWith(firstName: event.firstName),
     ));
   }
 
   void _onSetMiddleName(SetMiddleName event, Emitter<FillDataState> emit) {
     final currentState = state as FillDataInitial;
-    currentState.request.setMiddleName = event.middleName;
     emit(FillDataInitial(
-      request: currentState.request,
+      request: currentState.request.copyWith(middleName: event.middleName),
     ));
   }
 
   void _onSetLastName(SetLastName event, Emitter<FillDataState> emit) {
     final currentState = state as FillDataInitial;
-    currentState.request.setLastName = event.lastName;
     emit(FillDataInitial(
-      request: currentState.request,
+      request: currentState.request.copyWith(lastName: event.lastName),
     ));
   }
 
   void _onSetMotherName(SetMotherName event, Emitter<FillDataState> emit) {
     final currentState = state as FillDataInitial;
-    currentState.request.setMotherName = event.motherName;
     emit(FillDataInitial(
-      request: currentState.request,
+      request: currentState.request.copyWith(motherName: event.motherName),
     ));
   }
 
   void _onSetBirthdate(SetBirthdate event, Emitter<FillDataState> emit) {
     final currentState = state as FillDataInitial;
-    currentState.request.setBirthdate = event.birthdate;
     emit(FillDataInitial(
-      request: currentState.request,
+      request: currentState.request.copyWith(birthdate: event.birthdate),
     ));
   }
 
   void _onSetNationalNumber(
       SetNationalNumber event, Emitter<FillDataState> emit) {
     final currentState = state as FillDataInitial;
-    currentState.request.setNationalNumber = event.nationalNumber;
     emit(FillDataInitial(
-      request: currentState.request,
+      request:
+          currentState.request.copyWith(nationalNumber: event.nationalNumber),
     ));
   }
 
   void _onSetGender(SetGender event, Emitter<FillDataState> emit) {
     final currentState = state as FillDataInitial;
-    currentState.request.setGender = event.gender;
     emit(FillDataInitial(
-      request: currentState.request,
+      request: currentState.request.copyWith(gender: event.gender),
     ));
   }
 

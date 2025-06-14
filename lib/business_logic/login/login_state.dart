@@ -32,7 +32,3 @@ class LoginFailure extends LoginState {
     required this.error,
   });
 }
-
-class LoginUnauthorized extends LoginState {
-  LoginUnauthorized();
-}

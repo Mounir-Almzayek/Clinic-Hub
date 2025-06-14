@@ -36,16 +36,10 @@ class LoginScreen extends StatelessWidget {
             'role': state.role,
           });
           Future.delayed(const Duration(seconds: 3), () {
-            context.read<LoginBloc>().add(ResetState());
-          });
-        } else if (state is LoginUnauthorized) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(
-              content: Text(S.of(context).unauthorizedRole),
-            ),
-          );
-          Future.delayed(const Duration(seconds: 3), () {
-            context.read<LoginBloc>().add(ResetState());
+            context.read<LoginBloc>().add(ResetState(
+                  _phoneController.text,
+                  state.role,
+                ));
           });
         } else if (state is LoginFailure) {
           ScaffoldMessenger.of(context).showSnackBar(
@@ -54,7 +48,10 @@ class LoginScreen extends StatelessWidget {
             ),
           );
           Future.delayed(const Duration(seconds: 3), () {
-            context.read<LoginBloc>().add(ResetState());
+            context.read<LoginBloc>().add(ResetState(
+                  _phoneController.text,
+                  UserRole.patient,
+                ));
           });
         }
       },
@@ -71,7 +68,7 @@ class LoginScreen extends StatelessWidget {
         void toggleUserType() {
           context
               .read<LoginBloc>()
-              .add(SetRole(isDoctor ? UserRole.user : UserRole.doctor));
+              .add(SetRole(isDoctor ? UserRole.patient : UserRole.doctor));
         }
 
         void sendCode() {
@@ -96,66 +93,71 @@ class LoginScreen extends StatelessWidget {
             child: Padding(
               padding:
                   EdgeInsets.symmetric(horizontal: 24.0.w, vertical: 20.0.h),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Align(
-                    alignment: Alignment.topRight,
-                    child: SquareButton(
-                      icon: icon,
-                      onPressed: toggleUserType,
+              child: SingleChildScrollView(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Align(
+                      alignment: Alignment.topRight,
+                      child: SquareButton(
+                        icon: icon,
+                        onPressed: toggleUserType,
+                      ),
                     ),
-                  ),
-                  Center(
-                    child: Column(
-                      children: [
-                        SizedBox(height: 160.h),
-                        Text.rich(
-                          TextSpan(
-                            children: [
-                              TextSpan(
-                                text: S.of(context).loginAs(''),
-                                style: AppTextStyles.language(context).copyWith(
-                                  fontSize: 16.sp,
-                                  color: AppColors.mediumGray,
+                    Center(
+                      child: Column(
+                        children: [
+                          SizedBox(height: 160.h),
+                          Text.rich(
+                            TextSpan(
+                              children: [
+                                TextSpan(
+                                  text: S.of(context).loginAs(''),
+                                  style:
+                                      AppTextStyles.language(context).copyWith(
+                                    fontSize: 16.sp,
+                                    color: AppColors.mediumGray,
+                                  ),
                                 ),
-                              ),
-                              TextSpan(
-                                text: userTypeText,
-                                style: AppTextStyles.language(context).copyWith(
-                                  fontSize: 16.sp,
-                                  color: AppColors.darkGreen,
-                                  fontWeight: FontWeight.bold,
+                                TextSpan(
+                                  text: userTypeText,
+                                  style:
+                                      AppTextStyles.language(context).copyWith(
+                                    fontSize: 16.sp,
+                                    color: AppColors.darkGreen,
+                                    fontWeight: FontWeight.bold,
+                                  ),
                                 ),
-                              ),
-                            ],
+                              ],
+                            ),
+                            textAlign: TextAlign.start,
                           ),
-                          textAlign: TextAlign.start,
-                        ),
-                        SizedBox(height: 50.h),
-                        CustomTextField(
-                          controller: _phoneController,
-                          hintText: S.of(context).phoneNumber,
-                          keyboardType: const TextInputType.numberWithOptions(),
-                          validator: validatePhone,
-                          onChanged: (value) {
-                            context
-                                .read<LoginBloc>()
-                                .add(SetPhoneNumber(value));
-                          },
-                        ),
-                        SizedBox(height: 40.h),
-                        CustomGreenButton(
-                          onTap: sendCode,
-                          disabled:
-                              validatePhone(_phoneController.text) != null,
-                          isLoading: state is LoginLoading,
-                          buttonText: S.of(context).sendCode,
-                        ),
-                      ],
-                    ),
-                  )
-                ],
+                          SizedBox(height: 50.h),
+                          CustomTextField(
+                            controller: _phoneController,
+                            hintText: S.of(context).phoneNumber,
+                            keyboardType:
+                                const TextInputType.numberWithOptions(),
+                            validator: validatePhone,
+                            onChanged: (value) {
+                              context
+                                  .read<LoginBloc>()
+                                  .add(SetPhoneNumber(value));
+                            },
+                          ),
+                          SizedBox(height: 40.h),
+                          CustomGreenButton(
+                            onTap: sendCode,
+                            disabled:
+                                validatePhone(_phoneController.text) != null,
+                            isLoading: state is LoginLoading,
+                            buttonText: S.of(context).sendCode,
+                          ),
+                        ],
+                      ),
+                    )
+                  ],
+                ),
               ),
             ),
           ),

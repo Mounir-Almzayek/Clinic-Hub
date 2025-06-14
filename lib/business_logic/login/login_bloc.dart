@@ -16,7 +16,7 @@ class LoginBloc extends Bloc<LoginEvent, LoginState> {
           LoginInitial(
             request: LoginRequest(
               phoneNumber: '',
-              role: UserRole.user,
+              role: UserRole.patient,
             ),
           ),
         ) {
@@ -27,8 +27,8 @@ class LoginBloc extends Bloc<LoginEvent, LoginState> {
       emit(
         LoginInitial(
           request: LoginRequest(
-            phoneNumber: '',
-            role: UserRole.user,
+            phoneNumber: event.phoneNumber,
+            role: event.role,
           ),
         ),
       );
@@ -68,7 +68,9 @@ class LoginBloc extends Bloc<LoginEvent, LoginState> {
           ));
           return;
         } else {
-          emit(LoginUnauthorized());
+          emit(LoginFailure(
+            error: response.message.toString(),
+          ));
         }
       },
       onError: (error) {

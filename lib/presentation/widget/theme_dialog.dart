@@ -1,9 +1,10 @@
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:project1/app/styles/app_text_styles.dart';
 import 'package:project1/generated/l10n.dart';
 import 'package:project1/presentation/widget/custom_green_button.dart';
+
+import '../../app/styles/app_colors.dart';
 
 class ThemeDialog extends StatelessWidget {
   const ThemeDialog({super.key});
@@ -28,6 +29,7 @@ class ThemeDialog extends StatelessWidget {
           value: 'Dark',
           groupValue: selectedOption,
           onChanged: (value) {},
+          activeColor: AppColors.darkGreen,
         ),
         RadioListTile<String>(
           title: Text(
@@ -37,6 +39,7 @@ class ThemeDialog extends StatelessWidget {
           value: 'Light',
           groupValue: selectedOption,
           onChanged: (value) {},
+          activeColor: AppColors.darkGreen,
         ),
         SizedBox(height: 10.h),
         CustomGreenButton(

@@ -11,7 +11,6 @@ class BirthdateField extends StatelessWidget {
   final ValueChanged<String>? onChanged;
   final String? Function(String?)? validator;
 
-
   const BirthdateField({
     super.key,
     required this.hintText,
@@ -25,12 +24,14 @@ class BirthdateField extends StatelessWidget {
     final DateTime? pickedDate = await showDatePicker(
       context: context,
       initialDate: DateTime.now(),
-      firstDate: DateTime(1930),
+      firstDate: DateTime(1980),
       lastDate: DateTime.now(),
     );
 
     if (pickedDate != null) {
-      controller.text = '${pickedDate.toLocal()}'.split(' ')[0];
+      final dateString = '${pickedDate.toLocal()}'.split(' ')[0];
+      controller.text = dateString;
+      onChanged?.call(dateString);
     }
   }
 

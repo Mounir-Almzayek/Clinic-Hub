@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import 'package:project1/app/routes/app_routes.dart';
 import 'package:project1/app/styles/app_colors.dart';
 import 'package:project1/app/styles/app_text_styles.dart';
+import '../../../app/enums/gender.dart';
 import '../../../business_logic/fill_data/fill_data_bloc.dart';
 import '../../../business_logic/fill_data/fill_data_event.dart';
 import '../../../business_logic/fill_data/fill_data_state.dart';
@@ -24,18 +25,31 @@ class FieldDataScreen extends StatelessWidget {
   final _motherNameController = TextEditingController();
   final _nationalNumberController = TextEditingController();
   final _birthdateController = TextEditingController();
+  Gender _currentGender = Gender.male;
 
   @override
   Widget build(BuildContext context) {
     return BlocConsumer<FillDataBloc, FillDataState>(
       listener: (context, state) {
         if (state is FillDataInitial) {
-          _firstNameController.text = state.request.firstName;
-          _middleNameController.text = state.request.middleName;
-          _lastNameController.text = state.request.lastName;
-          _motherNameController.text = state.request.motherName;
-          _birthdateController.text = state.request.birthdate;
-          _nationalNumberController.text = state.request.nationalNumber;
+          if (_firstNameController.text.isEmpty) {
+            _firstNameController.text = state.request.firstName;
+          }
+          if (_middleNameController.text.isEmpty) {
+            _middleNameController.text = state.request.middleName;
+          }
+          if (_lastNameController.text.isEmpty) {
+            _lastNameController.text = state.request.lastName;
+          }
+          if (_motherNameController.text.isEmpty) {
+            _motherNameController.text = state.request.motherName;
+          }
+          if (_birthdateController.text.isEmpty) {
+            _birthdateController.text = state.request.birthdate;
+          }
+          if (_nationalNumberController.text.isEmpty) {
+            _nationalNumberController.text = state.request.nationalNumber;
+          }
         } else if (state is FillDataSuccess) {
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
@@ -43,15 +57,20 @@ class FieldDataScreen extends StatelessWidget {
             ),
           );
           context.go(Routes.userHomePath);
-          Future.delayed(const Duration(seconds: 3), () {
-            context.read<FillDataBloc>().add(ResetState());
-          });
         } else if (state is FillDataFailure) {
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(content: Text(state.error)),
           );
           Future.delayed(const Duration(seconds: 3), () {
-            context.read<FillDataBloc>().add(ResetState());
+            context.read<FillDataBloc>().add(ResetState(
+                  firstName: _firstNameController.text,
+                  middleName: _middleNameController.text,
+                  lastName: _lastNameController.text,
+                  motherName: _motherNameController.text,
+                  birthdate: _birthdateController.text,
+                  nationalNumber: _nationalNumberController.text,
+                  gender: Gender.male,
+                ));
           });
         }
       },
@@ -251,13 +270,13 @@ class FieldDataScreen extends StatelessWidget {
                         SizedBox(height: 28.h),
                         SectionTitle(text: appLocalizations.gender),
                         SizedBox(height: 10.h),
-                        if (state is FillDataInitial)
-                          GenderSelection(
-                            selected: state.request.gender,
-                            onChanged: (g) {
-                              context.read<FillDataBloc>().add(SetGender(g));
-                            },
-                          ),
+                        GenderSelection(
+                          selected: _currentGender,
+                          onChanged: (g) {
+                            _currentGender = g;
+                            context.read<FillDataBloc>().add(SetGender(g));
+                          },
+                        ),
                         SizedBox(height: 20.h),
                         CustomGreenButton(
                           onTap: submit,
