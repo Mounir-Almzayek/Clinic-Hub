@@ -7,7 +7,8 @@ import 'package:project1/presentation/widget/custom_green_button.dart';
 import '../../app/styles/app_colors.dart';
 
 class QrCodeDialog extends StatelessWidget {
-  const QrCodeDialog({super.key});
+  final int id;
+   QrCodeDialog({super.key,required this.id});
 
   @override
   Widget build(BuildContext context) {
@@ -19,7 +20,7 @@ class QrCodeDialog extends StatelessWidget {
         SizedBox(height: 20.h),
         Center(
           child: PrettyQrView.data(
-            data: '123',
+            data: id.toString(),
             errorCorrectLevel: QrErrorCorrectLevel.H,
             decoration: const PrettyQrDecoration(
               shape: PrettyQrSmoothSymbol(

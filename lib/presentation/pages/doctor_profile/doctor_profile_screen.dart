@@ -1,11 +1,15 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:project1/app/enums/dialog_state.dart';
 import 'package:project1/app/styles/app_colors.dart';
 import 'package:project1/app/styles/app_text_styles.dart';
+import 'package:project1/business_logic/doctor_info/doctor_info_bloc.dart';
+import 'package:project1/business_logic/doctor_info/doctor_info_state.dart';
 import 'package:project1/generated/l10n.dart';
 import 'package:project1/presentation/widget/custom_animated_dialog.dart';
+import 'package:project1/presentation/widget/loader.dart';
 import 'package:project1/presentation/widget/profile_info.dart';
 
 class DoctorProfileScreen extends StatelessWidget {
@@ -35,8 +39,12 @@ class DoctorProfileScreen extends StatelessWidget {
                 ),
                 Positioned(
                   bottom: 0.h,
-                  left: Directionality.of(context) == TextDirection.rtl ? 15.w : null,
-                  right: Directionality.of(context) == TextDirection.ltr ? 15.w : null,
+                  left: Directionality.of(context) == TextDirection.rtl
+                      ? 15.w
+                      : null,
+                  right: Directionality.of(context) == TextDirection.ltr
+                      ? 15.w
+                      : null,
                   child: Transform(
                     alignment: Alignment.center,
                     transform: Directionality.of(context) == TextDirection.rtl
@@ -51,31 +59,51 @@ class DoctorProfileScreen extends StatelessWidget {
                 ),
                 Positioned(
                   bottom: 10.h,
-                  left: Directionality.of(context) == TextDirection.ltr ? 20.w : null,
-                  right: Directionality.of(context) == TextDirection.rtl ? 20.w : null,
+                  left: Directionality.of(context) == TextDirection.ltr
+                      ? 20.w
+                      : null,
+                  right: Directionality.of(context) == TextDirection.rtl
+                      ? 20.w
+                      : null,
                   child: SizedBox(
-                    width: 200.w,
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          "Mounir Al-Mzayek",
-                          style: AppTextStyles.language(context).copyWith(
-                            fontSize: 18.sp,
-                            fontWeight: FontWeight.bold,
-                            color: AppColors.background,
-                          ),
-                        ),
-                        SizedBox(height: 4.h),
-                        Text(
-                          "0967916041",
-                          style: AppTextStyles.language(context).copyWith(
-                            color: AppColors.mediumGray,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
+                      width: 200.w,
+                      child: BlocListener<DoctorInfoBloc, DoctorInfoState>(
+                        listener: (context, state) {},
+                        child: BlocBuilder<DoctorInfoBloc, DoctorInfoState>(
+                            builder: (context, state) {
+                          if (state is DoctorInfoLoading) {
+                            return const Center(child: Loader());
+                          } else if (state is DoctorInfoLoaded) {
+                            final doctorData = state.doctorData;
+                            return Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  doctorData.getName(),
+                                  style:
+                                      AppTextStyles.language(context).copyWith(
+                                    fontSize: 18.sp,
+                                    fontWeight: FontWeight.bold,
+                                    color: AppColors.background,
+                                  ),
+                                ),
+                                SizedBox(height: 4.h),
+                                Text(
+                                  doctorData.number,
+                                  style:
+                                      AppTextStyles.language(context).copyWith(
+                                    color: AppColors.mediumGray,
+                                  ),
+                                ),
+                              ],
+                            );
+                          } else if (state is DoctorInfoError) {
+                            return Text(state.message);
+                          } else {
+                            return SizedBox();
+                          }
+                        }),
+                      )),
                 ),
               ],
             ),

@@ -10,8 +10,9 @@ import 'package:project1/presentation/widget/theme_dialog.dart';
 
 class CustomAnimatedDialog extends StatelessWidget {
   final DialogState state;
+  int? id;
 
-  const CustomAnimatedDialog({super.key, required this.state});
+   CustomAnimatedDialog({super.key, required this.state,this.id});
 
   @override
   Widget build(BuildContext context) {
@@ -19,7 +20,7 @@ class CustomAnimatedDialog extends StatelessWidget {
 
     switch (state) {
       case DialogState.qrCode:
-        whichDialog = const QrCodeDialog();
+        whichDialog =  QrCodeDialog(id:id!);
         break;
       case DialogState.language:
         whichDialog = const LanguageDialog();

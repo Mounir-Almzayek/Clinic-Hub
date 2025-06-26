@@ -5,6 +5,7 @@ import 'package:project1/data/models/recipe_response.dart';
 import 'package:project1/presentation/pages/doctor_dashboard/doctor_dash_board_page.dart';
 import 'package:project1/presentation/pages/onboarding/onboarding_screen.dart';
 import 'package:project1/presentation/pages/user_dashboard/user_dash_board_page.dart';
+import 'package:project1/presentation/pages/user_medical_record/user_medical_record_page.dart';
 import '../../presentation/pages/fill_data/fill_data_page.dart';
 import '../../presentation/pages/login/login_page.dart';
 import '../../presentation/pages/splash/splash_page.dart';
@@ -80,7 +81,7 @@ class Pages {
         path: Routes.userMedicalRecordPath,
         name: Routes.userMedicalRecord,
         builder: (context, state) {
-          return const UserMedicalRecordScreen();
+          return const UserMedicalRecordPage();
         },
       ),
       GoRoute(

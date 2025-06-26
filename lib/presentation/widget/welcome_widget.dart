@@ -6,10 +6,16 @@ import 'package:project1/generated/l10n.dart';
 
 class WelcomeWidget extends StatelessWidget {
   final String userName;
+  final bool loaded;
+  final bool hasError;
+  final Function() onTap;
 
   const WelcomeWidget({
     super.key,
     required this.userName,
+    required this.loaded,
+    required this.hasError,
+    required this.onTap,
   });
 
   @override
@@ -20,7 +26,7 @@ class WelcomeWidget extends StatelessWidget {
           radius: 25.r,
           backgroundColor: AppColors.dark,
           child: Text(
-            userName[0],
+            loaded ? (hasError ? "!" : userName[0]) : "⏳",
             style: AppTextStyles.language(context).copyWith(
               color: AppColors.brightWhite,
               fontSize: 20.sp,
@@ -29,25 +35,36 @@ class WelcomeWidget extends StatelessWidget {
           ),
         ),
         SizedBox(width: 12.w),
-        Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              S.of(context).hello(userName),
-              style: AppTextStyles.language(context).copyWith(
-                fontSize: 16.sp,
-                color: AppColors.dark,
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                loaded
+                    ? (hasError
+                        ? "Retry"
+                        : S.of(context).hello(
+                              userName,
+                            ))
+                    : "Loading . . . ",
+                style: AppTextStyles.language(context).copyWith(
+                  fontSize: 16.sp,
+                  color: AppColors.dark,
+                ),
               ),
-            ),
-            Text(
-              S.of(context).howCanIHelpYou,
-              style: AppTextStyles.language(context).copyWith(
-                fontSize: 12.sp,
-                color: AppColors.mediumGray,
+              Text(
+                S.of(context).howCanIHelpYou,
+                style: AppTextStyles.language(context).copyWith(
+                  fontSize: 12.sp,
+                  color: AppColors.mediumGray,
+                ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
+        loaded
+            ? IconButton(onPressed: onTap, icon: Icon(Icons.loop_rounded))
+            : SizedBox()
       ],
     );
   }
