@@ -1,4 +1,4 @@
-import '../../data/models/speciality_model.dart';
+import '../../data/models/speciality_response.dart';
 
 abstract class SpecialityState {}
 
@@ -7,8 +7,8 @@ class SpecialityInitial extends SpecialityState {}
 class SpecialityLoading extends SpecialityState {}
 
 class SpecialityLoaded extends SpecialityState {
-  final List<SpecialityModel> specialities;
-  final SpecialityModel selected;
+  final List<SpecialityResponse> specialities;
+  final SpecialityResponse selected;
 
   SpecialityLoaded({required this.specialities, required this.selected});
 }

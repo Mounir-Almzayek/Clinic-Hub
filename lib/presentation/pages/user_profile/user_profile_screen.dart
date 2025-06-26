@@ -12,7 +12,6 @@ import 'package:project1/business_logic/doctor_info/doctor_info_bloc.dart';
 import 'package:project1/business_logic/doctor_info/doctor_info_state.dart';
 import 'package:project1/business_logic/patient_info/patient_info_bloc.dart';
 import 'package:project1/business_logic/patient_info/patient_info_state.dart';
-import 'package:project1/data/models/doctor_info.dart';
 import 'package:project1/generated/l10n.dart';
 import 'package:project1/presentation/widget/custom_animated_dialog.dart';
 import 'package:project1/presentation/widget/loader.dart';

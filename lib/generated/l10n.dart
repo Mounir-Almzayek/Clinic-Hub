@@ -764,6 +764,66 @@ class S {
       args: [],
     );
   }
+
+  /// `AI Voice chat`
+  String get aiVoiceChat {
+    return Intl.message(
+      'AI Voice chat',
+      name: 'aiVoiceChat',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Congratulations!`
+  String get congratulations {
+    return Intl.message(
+      'Congratulations!',
+      name: 'congratulations',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Your appointment with Dr. {doctor} is confirmed for {date} at {time}.`
+  String appointmentConfirmed(Object doctor, Object date, Object time) {
+    return Intl.message(
+      'Your appointment with Dr. $doctor is confirmed for $date at $time.',
+      name: 'appointmentConfirmed',
+      desc: '',
+      args: [doctor, date, time],
+    );
+  }
+
+  /// `Your appointment with Dr. {doctor} is confirmed for {date} from {startTime} to {endTime}.`
+  String appointmentConfirmedRange(
+    Object doctor,
+    Object date,
+    Object startTime,
+    Object endTime,
+  ) {
+    return Intl.message(
+      'Your appointment with Dr. $doctor is confirmed for $date from $startTime to $endTime.',
+      name: 'appointmentConfirmedRange',
+      desc: '',
+      args: [doctor, date, startTime, endTime],
+    );
+  }
+
+  /// `There are no available days for booking.`
+  String get noAvailableDays {
+    return Intl.message(
+      'There are no available days for booking.',
+      name: 'noAvailableDays',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Retry`
+  String get retry {
+    return Intl.message('Retry', name: 'retry', desc: '', args: []);
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

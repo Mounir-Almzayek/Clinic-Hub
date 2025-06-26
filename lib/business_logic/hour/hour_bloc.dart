@@ -2,21 +2,35 @@ import 'package:collection/collection.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../app/utils/async_runner.dart';
 import '../../data/models/available_hour.dart';
+import '../../data/models/booking_request.dart';
+import '../../data/repositories/available_hour_repository.dart';
 import 'hour_event.dart';
 import 'hour_state.dart';
 
 class HourBloc extends Bloc<HourEvent, HourState> {
-  HourBloc() : super(HourInitial()) {
-    final AsyncRunner<List<AvailableHour>> specialityRunner = AsyncRunner();
+  final AsyncRunner<List<AvailableHour>> hourRunner = AsyncRunner(
+    multipleCallsBehavior: MultipleCallsBehavior.abortOld,
+  );
 
+  HourBloc() : super(HourInitial()) {
     on<FetchAvailableHours>((event, emit) async {
-      await specialityRunner.run(
-        task: (_) async {
-          await Future.delayed(const Duration(milliseconds: 500));
-          final hours = List.generate(8, (i) => AvailableHour(hour: DateTime(event.date.year, event.date.month, event.date.day, 9 + i)));
-          return hours.mapIndexed((i, h) => i == 0 ? h.copyWith(isSelected: true) : h).toList();
+      await hourRunner.run(
+        task: (cancelToken) async {
+          final bookingRequest = BookingRequest(
+            doctorId: event.doctorId,
+            date: event.date,
+          );
+          final hours = await AvailableHourRepository.getAvailableHours(
+            bookingRequest,
+            cancelToken: cancelToken,
+          );
+          int firstAvailableIndex = hours.indexWhere((h) => h.available);
+          return hours
+              .mapIndexed((i, h) =>
+                  i == firstAvailableIndex ? h.copyWith(isSelected: true) : h)
+              .toList();
         },
-        onStart: (){
+        onStart: () {
           emit(HourLoading());
         },
         onSuccess: (updatedHours) {
@@ -28,7 +42,10 @@ class HourBloc extends Bloc<HourEvent, HourState> {
 
     on<SelectHour>((event, emit) {
       if (state is HourLoaded) {
-        final updated = (state as HourLoaded).hours.map((h) => h.copyWith(isSelected: h.hour == event.hour)).toList();
+        final updated = (state as HourLoaded)
+            .hours
+            .map((h) => h.copyWith(isSelected: h.start == event.hour))
+            .toList();
         emit(HourLoaded(updated));
       }
     });

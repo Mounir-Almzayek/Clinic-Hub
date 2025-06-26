@@ -102,5 +102,26 @@
   "medicalRecord": "السجل الطبي",
   "prescription": "الوصفة الطبية",
   "or": "أو",
-  "unauthorizedRole": "عذراً، ليس لديك الصلاحية للوصول بهذا الدور"
+  "unauthorizedRole": "عذراً، ليس لديك الصلاحية للوصول بهذا الدور",
+  "aiVoiceChat": "محادثة مع المساعد",
+  "congratulations": "تهانينا!",
+  "appointmentConfirmed": "تم تأكيد موعدك مع الدكتور {doctor} بتاريخ {date} في الساعة {time}.",
+  "@appointmentConfirmed": {
+    "placeholders": {
+      "doctor": {},
+      "date": {},
+      "time": {}
+    }
+  },
+  "appointmentConfirmedRange": "تم تأكيد موعدك مع الدكتور {doctor} بتاريخ {date} من {startTime} إلى {endTime}.",
+  "@appointmentConfirmedRange": {
+    "placeholders": {
+      "doctor": {},
+      "date": {},
+      "startTime": {},
+      "endTime": {}
+    }
+  },
+  "noAvailableDays": "لا يوجد أيام متاحة للحجز حالياً.",
+  "retry": "إعادة المحاولة"
 }

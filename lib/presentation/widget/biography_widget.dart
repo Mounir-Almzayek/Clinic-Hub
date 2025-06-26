@@ -3,11 +3,11 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:project1/app/styles/app_colors.dart';
 import 'package:project1/app/styles/app_text_styles.dart';
 import 'package:readmore/readmore.dart';
-import '../../data/models/doctor_info.dart';
+import 'package:project1/data/models/doctors_response.dart';
 import '../../generated/l10n.dart';
 
 class BiographyWidget extends StatelessWidget {
-  final DoctorInfo doctorInfo;
+  final DoctorsResponse doctorInfo;
 
   const BiographyWidget({
     super.key,
@@ -18,7 +18,7 @@ class BiographyWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     final isRtl = Localizations.localeOf(context).languageCode == 'ar';
     final appLocalizations = S.of(context);
-    final bio = isRtl ? doctorInfo.bioAr : doctorInfo.bioEn;
+    final bio = doctorInfo.bio ?? '';
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,

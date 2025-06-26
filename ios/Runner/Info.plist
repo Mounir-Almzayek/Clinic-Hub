@@ -52,5 +52,9 @@
 	</array>
 	<key>NSUserNotificationUsageDescription</key>
 	<string>نحتاج إلى إرسال إشعارات لتذكيرك بالمواعيد والأدوية</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>نحتاج المايكروفون للمحادثة الصوتية</string>
+	<key>NSCameraUsageDescription</key>
+	<string>نحتاج الكاميرا للمحادثة المرئية</string>
 </dict>
 </plist>

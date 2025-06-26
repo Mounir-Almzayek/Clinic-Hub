@@ -1,6 +1,6 @@
 import 'package:go_router/go_router.dart';
 import 'package:project1/app/enums/user_role.dart';
-import 'package:project1/data/models/doctor_info.dart';
+import 'package:project1/data/models/doctors_response.dart';
 import 'package:project1/data/models/recipe_response.dart';
 import 'package:project1/presentation/pages/doctor_dashboard/doctor_dash_board_page.dart';
 import 'package:project1/presentation/pages/onboarding/onboarding_screen.dart';
@@ -14,6 +14,7 @@ import '../../presentation/pages/user_medical_record/user_medical_record_screen.
 import '../../presentation/pages/doctor_qr_scan/doctor_qr_scan_page.dart';
 import '../../presentation/pages/user_recipe _details/user_recipe_details_screen.dart';
 import '../../presentation/pages/doctor_medical_options/doctor_medical_options_screen.dart';
+import '../../presentation/pages/eleven_labs_web_view/eleven_labs_web_view.dart';
 import 'app_routes.dart';
 import 'package:project1/presentation/pages/verification/verification_page.dart';
 
@@ -71,7 +72,7 @@ class Pages {
         path: Routes.userBookingPath,
         name: Routes.userBooking,
         builder: (context, state) {
-          final extraData = state.extra as DoctorInfo;
+          final extraData = state.extra as DoctorsResponse;
           return UserBookPage(
             doctorInfo: extraData,
           );
@@ -111,6 +112,13 @@ class Pages {
         name: Routes.doctorMedicalOptions,
         builder: (context, state) {
           return const DoctorMedicalOptionsScreen();
+        },
+      ),
+      GoRoute(
+        path: Routes.elevenLabsPath,
+        name: Routes.elevenLabs,
+        builder: (context, state) {
+          return ElevenLabsWebView();
         },
       ),
 

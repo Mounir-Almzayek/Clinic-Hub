@@ -1,9 +1,12 @@
 abstract class HourEvent {}
+
 class FetchAvailableHours extends HourEvent {
   final DateTime date;
-  FetchAvailableHours(this.date);
+  final String doctorId;
+  FetchAvailableHours(this.date, this.doctorId);
 }
+
 class SelectHour extends HourEvent {
-  final DateTime hour;
+  final String hour;
   SelectHour(this.hour);
 }

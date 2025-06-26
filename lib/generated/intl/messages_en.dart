@@ -22,19 +22,28 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static String m0(value) => "Add \"${value}\"";
 
-  static String m1(value) => "Hello ${value}!";
+  static String m1(doctor, date, time) =>
+      "Your appointment with Dr. ${doctor} is confirmed for ${date} at ${time}.";
 
-  static String m2(role) =>
+  static String m2(doctor, date, startTime, endTime) =>
+      "Your appointment with Dr. ${doctor} is confirmed for ${date} from ${startTime} to ${endTime}.";
+
+  static String m3(value) => "Hello ${value}!";
+
+  static String m4(role) =>
       "Enter your phone number to complete your login as a ${role}";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
     "aboutUs": MessageLookupByLibrary.simpleMessage("About Us"),
     "addValue": m0,
+    "aiVoiceChat": MessageLookupByLibrary.simpleMessage("AI Voice chat"),
     "analysis": MessageLookupByLibrary.simpleMessage("Analysis"),
     "appBarTitle": MessageLookupByLibrary.simpleMessage(
       "We Need Some Info About You!",
     ),
+    "appointmentConfirmed": m1,
+    "appointmentConfirmedRange": m2,
     "arabic": MessageLookupByLibrary.simpleMessage("Arabic"),
     "archive": MessageLookupByLibrary.simpleMessage("Archive"),
     "askPatientToOpenQr": MessageLookupByLibrary.simpleMessage(
@@ -58,6 +67,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Please complete your profile",
     ),
     "completed": MessageLookupByLibrary.simpleMessage("Completed"),
+    "congratulations": MessageLookupByLibrary.simpleMessage("Congratulations!"),
     "dailyReminders": MessageLookupByLibrary.simpleMessage("Daily Reminders"),
     "dark": MessageLookupByLibrary.simpleMessage("Dark"),
     "diagnosis": MessageLookupByLibrary.simpleMessage("Diagnosis :"),
@@ -85,7 +95,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "firstName": MessageLookupByLibrary.simpleMessage("First Name"),
     "gender": MessageLookupByLibrary.simpleMessage("Gender"),
-    "hello": m1,
+    "hello": m3,
     "home": MessageLookupByLibrary.simpleMessage("Home"),
     "howCanIHelpYou": MessageLookupByLibrary.simpleMessage(
       "How can i help you",
@@ -93,7 +103,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "language": MessageLookupByLibrary.simpleMessage("Language"),
     "lastName": MessageLookupByLibrary.simpleMessage("Last Name"),
     "light": MessageLookupByLibrary.simpleMessage("Light"),
-    "loginAs": m2,
+    "loginAs": m4,
     "logout": MessageLookupByLibrary.simpleMessage("Logout"),
     "male": MessageLookupByLibrary.simpleMessage("Male"),
     "medicalRecord": MessageLookupByLibrary.simpleMessage("Medical Record"),
@@ -103,6 +113,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "nationalNumber": MessageLookupByLibrary.simpleMessage("National Number"),
     "noAppointments": MessageLookupByLibrary.simpleMessage(
       "There are no upcoming appointments.",
+    ),
+    "noAvailableDays": MessageLookupByLibrary.simpleMessage(
+      "There are no available days for booking.",
     ),
     "noBiography": MessageLookupByLibrary.simpleMessage(
       "No biography available.",
@@ -145,6 +158,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "recipeDetails": MessageLookupByLibrary.simpleMessage("Recipe Details"),
     "remaining": MessageLookupByLibrary.simpleMessage("Remaining"),
     "requiredField": MessageLookupByLibrary.simpleMessage("Required"),
+    "retry": MessageLookupByLibrary.simpleMessage("Retry"),
     "scanQrCode": MessageLookupByLibrary.simpleMessage("Scan QR Code"),
     "search": MessageLookupByLibrary.simpleMessage("Search here..."),
     "selectBirthdate": MessageLookupByLibrary.simpleMessage(

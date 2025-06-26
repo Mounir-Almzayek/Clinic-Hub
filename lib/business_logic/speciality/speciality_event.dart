@@ -1,11 +1,11 @@
-import '../../data/models/speciality_model.dart';
+import '../../data/models/speciality_response.dart';
 
 abstract class SpecialityEvent {}
 
 class LoadSpecialities extends SpecialityEvent {}
 
 class SelectSpeciality extends SpecialityEvent {
-  final SpecialityModel selected;
+  final SpecialityResponse selected;
 
   SelectSpeciality(this.selected);
 }

@@ -1,6 +1,8 @@
+import '../../data/models/booking_request.dart';
+
 abstract class BookingEvent {}
+
 class ConfirmBooking extends BookingEvent {
-  final DateTime day;
-  final DateTime hour;
-  ConfirmBooking({required this.day, required this.hour});
+  final BookingRequest request;
+  ConfirmBooking({required this.request});
 }

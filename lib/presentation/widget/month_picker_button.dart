@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:month_picker_dialog/month_picker_dialog.dart';
@@ -17,11 +16,12 @@ class MonthPickerButton extends StatelessWidget {
   });
 
   Future<void> _showPicker(BuildContext context) async {
+    final now = DateTime.now();
     final picked = await showMonthPicker(
       context: context,
       initialDate: selectedMonth,
-      firstDate: DateTime(DateTime.now().year - 1, 1),
-      lastDate: DateTime(DateTime.now().year + 1, 12),
+      firstDate: DateTime(now.year, now.month),
+      lastDate: DateTime(now.year + 1, 12),
     );
     if (picked != null) {
       onMonthChanged(picked);
@@ -46,7 +46,12 @@ class MonthPickerButton extends StatelessWidget {
                 fontWeight: FontWeight.w300,
               ),
             ),
-            Icon(locale == 'ar' ? Icons.keyboard_arrow_left_rounded :Icons.keyboard_arrow_right_rounded, size: 16.sp, color: AppColors.dark),
+            Icon(
+                locale == 'ar'
+                    ? Icons.keyboard_arrow_left_rounded
+                    : Icons.keyboard_arrow_right_rounded,
+                size: 16.sp,
+                color: AppColors.dark),
           ],
         ),
       ),

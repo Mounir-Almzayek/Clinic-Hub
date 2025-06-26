@@ -3,6 +3,7 @@ import '../../app/enums/gender.dart';
 import '../../app/utils/async_runner.dart';
 import '../../data/models/api_response.dart';
 import '../../data/models/fill_data_request.dart';
+import '../../data/repositories/auth_local_repository.dart';
 import '../../data/repositories/auth_remote_repository.dart';
 import 'fill_data_event.dart';
 import 'fill_data_state.dart';
@@ -114,6 +115,10 @@ class FillDataBloc extends Bloc<FillDataEvent, FillDataState> {
         emit(FillDataLoading());
       },
       onSuccess: (response) {
+        AuthLocalRepository.setFilledData(
+          true,
+        );
+
         emit(FillDataSuccess(message: response.message.toString()));
       },
       onError: (error) {

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>ElevenLabs Chat</title>
+    <script src="https://unpkg.com/@elevenlabs/convai-widget-embed" async type="text/javascript"></script>
+    <style>
+        body {
+          margin: 0;
+          padding: 0;
+          background-color: #f7f7f7;
+        }
+    </style>
+</head>
+<body>
+<script>
+  function getQueryParam(param) {
+    const urlParams = new URLSearchParams(window.location.search);
+    return urlParams.get(param);
+  }
+  document.addEventListener("DOMContentLoaded", function() {
+    const agentId = getQueryParam("agentId") || "agent_01jvf4neh6ecrsjhqazywd1vmr";
+    const userName = getQueryParam("user_name") || "";
+    const secretUserToken = getQueryParam("secret_user_token") || "";
+    const dynamicVars = {
+      user_name: userName,
+      secret_user_token: secretUserToken
+    };
+    const widget = document.createElement("elevenlabs-convai");
+    widget.setAttribute("agent-id", agentId);
+    widget.setAttribute("dynamic-variables", JSON.stringify(dynamicVars));
+    document.body.appendChild(widget);
+  });
+</script>
+</body>
+</html>

@@ -1,9 +1,9 @@
-import '../../data/models/speciality_model.dart';
+import '../../data/models/speciality_response.dart';
 
 abstract class DoctorEvent {}
 
 class LoadDoctorsBySpeciality extends DoctorEvent {
-  final SpecialityModel speciality;
+  final SpecialityResponse speciality;
   LoadDoctorsBySpeciality(this.speciality);
 }
 

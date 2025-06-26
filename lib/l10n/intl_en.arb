@@ -95,5 +95,26 @@
   "medicalRecord": "Medical Record",
   "prescription": "Prescription",
   "or": "or",
-  "unauthorizedRole": "Sorry, you don't have permission to access with this role"
+  "unauthorizedRole": "Sorry, you don't have permission to access with this role",
+  "aiVoiceChat": "AI Voice chat",
+  "congratulations": "Congratulations!",
+  "appointmentConfirmed": "Your appointment with Dr. {doctor} is confirmed for {date} at {time}.",
+  "@appointmentConfirmed": {
+    "placeholders": {
+      "doctor": {},
+      "date": {},
+      "time": {}
+    }
+  },
+  "appointmentConfirmedRange": "Your appointment with Dr. {doctor} is confirmed for {date} from {startTime} to {endTime}.",
+  "@appointmentConfirmedRange": {
+    "placeholders": {
+      "doctor": {},
+      "date": {},
+      "startTime": {},
+      "endTime": {}
+    }
+  },
+  "noAvailableDays": "There are no available days for booking.",
+  "retry": "Retry"
 }

@@ -22,19 +22,28 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static String m0(value) => "إضافة \"${value}\"";
 
-  static String m1(value) => "مرحبا ${value}!";
+  static String m1(doctor, date, time) =>
+      "تم تأكيد موعدك مع الدكتور ${doctor} بتاريخ ${date} في الساعة ${time}.";
 
-  static String m2(role) =>
+  static String m2(doctor, date, startTime, endTime) =>
+      "تم تأكيد موعدك مع الدكتور ${doctor} بتاريخ ${date} من ${startTime} إلى ${endTime}.";
+
+  static String m3(value) => "مرحبا ${value}!";
+
+  static String m4(role) =>
       "أدخل رقم هاتفك المحمول لإكمال تسجيل الدخول كـ ${role}";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
     "aboutUs": MessageLookupByLibrary.simpleMessage("حول"),
     "addValue": m0,
+    "aiVoiceChat": MessageLookupByLibrary.simpleMessage("محادثة مع المساعد"),
     "analysis": MessageLookupByLibrary.simpleMessage("تحليل"),
     "appBarTitle": MessageLookupByLibrary.simpleMessage(
       "نحتاج بعض المعلومات عنك!",
     ),
+    "appointmentConfirmed": m1,
+    "appointmentConfirmedRange": m2,
     "arabic": MessageLookupByLibrary.simpleMessage("العربية"),
     "archive": MessageLookupByLibrary.simpleMessage("أرشيف"),
     "askPatientToOpenQr": MessageLookupByLibrary.simpleMessage(
@@ -56,6 +65,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "الرجاء إكمال ملفك الشخصي",
     ),
     "completed": MessageLookupByLibrary.simpleMessage("مكتمل"),
+    "congratulations": MessageLookupByLibrary.simpleMessage("تهانينا!"),
     "dailyReminders": MessageLookupByLibrary.simpleMessage("تذكير يومي"),
     "dark": MessageLookupByLibrary.simpleMessage("ليلي"),
     "diagnosis": MessageLookupByLibrary.simpleMessage("تشخيص"),
@@ -77,7 +87,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "firstName": MessageLookupByLibrary.simpleMessage("الاسم الأول"),
     "gender": MessageLookupByLibrary.simpleMessage("الجنس"),
-    "hello": m1,
+    "hello": m3,
     "home": MessageLookupByLibrary.simpleMessage("رئيسية"),
     "howCanIHelpYou": MessageLookupByLibrary.simpleMessage(
       "كيف يمكنني تقديم المساعدة",
@@ -85,7 +95,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "language": MessageLookupByLibrary.simpleMessage("اللغة"),
     "lastName": MessageLookupByLibrary.simpleMessage("الاسم الأخير"),
     "light": MessageLookupByLibrary.simpleMessage("نهاري"),
-    "loginAs": m2,
+    "loginAs": m4,
     "logout": MessageLookupByLibrary.simpleMessage("تسجيل الخروج"),
     "male": MessageLookupByLibrary.simpleMessage("ذكر"),
     "medicalRecord": MessageLookupByLibrary.simpleMessage("السجل الطبي"),
@@ -95,6 +105,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "nationalNumber": MessageLookupByLibrary.simpleMessage("رقم الهوية"),
     "noAppointments": MessageLookupByLibrary.simpleMessage(
       "لا يوجد مواعيد قادمة.",
+    ),
+    "noAvailableDays": MessageLookupByLibrary.simpleMessage(
+      "لا يوجد أيام متاحة للحجز حالياً.",
     ),
     "noBiography": MessageLookupByLibrary.simpleMessage("لا توجد سيرة ذاتية."),
     "noDisease": MessageLookupByLibrary.simpleMessage(
@@ -133,6 +146,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "recipeDetails": MessageLookupByLibrary.simpleMessage("تفاصيل الوصفة"),
     "remaining": MessageLookupByLibrary.simpleMessage("متبقي"),
     "requiredField": MessageLookupByLibrary.simpleMessage("مطلوب"),
+    "retry": MessageLookupByLibrary.simpleMessage("إعادة المحاولة"),
     "scanQrCode": MessageLookupByLibrary.simpleMessage("مسح رمز QR"),
     "search": MessageLookupByLibrary.simpleMessage("ابحث هنا..."),
     "selectBirthdate": MessageLookupByLibrary.simpleMessage("حدد تاريخ ميلادك"),

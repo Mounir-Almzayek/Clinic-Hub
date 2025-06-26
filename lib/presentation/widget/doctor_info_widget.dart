@@ -2,12 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:project1/app/styles/app_colors.dart';
 import 'package:project1/app/styles/app_text_styles.dart';
-import 'package:project1/data/models/doctor_info.dart';
+import 'package:project1/data/models/doctors_response.dart';
 
 import 'loader.dart';
 
 class DoctorInfoWidget extends StatelessWidget {
-  final DoctorInfo doctorInfo;
+  final DoctorsResponse doctorInfo;
   final VoidCallback? onTap;
 
   const DoctorInfoWidget({
@@ -18,9 +18,6 @@ class DoctorInfoWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final isAR = Localizations.localeOf(context).languageCode == 'ar';
-    final activeSpecs = doctorInfo.specialitys.where((s) => s.isSelected);
-
     return GestureDetector(
       onTap: onTap,
       child: Container(
@@ -30,7 +27,7 @@ class DoctorInfoWidget extends StatelessWidget {
           borderRadius: BorderRadius.circular(16.0),
           boxShadow: [
             BoxShadow(
-              color: Colors.black.withValues(alpha: 0.05),
+              color: Colors.black.withOpacity(0.05),
               blurRadius: 20,
               offset: const Offset(0, 2),
             ),
@@ -64,13 +61,12 @@ class DoctorInfoWidget extends StatelessWidget {
               ),
             ),
             SizedBox(width: 16.w),
-
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    isAR ? doctorInfo.nameAr : doctorInfo.nameEn,
+                    doctorInfo.name,
                     style: AppTextStyles.language(context).copyWith(
                       color: AppColors.dark,
                       fontSize: 18.sp,
@@ -78,35 +74,15 @@ class DoctorInfoWidget extends StatelessWidget {
                     ),
                     overflow: TextOverflow.ellipsis,
                   ),
-
                   SizedBox(height: 4.h),
-
                   Text(
-                    isAR ? activeSpecs.first.nameAr : activeSpecs.first.nameEn ,
+                    doctorInfo.speciality.name,
                     style: AppTextStyles.language(context).copyWith(
                       color: AppColors.mediumGray,
                       fontSize: 14.sp,
                       fontWeight: FontWeight.w500,
                     ),
                   ),
-                  // SizedBox(height: 4.h),
-                  // Row(
-                  //   children: [
-                  //     Icon(
-                  //       Icons.access_time,
-                  //       size: 14.sp,
-                  //       color: AppColors.darkGreen,
-                  //     ),
-                  //     SizedBox(width: 8.w),
-                  //     Text(
-                  //       doctorInfo.workingHours,
-                  //       style: AppTextStyles.language(context).copyWith(
-                  //         color: AppColors.mediumGray,
-                  //         fontSize: 14.sp,
-                  //       ),
-                  //     ),
-                  //   ],
-                  // ),
                 ],
               ),
             ),

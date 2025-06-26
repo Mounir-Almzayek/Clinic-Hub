@@ -2,11 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:project1/app/styles/app_colors.dart';
 import 'package:project1/app/styles/app_text_styles.dart';
-import '../../data/models/doctor_info.dart';
+import 'package:project1/data/models/doctors_response.dart';
 import '../../generated/l10n.dart';
 
 class SpecialitiesWidget extends StatelessWidget {
-  final DoctorInfo doctorInfo;
+  final DoctorsResponse doctorInfo;
 
   const SpecialitiesWidget({
     super.key,
@@ -32,13 +32,14 @@ class SpecialitiesWidget extends StatelessWidget {
         SizedBox(height: 12.h),
         Wrap(
           spacing: 16.w,
-          children: doctorInfo.specialitys.map((spec) {
-            final name = isRtl ? spec.nameAr : spec.nameEn;
-            return Column(
+          children: [
+            Column(
               mainAxisSize: MainAxisSize.min,
               children: [
                 Text(
-                  name,
+                  isRtl
+                      ? doctorInfo.speciality.name
+                      : doctorInfo.speciality.name,
                   style: AppTextStyles.language(context).copyWith(
                     color: AppColors.darkGray,
                     fontSize: 14.sp,
@@ -48,8 +49,8 @@ class SpecialitiesWidget extends StatelessWidget {
                   ),
                 ),
               ],
-            );
-          }).toList(),
+            ),
+          ],
         ),
       ],
     );

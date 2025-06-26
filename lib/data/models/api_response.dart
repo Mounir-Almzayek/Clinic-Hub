@@ -1,13 +1,13 @@
 import 'dart:convert';
 
 class ApiResponse {
-  String? status;
+  bool? success;
   String? message;
   dynamic data;
   String? error;
 
   ApiResponse({
-    this.status,
+    this.success,
     this.message,
     this.data,
     this.error,
@@ -15,7 +15,7 @@ class ApiResponse {
 
   factory ApiResponse.fromJson(Map<String, dynamic> json) {
     return ApiResponse(
-      status: json['status'] as String?,
+      success: json['success'] as bool?,
       message: json['message'] as String?,
       data: _parseData(json['data']),
       error: json['error'] as String?,
@@ -33,7 +33,7 @@ class ApiResponse {
   }
 
   Map<String, dynamic> toJson() => {
-        "status": status,
+        "status": success,
         "message": message,
         "data": data,
         "error": error,

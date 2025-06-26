@@ -7,13 +7,15 @@ import 'package:project1/app/styles/app_text_styles.dart';
 class SelectableDay extends StatelessWidget {
   final DateTime date;
   final bool isSelected;
-  final VoidCallback onTap;
+  final bool isAvailable;
+  final VoidCallback? onTap;
 
   const SelectableDay({
     super.key,
     required this.date,
     required this.isSelected,
-    required this.onTap,
+    required this.isAvailable,
+    this.onTap,
   });
 
   @override
@@ -22,13 +24,17 @@ class SelectableDay extends StatelessWidget {
     final dayName = DateFormat.E(locale).format(date);
 
     return GestureDetector(
-      onTap: onTap,
+      onTap: isAvailable ? onTap : null,
       child: Container(
         width: 48.w,
         height: 48.w,
         decoration: BoxDecoration(
           shape: BoxShape.circle,
-          color: isSelected ? AppColors.darkGreen : AppColors.brightWhite,
+          color: !isAvailable
+              ? AppColors.red
+              : isSelected
+                  ? AppColors.darkGreen
+                  : AppColors.brightWhite,
         ),
         alignment: Alignment.center,
         child: Text(
@@ -37,7 +43,11 @@ class SelectableDay extends StatelessWidget {
           overflow: TextOverflow.ellipsis,
           maxLines: 2,
           style: AppTextStyles.language(context).copyWith(
-            color: isSelected ? AppColors.brightWhite : AppColors.darkGray,
+            color: !isAvailable
+                ? AppColors.brightWhite
+                : isSelected
+                    ? AppColors.brightWhite
+                    : AppColors.darkGray,
             fontSize: 14.sp,
             fontWeight: FontWeight.w400,
           ),

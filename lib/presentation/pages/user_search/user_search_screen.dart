@@ -18,6 +18,9 @@ import '../../widget/custom_search_field.dart';
 import '../../widget/doctor_info_widget.dart';
 import '../../widget/section_title.dart';
 import '../../widget/selectable_categories.dart';
+import 'package:project1/app/routes/app_routes.dart';
+import 'package:project1/data/models/doctors_response.dart';
+import '../../widget/retry_widget.dart';
 
 class UserSearchScreen extends StatelessWidget {
   const UserSearchScreen({super.key});
@@ -44,8 +47,12 @@ class UserSearchScreen extends StatelessWidget {
               width: 290.w,
               child: Padding(
                 padding: EdgeInsets.only(
-                  right: Localizations.localeOf(context).languageCode == 'ar' ? 20.w : 0,
-                  left: Localizations.localeOf(context).languageCode == 'en' ? 20.w : 0,
+                  right: Localizations.localeOf(context).languageCode == 'ar'
+                      ? 20.w
+                      : 0,
+                  left: Localizations.localeOf(context).languageCode == 'en'
+                      ? 20.w
+                      : 0,
                 ),
                 child: Text(
                   appLocalizations.findTopDoctor,
@@ -54,9 +61,35 @@ class UserSearchScreen extends StatelessWidget {
                     fontSize: 28.sp,
                     fontWeight: FontWeight.w800,
                   ),
-                  textDirection: Localizations.localeOf(context).languageCode == 'ar'
-                      ? TextDirection.rtl
-                      : TextDirection.ltr,
+                  textDirection:
+                      Localizations.localeOf(context).languageCode == 'ar'
+                          ? TextDirection.rtl
+                          : TextDirection.ltr,
+                ),
+              ),
+            ),
+          ),
+          Positioned(
+            top: 40.h,
+            left: Localizations.localeOf(context).languageCode == 'ar'
+                ? 20.w
+                : null,
+            right: Localizations.localeOf(context).languageCode == 'en'
+                ? 20.w
+                : null,
+            child: GestureDetector(
+              onTap: () {
+                context.push(Routes.elevenLabsPath);
+              },
+              child: Container(
+                decoration: const BoxDecoration(
+                  color: Colors.transparent,
+                  shape: BoxShape.circle,
+                ),
+                child: SvgPicture.asset(
+                  'assets/comment_light.svg',
+                  width: 24.w,
+                  height: 24.w,
                 ),
               ),
             ),
@@ -94,8 +127,11 @@ class UserSearchScreen extends StatelessWidget {
                   BlocListener<SpecialityBloc, SpecialityState>(
                     listener: (context, state) {
                       if (state is SpecialityLoaded) {
-                        final selectedSpecialities = state.specialities.firstWhere((d) => d.isSelected);
-                        context.read<DoctorBloc>().add(LoadDoctorsBySpeciality(selectedSpecialities));
+                        final selectedSpecialities =
+                            state.specialities.firstWhere((d) => d.isSelected);
+                        context
+                            .read<DoctorBloc>()
+                            .add(LoadDoctorsBySpeciality(selectedSpecialities));
                       }
                     },
                     child: BlocBuilder<SpecialityBloc, SpecialityState>(
@@ -109,16 +145,29 @@ class UserSearchScreen extends StatelessWidget {
                             child: ListView.separated(
                               scrollDirection: Axis.horizontal,
                               itemCount: specialities.length,
-                              separatorBuilder: (_, __) => SizedBox(width: 40.w),
+                              separatorBuilder: (_, __) =>
+                                  SizedBox(width: 40.w),
                               itemBuilder: (context, index) {
                                 final spec = specialities[index];
                                 return SelectableCategories(
                                   isSelected: spec.isSelected,
                                   svgUrl: spec.iconUrl,
                                   onTap: () {
-                                    context.read<SpecialityBloc>().add(SelectSpeciality(spec));
+                                    context
+                                        .read<SpecialityBloc>()
+                                        .add(SelectSpeciality(spec));
                                   },
                                 );
+                              },
+                            ),
+                          );
+                        } else if (state is SpecialityError) {
+                          return Center(
+                            child: RetryWidget(
+                              onRetry: () {
+                                context
+                                    .read<SpecialityBloc>()
+                                    .add(LoadSpecialities());
                               },
                             ),
                           );
@@ -143,8 +192,9 @@ class UserSearchScreen extends StatelessWidget {
                               final doc = doctors[index];
                               return DoctorInfoWidget(
                                 doctorInfo: doc,
-                                onTap: (){
-                                  context.push(Routes.userBookingPath,extra: doc);
+                                onTap: () {
+                                  context.push(Routes.userBookingPath,
+                                      extra: doc);
                                 },
                               );
                             },

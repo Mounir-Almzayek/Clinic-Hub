@@ -1,4 +1,4 @@
-import '../../data/models/doctor_info.dart';
+import '../../data/models/doctors_response.dart';
 
 abstract class DoctorState {}
 
@@ -7,12 +7,12 @@ class DoctorInitial extends DoctorState {}
 class DoctorLoading extends DoctorState {}
 
 class DoctorsLoaded extends DoctorState {
-  final List<DoctorInfo> doctors;
+  final List<DoctorsResponse> doctors;
   DoctorsLoaded(this.doctors);
 }
 
 class DoctorSearchResults extends DoctorState {
-  final List<DoctorInfo> results;
+  final List<DoctorsResponse> results;
   DoctorSearchResults(this.results);
 }
 
