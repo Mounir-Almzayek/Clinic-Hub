@@ -405,9 +405,9 @@ class S {
     return Intl.message('Logout', name: 'logout', desc: '', args: []);
   }
 
-  /// `Diagnosis :`
+  /// `Diagnosis`
   String get diagnosis {
-    return Intl.message('Diagnosis :', name: 'diagnosis', desc: '', args: []);
+    return Intl.message('Diagnosis', name: 'diagnosis', desc: '', args: []);
   }
 
   /// `Your Language :`
@@ -823,6 +823,91 @@ class S {
   /// `Retry`
   String get retry {
     return Intl.message('Retry', name: 'retry', desc: '', args: []);
+  }
+
+  /// `Medicine`
+  String get medicine {
+    return Intl.message('Medicine', name: 'medicine', desc: '', args: []);
+  }
+
+  /// `Enter diagnosis name`
+  String get enterDiagnosisName {
+    return Intl.message(
+      'Enter diagnosis name',
+      name: 'enterDiagnosisName',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Enter diagnosis type`
+  String get enterDiagnosisType {
+    return Intl.message(
+      'Enter diagnosis type',
+      name: 'enterDiagnosisType',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Enter analysis name`
+  String get enterAnalysisName {
+    return Intl.message(
+      'Enter analysis name',
+      name: 'enterAnalysisName',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Enter medicine name`
+  String get enterMedicineName {
+    return Intl.message(
+      'Enter medicine name',
+      name: 'enterMedicineName',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Number of doses:`
+  String get numberOfDoses {
+    return Intl.message(
+      'Number of doses:',
+      name: 'numberOfDoses',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Interval in hours:`
+  String get intervalInHours {
+    return Intl.message(
+      'Interval in hours:',
+      name: 'intervalInHours',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Add new medicine`
+  String get addNewMedicine {
+    return Intl.message(
+      'Add new medicine',
+      name: 'addNewMedicine',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Upload analysis image`
+  String get uploadAnalysisImage {
+    return Intl.message(
+      'Upload analysis image',
+      name: 'uploadAnalysisImage',
+      desc: '',
+      args: [],
+    );
   }
 }
 

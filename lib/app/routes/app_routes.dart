@@ -13,6 +13,7 @@ class Routes {
   static const String userRecipeDetails = 'user_recipe_details';
   static const String doctorMedicalOptions = 'doctor_medical_options';
   static const String elevenLabs = 'eleven_labs';
+  static const String doctorIssuePrescription = 'doctor_issue_prescription';
 
   static String get splashPath => '/$splash';
   static String get onboardingPath => '/$onboarding';
@@ -28,4 +29,5 @@ class Routes {
   static String get userRecipeDetailsPath => '/$userRecipeDetails';
   static String get doctorMedicalOptionsPath => '/$doctorMedicalOptions';
   static String get elevenLabsPath => '/$elevenLabs';
+  static String get doctorIssuePrescriptionPath => '/$doctorIssuePrescription';
 }

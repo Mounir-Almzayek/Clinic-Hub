@@ -36,6 +36,7 @@ class MessageLookup extends MessageLookupByLibrary {
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
     "aboutUs": MessageLookupByLibrary.simpleMessage("حول"),
+    "addNewMedicine": MessageLookupByLibrary.simpleMessage("إضافة دواء جديد"),
     "addValue": m0,
     "aiVoiceChat": MessageLookupByLibrary.simpleMessage("محادثة مع المساعد"),
     "analysis": MessageLookupByLibrary.simpleMessage("تحليل"),
@@ -73,9 +74,21 @@ class MessageLookup extends MessageLookupByLibrary {
     "doctorDetail": MessageLookupByLibrary.simpleMessage("معلومات الطبيب"),
     "done": MessageLookupByLibrary.simpleMessage("تأكيد"),
     "english": MessageLookupByLibrary.simpleMessage("الانجليزية"),
+    "enterAnalysisName": MessageLookupByLibrary.simpleMessage(
+      "أدخل اسم التحليل",
+    ),
     "enterCode": MessageLookupByLibrary.simpleMessage("أدخل رمز التحقق"),
+    "enterDiagnosisName": MessageLookupByLibrary.simpleMessage(
+      "أدخل اسم التشخيص",
+    ),
+    "enterDiagnosisType": MessageLookupByLibrary.simpleMessage(
+      "أدخل نوع التشخيص",
+    ),
     "enterFirstName": MessageLookupByLibrary.simpleMessage("أدخل الاسم الأول"),
     "enterLastName": MessageLookupByLibrary.simpleMessage("أدخل الاسم الأخير"),
+    "enterMedicineName": MessageLookupByLibrary.simpleMessage(
+      "أدخل اسم الدواء",
+    ),
     "enterMiddleName": MessageLookupByLibrary.simpleMessage("أدخل اسم الأب"),
     "enterMothersName": MessageLookupByLibrary.simpleMessage("أدخل اسم الأم"),
     "enterNationalNumber": MessageLookupByLibrary.simpleMessage(
@@ -92,6 +105,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "howCanIHelpYou": MessageLookupByLibrary.simpleMessage(
       "كيف يمكنني تقديم المساعدة",
     ),
+    "intervalInHours": MessageLookupByLibrary.simpleMessage(
+      "الفاصل بين الجرعات (بالساعات):",
+    ),
     "language": MessageLookupByLibrary.simpleMessage("اللغة"),
     "lastName": MessageLookupByLibrary.simpleMessage("الاسم الأخير"),
     "light": MessageLookupByLibrary.simpleMessage("نهاري"),
@@ -100,6 +116,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "male": MessageLookupByLibrary.simpleMessage("ذكر"),
     "medicalRecord": MessageLookupByLibrary.simpleMessage("السجل الطبي"),
     "medical_record": MessageLookupByLibrary.simpleMessage("السجلات الطبية"),
+    "medicine": MessageLookupByLibrary.simpleMessage("دواء"),
     "middleName": MessageLookupByLibrary.simpleMessage("اسم الأب"),
     "mothersName": MessageLookupByLibrary.simpleMessage("اسم الأم"),
     "nationalNumber": MessageLookupByLibrary.simpleMessage("رقم الهوية"),
@@ -120,6 +137,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "لا يوجد سجلات طبية سابقة.",
     ),
     "notCompleted": MessageLookupByLibrary.simpleMessage("غير مكتمل"),
+    "numberOfDoses": MessageLookupByLibrary.simpleMessage("عدد الجرعات:"),
     "ok": MessageLookupByLibrary.simpleMessage("حسنا"),
     "or": MessageLookupByLibrary.simpleMessage("أو"),
     "otpEmpty": MessageLookupByLibrary.simpleMessage("الرجاء إدخال رمز التحقق"),
@@ -164,6 +182,9 @@ class MessageLookup extends MessageLookupByLibrary {
       "عذراً، ليس لديك الصلاحية للوصول بهذا الدور",
     ),
     "upcoming": MessageLookupByLibrary.simpleMessage("القادم"),
+    "uploadAnalysisImage": MessageLookupByLibrary.simpleMessage(
+      "ارفع صورة التحليل",
+    ),
     "useItHere": MessageLookupByLibrary.simpleMessage("استخدمه هنا."),
     "user_scan": MessageLookupByLibrary.simpleMessage(" رمز QR"),
     "verificationCodeSent": MessageLookupByLibrary.simpleMessage(

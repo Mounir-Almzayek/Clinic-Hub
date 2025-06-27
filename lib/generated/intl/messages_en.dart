@@ -36,6 +36,7 @@ class MessageLookup extends MessageLookupByLibrary {
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
     "aboutUs": MessageLookupByLibrary.simpleMessage("About Us"),
+    "addNewMedicine": MessageLookupByLibrary.simpleMessage("Add new medicine"),
     "addValue": m0,
     "aiVoiceChat": MessageLookupByLibrary.simpleMessage("AI Voice chat"),
     "analysis": MessageLookupByLibrary.simpleMessage("Analysis"),
@@ -70,16 +71,28 @@ class MessageLookup extends MessageLookupByLibrary {
     "congratulations": MessageLookupByLibrary.simpleMessage("Congratulations!"),
     "dailyReminders": MessageLookupByLibrary.simpleMessage("Daily Reminders"),
     "dark": MessageLookupByLibrary.simpleMessage("Dark"),
-    "diagnosis": MessageLookupByLibrary.simpleMessage("Diagnosis :"),
+    "diagnosis": MessageLookupByLibrary.simpleMessage("Diagnosis"),
     "doctor": MessageLookupByLibrary.simpleMessage("Doctor"),
     "doctorDetail": MessageLookupByLibrary.simpleMessage("Doctor Detail"),
     "done": MessageLookupByLibrary.simpleMessage("Done"),
     "english": MessageLookupByLibrary.simpleMessage("English"),
+    "enterAnalysisName": MessageLookupByLibrary.simpleMessage(
+      "Enter analysis name",
+    ),
     "enterCode": MessageLookupByLibrary.simpleMessage(
       "Enter verification code",
     ),
+    "enterDiagnosisName": MessageLookupByLibrary.simpleMessage(
+      "Enter diagnosis name",
+    ),
+    "enterDiagnosisType": MessageLookupByLibrary.simpleMessage(
+      "Enter diagnosis type",
+    ),
     "enterFirstName": MessageLookupByLibrary.simpleMessage("Enter first name"),
     "enterLastName": MessageLookupByLibrary.simpleMessage("Enter last name"),
+    "enterMedicineName": MessageLookupByLibrary.simpleMessage(
+      "Enter medicine name",
+    ),
     "enterMiddleName": MessageLookupByLibrary.simpleMessage(
       "Enter middle name",
     ),
@@ -100,6 +113,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "howCanIHelpYou": MessageLookupByLibrary.simpleMessage(
       "How can i help you",
     ),
+    "intervalInHours": MessageLookupByLibrary.simpleMessage(
+      "Interval in hours:",
+    ),
     "language": MessageLookupByLibrary.simpleMessage("Language"),
     "lastName": MessageLookupByLibrary.simpleMessage("Last Name"),
     "light": MessageLookupByLibrary.simpleMessage("Light"),
@@ -108,6 +124,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "male": MessageLookupByLibrary.simpleMessage("Male"),
     "medicalRecord": MessageLookupByLibrary.simpleMessage("Medical Record"),
     "medical_record": MessageLookupByLibrary.simpleMessage("Medical Record"),
+    "medicine": MessageLookupByLibrary.simpleMessage("Medicine"),
     "middleName": MessageLookupByLibrary.simpleMessage("Middle Name"),
     "mothersName": MessageLookupByLibrary.simpleMessage("Mother\'s Name"),
     "nationalNumber": MessageLookupByLibrary.simpleMessage("National Number"),
@@ -130,6 +147,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "There is no previous medical record.",
     ),
     "notCompleted": MessageLookupByLibrary.simpleMessage("Not Completed"),
+    "numberOfDoses": MessageLookupByLibrary.simpleMessage("Number of doses:"),
     "ok": MessageLookupByLibrary.simpleMessage("OK"),
     "or": MessageLookupByLibrary.simpleMessage("or"),
     "otpEmpty": MessageLookupByLibrary.simpleMessage(
@@ -180,6 +198,9 @@ class MessageLookup extends MessageLookupByLibrary {
       "Sorry, you don\'t have permission to access with this role",
     ),
     "upcoming": MessageLookupByLibrary.simpleMessage("Upcoming"),
+    "uploadAnalysisImage": MessageLookupByLibrary.simpleMessage(
+      "Upload analysis image",
+    ),
     "useItHere": MessageLookupByLibrary.simpleMessage("Use it here."),
     "user_scan": MessageLookupByLibrary.simpleMessage("QR Code"),
     "verificationCodeSent": MessageLookupByLibrary.simpleMessage(

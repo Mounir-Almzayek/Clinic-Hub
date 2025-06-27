@@ -12,7 +12,7 @@ class CustomAnimatedDialog extends StatelessWidget {
   final DialogState state;
   int? id;
 
-   CustomAnimatedDialog({super.key, required this.state,this.id});
+  CustomAnimatedDialog({super.key, required this.state, this.id});
 
   @override
   Widget build(BuildContext context) {
@@ -20,7 +20,7 @@ class CustomAnimatedDialog extends StatelessWidget {
 
     switch (state) {
       case DialogState.qrCode:
-        whichDialog =  QrCodeDialog(id:id!);
+        whichDialog = QrCodeDialog(id: id!);
         break;
       case DialogState.language:
         whichDialog = const LanguageDialog();
@@ -40,13 +40,13 @@ class CustomAnimatedDialog extends StatelessWidget {
       child: Material(
         color: Colors.transparent,
         child: Container(
-            width: 300.w,
-            padding: const EdgeInsets.all(25),
-            decoration: BoxDecoration(
-              color: AppColors.brightWhite,
-              borderRadius: BorderRadius.circular(15.r),
-            ),
-            child: whichDialog,
+          width: 300.w,
+          padding: const EdgeInsets.all(25),
+          decoration: BoxDecoration(
+            color: AppColors.brightWhite,
+            borderRadius: BorderRadius.circular(15.r),
+          ),
+          child: whichDialog,
         ),
       ),
     );

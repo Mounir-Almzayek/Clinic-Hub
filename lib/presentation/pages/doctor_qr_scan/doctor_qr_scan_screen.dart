@@ -34,8 +34,8 @@ class _DoctorQrScanScreenState extends State<DoctorQrScanScreen> {
           Expanded(
             child: Center(
               child: Container(
-                width: 250.w,
-                height: 250.h,
+                width: 270.w,
+                height: 270.h,
                 decoration: BoxDecoration(
                   border: Border.all(
                     color: AppColors.dark,
@@ -56,7 +56,8 @@ class _DoctorQrScanScreenState extends State<DoctorQrScanScreen> {
                             .read<DoctorQrScanCubit>()
                             .setScannedQrCode(code);
                         // Navigate to next screen with the scanned QR code
-                        context.go(Routes.doctorMedicalOptionsPath);
+                        context.push(Routes.doctorMedicalOptionsPath,
+                            extra: code);
                       }
                     },
                   ),

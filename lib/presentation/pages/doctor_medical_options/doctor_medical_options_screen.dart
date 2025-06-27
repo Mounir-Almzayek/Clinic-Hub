@@ -5,9 +5,13 @@ import 'package:project1/presentation/widget/big_round_button.dart';
 import 'package:project1/presentation/widget/or_divider.dart';
 import 'package:project1/presentation/widget/custom_app_bar.dart';
 import 'package:project1/generated/l10n.dart';
+import 'package:project1/app/routes/app_routes.dart';
+import 'package:go_router/go_router.dart';
 
 class DoctorMedicalOptionsScreen extends StatelessWidget {
-  const DoctorMedicalOptionsScreen({Key? key}) : super(key: key);
+  final String patientId;
+  const DoctorMedicalOptionsScreen({Key? key, required this.patientId})
+      : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -36,7 +40,8 @@ class DoctorMedicalOptionsScreen extends StatelessWidget {
               iconPath: 'assets/Stethoscope2.svg',
               label: appLocalizations.prescription,
               onTap: () {
-                // Handle prescription tap
+                context.push(Routes.doctorIssuePrescriptionPath,
+                    extra: patientId);
               },
             ),
           ],

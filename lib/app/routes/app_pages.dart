@@ -10,13 +10,13 @@ import '../../presentation/pages/fill_data/fill_data_page.dart';
 import '../../presentation/pages/login/login_page.dart';
 import '../../presentation/pages/splash/splash_page.dart';
 import '../../presentation/pages/user_book/user_book_page.dart';
-import '../../presentation/pages/user_medical_record/user_medical_record_screen.dart';
 import '../../presentation/pages/doctor_qr_scan/doctor_qr_scan_page.dart';
 import '../../presentation/pages/user_recipe _details/user_recipe_details_screen.dart';
 import '../../presentation/pages/doctor_medical_options/doctor_medical_options_screen.dart';
 import '../../presentation/pages/eleven_labs_web_view/eleven_labs_web_view.dart';
 import 'app_routes.dart';
 import 'package:project1/presentation/pages/verification/verification_page.dart';
+import 'package:project1/presentation/pages/doctor_issue_prescription/doctor_issue_prescription_page.dart';
 
 class Pages {
   static final GoRouter appRouter = GoRouter(
@@ -111,7 +111,16 @@ class Pages {
         path: Routes.doctorMedicalOptionsPath,
         name: Routes.doctorMedicalOptions,
         builder: (context, state) {
-          return const DoctorMedicalOptionsScreen();
+          final patientId = state.extra as String?;
+          return DoctorMedicalOptionsScreen(patientId: patientId ?? '');
+        },
+      ),
+      GoRoute(
+        path: Routes.doctorIssuePrescriptionPath,
+        name: Routes.doctorIssuePrescription,
+        builder: (context, state) {
+          final patientId = state.extra as String?;
+          return DoctorIssuePrescriptionPage(patientId: patientId ?? '');
         },
       ),
       GoRoute(

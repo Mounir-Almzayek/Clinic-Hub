@@ -63,12 +63,12 @@ class UserProfileScreen extends StatelessWidget {
                   ),
                 ),
                 Positioned(
-                  bottom: 10.h,
+                  bottom: 20.h,
                   left: Directionality.of(context) == TextDirection.ltr
-                      ? 20.w
+                      ? 30.w
                       : null,
                   right: Directionality.of(context) == TextDirection.rtl
-                      ? 20.w
+                      ? 30.w
                       : null,
                   child: SizedBox(
                       width: 200.w,

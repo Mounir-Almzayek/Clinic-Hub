@@ -46,7 +46,7 @@
   "language":"Language",
   "aboutUs":"About Us",
   "logout":"Logout",
-  "diagnosis":"Diagnosis :",
+  "diagnosis":"Diagnosis",
   "yourLanguage":"Your Language :",
   "english":"English",
   "arabic":"Arabic",
@@ -116,5 +116,14 @@
     }
   },
   "noAvailableDays": "There are no available days for booking.",
-  "retry": "Retry"
+  "retry": "Retry",
+  "medicine": "Medicine",
+  "enterDiagnosisName": "Enter diagnosis name",
+  "enterDiagnosisType": "Enter diagnosis type",
+  "enterAnalysisName": "Enter analysis name",
+  "enterMedicineName": "Enter medicine name",
+  "numberOfDoses": "Number of doses:",
+  "intervalInHours": "Interval in hours:",
+  "addNewMedicine": "Add new medicine",
+  "uploadAnalysisImage": "Upload analysis image"
 }

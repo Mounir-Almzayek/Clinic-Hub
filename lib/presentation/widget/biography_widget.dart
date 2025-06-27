@@ -16,7 +16,6 @@ class BiographyWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final isRtl = Localizations.localeOf(context).languageCode == 'ar';
     final appLocalizations = S.of(context);
     final bio = doctorInfo.bio ?? '';
 

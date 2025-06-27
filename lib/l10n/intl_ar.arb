@@ -123,5 +123,14 @@
     }
   },
   "noAvailableDays": "لا يوجد أيام متاحة للحجز حالياً.",
-  "retry": "إعادة المحاولة"
+  "retry": "إعادة المحاولة",
+  "medicine": "دواء",
+  "enterDiagnosisName": "أدخل اسم التشخيص",
+  "enterDiagnosisType": "أدخل نوع التشخيص",
+  "enterAnalysisName": "أدخل اسم التحليل",
+  "enterMedicineName": "أدخل اسم الدواء",
+  "numberOfDoses": "عدد الجرعات:",
+  "intervalInHours": "الفاصل بين الجرعات (بالساعات):",
+  "addNewMedicine": "إضافة دواء جديد",
+  "uploadAnalysisImage": "ارفع صورة التحليل"
 }
