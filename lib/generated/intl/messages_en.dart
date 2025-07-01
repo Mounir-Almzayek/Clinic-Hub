@@ -119,6 +119,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "language": MessageLookupByLibrary.simpleMessage("Language"),
     "lastName": MessageLookupByLibrary.simpleMessage("Last Name"),
     "light": MessageLookupByLibrary.simpleMessage("Light"),
+    "loading": MessageLookupByLibrary.simpleMessage("Loading . . . "),
     "loginAs": m4,
     "logout": MessageLookupByLibrary.simpleMessage("Logout"),
     "male": MessageLookupByLibrary.simpleMessage("Male"),
@@ -147,6 +148,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "There is no previous medical record.",
     ),
     "notCompleted": MessageLookupByLibrary.simpleMessage("Not Completed"),
+    "now": MessageLookupByLibrary.simpleMessage("Now"),
     "numberOfDoses": MessageLookupByLibrary.simpleMessage("Number of doses:"),
     "ok": MessageLookupByLibrary.simpleMessage("OK"),
     "or": MessageLookupByLibrary.simpleMessage("or"),
@@ -183,6 +185,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Select your birthdate",
     ),
     "sendCode": MessageLookupByLibrary.simpleMessage("Send code"),
+    "skipped": MessageLookupByLibrary.simpleMessage("Skipped"),
     "specialities": MessageLookupByLibrary.simpleMessage("Specialities"),
     "submitButton": MessageLookupByLibrary.simpleMessage("Submit"),
     "suggestionsLoadingError": MessageLookupByLibrary.simpleMessage(
@@ -209,6 +212,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "verificationSuccess": MessageLookupByLibrary.simpleMessage(
       "Verification successful",
     ),
+    "waiting": MessageLookupByLibrary.simpleMessage("Waiting"),
     "youWantToLogOut": MessageLookupByLibrary.simpleMessage(
       "Are you sure you want to log out? ",
     ),

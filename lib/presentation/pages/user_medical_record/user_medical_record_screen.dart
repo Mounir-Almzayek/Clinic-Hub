@@ -79,7 +79,7 @@ class UserMedicalRecordScreen extends StatelessWidget {
                                 color: AppColors.brightWhite,
                                 borderRadius:
                                     BorderRadius.all(Radius.circular(10.r)),
-                                boxShadow: const [
+                                boxShadow:  [
                                   BoxShadow(
                                     color: AppColors.lightGray,
                                     offset: Offset(-3, 3),
@@ -101,7 +101,7 @@ class UserMedicalRecordScreen extends StatelessWidget {
                                 color: AppColors.brightWhite,
                                 borderRadius:
                                     BorderRadius.all(Radius.circular(10.r)),
-                                boxShadow: const [
+                                boxShadow:  [
                                   BoxShadow(
                                     color: AppColors.lightGray,
                                     offset: Offset(-3, 3),
@@ -149,7 +149,7 @@ class UserMedicalRecordScreen extends StatelessWidget {
                       decoration: BoxDecoration(
                         color: AppColors.brightWhite,
                         borderRadius: BorderRadius.all(Radius.circular(10.r)),
-                        boxShadow: const [
+                        boxShadow:  [
                           BoxShadow(
                             color: AppColors.lightGray,
                             offset: Offset(0, 3),

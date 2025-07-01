@@ -33,7 +33,7 @@ class CustomBackButton extends StatelessWidget {
         decoration: BoxDecoration(
           color: backgroundColor ?? AppColors.brightWhite,
           borderRadius: BorderRadius.all(Radius.circular(borderRadius ?? 15.r)),
-          boxShadow: const [
+          boxShadow:  [
             BoxShadow(
               color: AppColors.lightGray,
               spreadRadius: 1,
@@ -45,7 +45,7 @@ class CustomBackButton extends StatelessWidget {
           child: Icon(
             Icons.arrow_left_rounded,
             size: iconSize ?? 30.sp,
-            color: iconColor,
+            color: AppColors.dark,
           ),
         ),
       ),

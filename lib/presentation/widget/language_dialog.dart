@@ -41,7 +41,9 @@ class _LanguageDialogState extends State<LanguageDialog> {
         RadioListTile<AppLanguage>(
           title: Text(
             appLocalizations.english,
-            style: AppTextStyles.language(context),
+            style: AppTextStyles.language(context).copyWith(
+              color: AppColors.dark
+            ),
           ),
           value: AppLanguage.english,
           groupValue: _selectedLanguage,
@@ -57,7 +59,10 @@ class _LanguageDialogState extends State<LanguageDialog> {
         RadioListTile<AppLanguage>(
           title: Text(
             appLocalizations.arabic,
-            style: AppTextStyles.language(context),
+            style: AppTextStyles.language(context).copyWith(
+                color: AppColors.dark
+
+            ),
           ),
           value: AppLanguage.arabic,
           groupValue: _selectedLanguage,

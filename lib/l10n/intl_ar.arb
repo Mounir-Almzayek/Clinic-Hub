@@ -132,5 +132,10 @@
   "numberOfDoses": "عدد الجرعات:",
   "intervalInHours": "الفاصل بين الجرعات (بالساعات):",
   "addNewMedicine": "إضافة دواء جديد",
-  "uploadAnalysisImage": "ارفع صورة التحليل"
+  "uploadAnalysisImage": "ارفع صورة التحليل",
+    "loading":"جارٍ التحميل . . . ",
+  "now":"الآن",
+  "skipped": "فائت",
+  "waiting": "قيد الانتظار"
+
 }

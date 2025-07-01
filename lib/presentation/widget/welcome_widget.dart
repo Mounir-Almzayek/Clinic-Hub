@@ -20,6 +20,8 @@ class WelcomeWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+        final appLocalizations = S.of(context);
+
     return Row(
       children: [
         CircleAvatar(
@@ -42,11 +44,11 @@ class WelcomeWidget extends StatelessWidget {
               Text(
                 loaded
                     ? (hasError
-                        ? "Retry"
+                        ? appLocalizations.retry
                         : S.of(context).hello(
                               userName,
                             ))
-                    : "Loading . . . ",
+                    : appLocalizations.loading,
                 style: AppTextStyles.language(context).copyWith(
                   fontSize: 16.sp,
                   color: AppColors.dark,

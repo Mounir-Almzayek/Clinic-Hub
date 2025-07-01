@@ -111,6 +111,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "language": MessageLookupByLibrary.simpleMessage("اللغة"),
     "lastName": MessageLookupByLibrary.simpleMessage("الاسم الأخير"),
     "light": MessageLookupByLibrary.simpleMessage("نهاري"),
+    "loading": MessageLookupByLibrary.simpleMessage("جارٍ التحميل . . . "),
     "loginAs": m4,
     "logout": MessageLookupByLibrary.simpleMessage("تسجيل الخروج"),
     "male": MessageLookupByLibrary.simpleMessage("ذكر"),
@@ -137,6 +138,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "لا يوجد سجلات طبية سابقة.",
     ),
     "notCompleted": MessageLookupByLibrary.simpleMessage("غير مكتمل"),
+    "now": MessageLookupByLibrary.simpleMessage("الآن"),
     "numberOfDoses": MessageLookupByLibrary.simpleMessage("عدد الجرعات:"),
     "ok": MessageLookupByLibrary.simpleMessage("حسنا"),
     "or": MessageLookupByLibrary.simpleMessage("أو"),
@@ -169,6 +171,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "search": MessageLookupByLibrary.simpleMessage("ابحث هنا..."),
     "selectBirthdate": MessageLookupByLibrary.simpleMessage("حدد تاريخ ميلادك"),
     "sendCode": MessageLookupByLibrary.simpleMessage("إرسال الرمز"),
+    "skipped": MessageLookupByLibrary.simpleMessage("فائت"),
     "specialities": MessageLookupByLibrary.simpleMessage("الاختصاصات"),
     "submitButton": MessageLookupByLibrary.simpleMessage("إرسال"),
     "suggestionsLoadingError": MessageLookupByLibrary.simpleMessage(
@@ -193,6 +196,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "verificationSuccess": MessageLookupByLibrary.simpleMessage(
       "تم التحقق بنجاح",
     ),
+    "waiting": MessageLookupByLibrary.simpleMessage("قيد الانتظار"),
     "youWantToLogOut": MessageLookupByLibrary.simpleMessage(
       "هل انت متاكد من أنك تود القيام بتسجيل الخروج",
     ),

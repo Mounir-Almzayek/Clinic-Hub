@@ -909,6 +909,26 @@ class S {
       args: [],
     );
   }
+
+  /// `Loading . . . `
+  String get loading {
+    return Intl.message('Loading . . . ', name: 'loading', desc: '', args: []);
+  }
+
+  /// `Now`
+  String get now {
+    return Intl.message('Now', name: 'now', desc: '', args: []);
+  }
+
+  /// `Skipped`
+  String get skipped {
+    return Intl.message('Skipped', name: 'skipped', desc: '', args: []);
+  }
+
+  /// `Waiting`
+  String get waiting {
+    return Intl.message('Waiting', name: 'waiting', desc: '', args: []);
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

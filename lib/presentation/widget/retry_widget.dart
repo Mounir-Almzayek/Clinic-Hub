@@ -25,7 +25,13 @@ class RetryWidget extends StatelessWidget {
         ),
         backgroundColor: AppColors.darkGreen,
       ),
-      child: Text(appLocalizations.retry),
+      child: Text(appLocalizations.retry,
+        style: AppTextStyles.language(context).copyWith(
+            fontSize: 15.sp,
+            fontWeight: FontWeight.w300,
+            color: Colors.white
+        ),
+      ),
     );
   }
 }

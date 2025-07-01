@@ -47,21 +47,21 @@ class CustomTextField extends StatelessWidget {
         fillColor: AppColors.brightWhite,
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(16.r),
-          borderSide: const BorderSide(
+          borderSide:  BorderSide(
             color: AppColors.lightGray,
             width: 1,
           ),
         ),
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(16.r),
-          borderSide: const BorderSide(
+          borderSide:  BorderSide(
             color: AppColors.lightGray,
             width: 1,
           ),
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(16.r),
-          borderSide: const BorderSide(
+          borderSide:  BorderSide(
             color: AppColors.lightGray,
             width: 1,
           ),

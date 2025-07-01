@@ -22,7 +22,7 @@ class QrCodeDialog extends StatelessWidget {
           child: PrettyQrView.data(
             data: id.toString(),
             errorCorrectLevel: QrErrorCorrectLevel.H,
-            decoration: const PrettyQrDecoration(
+            decoration:  PrettyQrDecoration(
               shape: PrettyQrSmoothSymbol(
                 color: AppColors.dark,
               ),

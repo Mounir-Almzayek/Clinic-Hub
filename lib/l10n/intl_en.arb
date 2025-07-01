@@ -125,5 +125,9 @@
   "numberOfDoses": "Number of doses:",
   "intervalInHours": "Interval in hours:",
   "addNewMedicine": "Add new medicine",
-  "uploadAnalysisImage": "Upload analysis image"
+  "uploadAnalysisImage": "Upload analysis image",
+  "loading":"Loading . . . ",
+  "now":"Now",
+  "skipped": "Skipped",
+  "waiting": "Waiting"
 }

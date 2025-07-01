@@ -57,7 +57,7 @@ class UserSearchScreen extends StatelessWidget {
                 child: Text(
                   appLocalizations.findTopDoctor,
                   style: AppTextStyles.language(context).copyWith(
-                    color: AppColors.brightWhite,
+                    color: Colors.white,
                     fontSize: 28.sp,
                     fontWeight: FontWeight.w800,
                   ),

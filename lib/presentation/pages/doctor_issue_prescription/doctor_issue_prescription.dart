@@ -60,7 +60,7 @@ class _DoctorPrescriptionScreenState extends State<DoctorPrescriptionScreen> {
           onTap: () {
             context.read<PrescriptionBloc>().add(const SubmitPrescription());
           },
-          child: const Icon(Icons.check, color: AppColors.dark),
+          child: Icon(Icons.check, color: AppColors.dark),
         ),
       ),
       body: Padding(
@@ -287,7 +287,7 @@ class _DoctorPrescriptionScreenState extends State<DoctorPrescriptionScreen> {
         },
         backgroundColor: AppColors.darkGreen,
         shape: const CircleBorder(),
-        child: const Icon(
+        child: Icon(
           Icons.add,
           color: AppColors.brightWhite,
         ),

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:project1/app/styles/app_colors.dart';
 import 'package:project1/app/styles/app_text_styles.dart';
 
 class ProfileTabs extends StatelessWidget {
@@ -20,10 +21,11 @@ class ProfileTabs extends StatelessWidget {
       onTap: onTap,
       leading: SvgPicture.asset(
         svgPath,
+        color: AppColors.dark,
       ),
       title: Text(
         title,
-        style: AppTextStyles.language(context),
+        style: AppTextStyles.language(context).copyWith(color: AppColors.dark),
       ),
     );
   }

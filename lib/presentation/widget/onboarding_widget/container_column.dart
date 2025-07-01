@@ -32,7 +32,7 @@ class ContainerColumn extends StatelessWidget {
               width: 2.w,
             ),
           ),
-          boxShadow: const [
+          boxShadow:  [
             BoxShadow(
               color: AppColors.lightGray,
               spreadRadius: 2,

@@ -25,7 +25,7 @@ class BigRoundButton extends StatelessWidget {
           child: Container(
             width: 161.w,
             height: 161.h,
-            decoration: const BoxDecoration(
+            decoration:  BoxDecoration(
               color: AppColors.darkGreen,
               shape: BoxShape.circle,
             ),
@@ -34,7 +34,7 @@ class BigRoundButton extends StatelessWidget {
                 width: 109.w,
                 height: 109.h,
                 padding: EdgeInsets.all(16.r),
-                decoration: const BoxDecoration(
+                decoration:  BoxDecoration(
                   color: AppColors.brightWhite,
                   shape: BoxShape.circle,
                 ),

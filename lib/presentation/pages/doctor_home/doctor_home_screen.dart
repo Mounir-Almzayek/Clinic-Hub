@@ -17,8 +17,6 @@ class DoctorHomeScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final appLocalizations = S.of(context);
-    // TODO: Replace with actual user name from your user model
-    const String userName = "Mounir";
 
     return Scaffold(
       body: Padding(

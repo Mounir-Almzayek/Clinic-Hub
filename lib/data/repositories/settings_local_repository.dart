@@ -6,6 +6,8 @@ class SettingsLocalRepository {
   static const String _countryKey = 'selectedCountry';
   static const String _isFirstTimeKey = 'isFirstTime';
 
+  static const String _isDarkThemeKey = 'isDarkTheme';
+
   static Locale loadLanguage() {
     String? languageCode = StorageService.getString(_languageKey);
     String? countryCode = StorageService.getString(_countryKey);
@@ -27,4 +29,13 @@ class SettingsLocalRepository {
   static void markAppAsOpened() {
     StorageService.setBool(_isFirstTimeKey, false);
   }
+
+  static bool loadTheme() {
+    return StorageService.getBool(_isDarkThemeKey) ?? false;
+  }
+
+  static void storeTheme(bool isDark) {
+    StorageService.setBool(_isDarkThemeKey, isDark);
+  }
 }
+

@@ -3,12 +3,11 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:project1/app/enums/empty_state.dart';
 import 'package:project1/app/styles/app_colors.dart';
-// import 'package:project1/business_logic/medication/medication_bloc.dart';
-// import 'package:project1/business_logic/medication/medication_state.dart';
+import 'package:project1/business_logic/medication/medication_bloc.dart';
+import 'package:project1/business_logic/medication/medication_state.dart';
 import 'package:project1/business_logic/patient_info/patient_info_bloc.dart';
 import 'package:project1/business_logic/patient_info/patient_info_event.dart';
 import 'package:project1/business_logic/patient_info/patient_info_state.dart';
-// import 'package:project1/data/models/Medication.dart';
 import 'package:project1/generated/l10n.dart';
 import 'package:project1/presentation/widget/Homepage_widget/percentage_keys.dart';
 import 'package:project1/presentation/widget/costum_info.dart';
@@ -16,44 +15,17 @@ import 'package:project1/presentation/widget/Homepage_widget/percentage_section.
 import 'package:project1/presentation/widget/empty_state_widget.dart';
 import 'package:project1/presentation/widget/loader.dart';
 import 'package:project1/presentation/widget/welcome_widget.dart';
+import '../../../app/enums/dose_status.dart';
 import '../../widget/section_title.dart';
 
 class UserHomeScreen extends StatelessWidget {
   UserHomeScreen({super.key});
 
-  // late MedicationProcessor processor;
-
-  final jsonResponse = [
-    {
-      "name": "GRIPPE STOP",
-      "totalNumberOfDoses": 25,
-      "TheNumberOfDosesTaken": 5,
-      "TheDifferenceBetweenDoses": "5:00",
-      "LastTimeTaken": null
-    },
-    {
-      "name": "DE-HISTAMINE",
-      "totalNumberOfDoses": 30,
-      "TheNumberOfDosesTaken": 7,
-      "TheDifferenceBetweenDoses": "6:00",
-      "LastTimeTaken": "03:00"
-    },
-    {
-      "name": "PANADOL",
-      "totalNumberOfDoses": 20,
-      "TheNumberOfDosesTaken": 8,
-      "TheDifferenceBetweenDoses": "8:00",
-      "LastTimeTaken": "13:00"
-    }
-  ];
-
   @override
   Widget build(BuildContext context) {
-    double percentage = 0.40;
     final appLocalizations = S.of(context);
-
-    // final processor = MedicationProcessor(jsonResponse);
-    // final medications = processor.processedMeds;
+    Locale myLocale = Localizations.localeOf(context);
+    String currentLanguageCode = myLocale.languageCode;
 
     return Scaffold(
       body: Padding(
@@ -139,45 +111,45 @@ class UserHomeScreen extends StatelessWidget {
                 text: appLocalizations.dailyReminders,
               ),
               SizedBox(height: 20.h),
-              // medications.isEmpty
-              //     ? EmptyStateWidget(
-              //         state: EmptyState.noMedications,
-              //       )
-              //     : ListView.builder(
-              //         shrinkWrap: true,
-              //         physics: NeverScrollableScrollPhysics(),
-              //         itemCount: medications.length,
-              //         itemBuilder: (context, index) {
-              //           final med = medications[index];
-              //           return BlocBuilder<MedicationBloc, MedicationState>(
-              //               builder: (context, state) {
-              //             if (state is MedicationLoading) {
-              //               return const Center(child: Loader());
-              //             } else if (state is MedicationLoaded) {
-              //               return Padding(
-              //                 padding: EdgeInsets.only(
-              //                   left: 10.w,
-              //                   right: 10.w,
-              //                   bottom: 20.h,
-              //                 ),
-              //                 child: CustomInfo(
-              //                   title: med.name,
-              //                   timeToTake: med.expectedTime,
-              //                   stateOfMedication: med.status,
-              //                   leadingSvgPath: "assets/drugs.svg",
-              //                 ),
-              //               );
-              //             } else {
-              //               // return SizedBox();
-              //               return Center(
-              //                 child:
-              //                     Text('Current State: ${state.runtimeType}'),
-              //               );
-              //             }
-              //           });
-              //         },
-              //       ),
-              // SizedBox(height: 30.h),
+              BlocBuilder<MedicationBloc, MedicationState>(
+                  builder: (context, state) {
+                if (state is MedicationLoading) {
+                  return const Center(child: Loader());
+                } else if (state is MedicationLoaded) {
+                  final List<Map<dynamic, dynamic>> allProcessed = [];
+                  for (var med in state.med) {
+                    allProcessed.addAll(med.processedMedsWithLang(currentLanguageCode));
+                  }
+                  return allProcessed.isEmpty
+                      ? EmptyStateWidget(
+                          state: EmptyState.noMedications,
+                        )
+                      : ListView.builder(
+                          shrinkWrap: true,
+                          physics: NeverScrollableScrollPhysics(),
+                          itemCount: allProcessed.length,
+                          itemBuilder: (context, index) {
+                            final med = allProcessed[index];
+                            return Padding(
+                              padding: EdgeInsets.only(
+                                left: 10.w,
+                                right: 10.w,
+                                bottom: 20.h,
+                              ),
+                              child: CustomInfo(
+                                title: med['name'] ,
+                                timeToTake: med['expectedTime'] ,
+                                stateOfMedication: med['status'] ,
+                                leadingSvgPath: "assets/drugs.svg",
+                              ),
+                            );
+                          },
+                        );
+                } else {
+                  return SizedBox();
+                }
+              }),
+              SizedBox(height: 30.h),
             ],
           ),
         ),

@@ -34,13 +34,13 @@ class CustomGreenButton extends StatelessWidget {
         padding: EdgeInsets.symmetric(vertical: 15.h),
         child: Center(
           child: isLoading
-              ? const CircularProgressIndicator(color: AppColors.brightWhite)
+              ?  CircularProgressIndicator(color: AppColors.brightWhite)
               : Text(
             buttonText,
             style: AppTextStyles.language(context).copyWith(
               fontSize: 16.sp,
               fontWeight: FontWeight.w500,
-              color: AppColors.brightWhite,
+              color: Colors.white,
             ),
           ),
         ),

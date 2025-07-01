@@ -19,7 +19,7 @@ class AppointmentStatusSelectionWidget extends StatelessWidget {
     return Container(
       height: 40.h,
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: AppColors.brightWhite,
         borderRadius: BorderRadius.circular(8.0.r),
       ),
       child: DefaultTabController(

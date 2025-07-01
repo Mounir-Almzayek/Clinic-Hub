@@ -9,7 +9,6 @@ import 'package:project1/presentation/pages/user_profile/user_profile_screen.dar
 import '../../../generated/l10n.dart';
 import '../user_archive/user_archive_page.dart';
 import '../user_home/user_home_page.dart';
-import '../user_home/user_home_screen.dart';
 import '../user_search/user_search_page.dart';
 
 class UserDashBoardScreen extends StatelessWidget {
@@ -26,7 +25,7 @@ class UserDashBoardScreen extends StatelessWidget {
             child: IndexedStack(
               index: tabIndex,
               children: [
-                UserHomeScreen(),
+                UserHomePage(),
                 UserArchivePage(),
                 UserSearchPage(),
                 UserProfileScreen(),

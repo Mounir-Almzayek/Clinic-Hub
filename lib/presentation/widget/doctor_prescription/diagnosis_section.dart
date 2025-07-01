@@ -82,7 +82,7 @@ class _DiagnosisSectionState extends State<DiagnosisSection> {
               const Spacer(),
               if (widget.onRemove != null)
                 IconButton(
-                  icon: const Icon(Icons.delete, color: AppColors.red),
+                  icon: Icon(Icons.delete, color: AppColors.red),
                   onPressed: widget.onRemove,
                 ),
             ],

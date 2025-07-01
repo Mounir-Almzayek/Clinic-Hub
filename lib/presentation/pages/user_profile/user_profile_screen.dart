@@ -7,9 +7,6 @@ import 'package:project1/app/enums/dialog_state.dart';
 import 'package:project1/app/routes/app_routes.dart';
 import 'package:project1/app/styles/app_colors.dart';
 import 'package:project1/app/styles/app_text_styles.dart';
-import 'package:project1/business_logic/doctor/doctor_bloc.dart';
-import 'package:project1/business_logic/doctor_info/doctor_info_bloc.dart';
-import 'package:project1/business_logic/doctor_info/doctor_info_state.dart';
 import 'package:project1/business_logic/patient_info/patient_info_bloc.dart';
 import 'package:project1/business_logic/patient_info/patient_info_state.dart';
 import 'package:project1/generated/l10n.dart';
@@ -89,7 +86,7 @@ class UserProfileScreen extends StatelessWidget {
                                         .copyWith(
                                       fontSize: 18.sp,
                                       fontWeight: FontWeight.bold,
-                                      color: AppColors.background,
+                                      color: Colors.white,
                                     ),
                                   ),
                                   SizedBox(height: 4.h),

@@ -104,7 +104,7 @@ class TodaySessionsCard extends StatelessWidget {
               value: progress,
               minHeight: 8.h,
               backgroundColor: AppColors.background,
-              valueColor: const AlwaysStoppedAnimation<Color>(AppColors.darkGreen),
+              valueColor:  AlwaysStoppedAnimation<Color>(AppColors.darkGreen),
             ),
           ),
         ],
