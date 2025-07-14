@@ -55,9 +55,21 @@ class _DoctorQrScanScreenState extends State<DoctorQrScanScreen> {
                         context
                             .read<DoctorQrScanCubit>()
                             .setScannedQrCode(code);
-                        // Navigate to next screen with the scanned QR code
+                        // Validate if code is int
+                        final int? patientId = int.tryParse(code);
+                        if (patientId == null) {
+                          // Show error and do not navigate
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            SnackBar(
+                                content: Text(
+                                    'الرمز غير صحيح، يجب أن يكون رقم المريض.')),
+                          );
+                          isScanning = true;
+                          return;
+                        }
+                        // Navigate to next screen with the scanned patientId as int
                         context.push(Routes.doctorMedicalOptionsPath,
-                            extra: code);
+                            extra: patientId);
                       }
                     },
                   ),

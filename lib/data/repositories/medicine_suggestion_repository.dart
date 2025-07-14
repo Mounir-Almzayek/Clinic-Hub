@@ -4,10 +4,10 @@ import '../datasources/network/api_request.dart';
 class MedicineSuggestionRepository {
   static Future<List<MedicineSuggestionResponse>> getSuggestions(
       String query) async {
-    // مثال على استدعاء API حقيقي
     final request = APIRequest(
-      path: '/medicines/suggestions?query=$query',
-      method: HTTPMethod.get,
+      path: '/medicine/get_medicines_substring',
+      method: HTTPMethod.post,
+      body: {'substring': query},
     );
     final response = await request.send();
     final List data = response.data as List;

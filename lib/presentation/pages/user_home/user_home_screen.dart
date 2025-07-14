@@ -15,11 +15,10 @@ import 'package:project1/presentation/widget/Homepage_widget/percentage_section.
 import 'package:project1/presentation/widget/empty_state_widget.dart';
 import 'package:project1/presentation/widget/loader.dart';
 import 'package:project1/presentation/widget/welcome_widget.dart';
-import '../../../app/enums/dose_status.dart';
 import '../../widget/section_title.dart';
 
 class UserHomeScreen extends StatelessWidget {
-  UserHomeScreen({super.key});
+  const UserHomeScreen({super.key});
 
   @override
   Widget build(BuildContext context) {

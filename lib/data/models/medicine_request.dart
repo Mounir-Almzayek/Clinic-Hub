@@ -1,25 +1,36 @@
+import 'medicine_suggestion_response.dart';
+
 class MedicineRequest {
-  final String name;
+  final MedicineSuggestionResponse medicine;
   final int doseCount;
   final int intervalHours;
+  final String description;
 
   MedicineRequest({
-    required this.name,
+    required this.medicine,
     required this.doseCount,
     required this.intervalHours,
+    required this.description,
   });
 
-  MedicineRequest copyWith({String? name, int? doseCount, int? intervalHours}) {
+  MedicineRequest copyWith({
+    MedicineSuggestionResponse? medicine,
+    int? doseCount,
+    int? intervalHours,
+    String? description,
+  }) {
     return MedicineRequest(
-      name: name ?? this.name,
+      medicine: medicine ?? this.medicine,
       doseCount: doseCount ?? this.doseCount,
       intervalHours: intervalHours ?? this.intervalHours,
+      description: description ?? this.description,
     );
   }
 
   Map<String, dynamic> toJson() => {
-        'name': name,
-        'doseCount': doseCount,
-        'intervalHours': intervalHours,
+        'medicine_id': medicine.id,
+        'quantity': doseCount,
+        'rest_time': intervalHours,
+        'description': description,
       };
 }

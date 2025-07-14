@@ -12,7 +12,7 @@
   "enterMiddleName": "Enter middle name",
   "enterLastName": "Enter last name",
   "enterMothersName": "Enter mother's name",
-  "selectBirthdate": "Select your birthdate",
+  "selectBirthdate": "Select your birthdate", 
   "enterNationalNumber": "Enter national number",
   "requiredField": "Required",
   "male": "Male",
@@ -130,5 +130,11 @@
   "now":"Now",
   "skipped": "Skipped",
   "waiting": "Waiting",
-  "drug":"Drug"
+  "drug":"Drug",
+  "enterDiagnosisDescription": "Enter diagnosis description",
+  "analysisDescription": "Analysis description",
+  "enterMedicineDescription": "Enter medicine description",
+  "enterAnalysisDescription": "Enter analysis description",
+  "medicalExamination": "Medical Examination",
+  "prescriptionSentSuccessfully": "Prescription sent successfully"
 }

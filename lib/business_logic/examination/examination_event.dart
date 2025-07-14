@@ -1,33 +1,33 @@
-part of 'prescription_bloc.dart';
+part of 'examination_bloc.dart';
 
-abstract class PrescriptionEvent extends Equatable {
-  const PrescriptionEvent();
+abstract class ExaminationEvent extends Equatable {
+  const ExaminationEvent();
   @override
   List<Object?> get props => [];
 }
 
-class SetPatientId extends PrescriptionEvent {
-  final String patientId;
+class SetPatientId extends ExaminationEvent {
+  final int patientId;
   const SetPatientId(this.patientId);
   @override
   List<Object?> get props => [patientId];
 }
 
-class AddDiagnosis extends PrescriptionEvent {
+class AddDiagnosis extends ExaminationEvent {
   final DiagnosisRequest diagnosis;
   const AddDiagnosis(this.diagnosis);
   @override
   List<Object?> get props => [diagnosis];
 }
 
-class RemoveDiagnosis extends PrescriptionEvent {
+class RemoveDiagnosis extends ExaminationEvent {
   final int index;
   const RemoveDiagnosis(this.index);
   @override
   List<Object?> get props => [index];
 }
 
-class UpdateDiagnosis extends PrescriptionEvent {
+class UpdateDiagnosis extends ExaminationEvent {
   final int index;
   final DiagnosisRequest diagnosis;
   const UpdateDiagnosis(this.index, this.diagnosis);
@@ -35,21 +35,21 @@ class UpdateDiagnosis extends PrescriptionEvent {
   List<Object?> get props => [index, diagnosis];
 }
 
-class AddAnalysis extends PrescriptionEvent {
+class AddAnalysis extends ExaminationEvent {
   final AnalysisRequest analysis;
   const AddAnalysis(this.analysis);
   @override
   List<Object?> get props => [analysis];
 }
 
-class RemoveAnalysis extends PrescriptionEvent {
+class RemoveAnalysis extends ExaminationEvent {
   final int index;
   const RemoveAnalysis(this.index);
   @override
   List<Object?> get props => [index];
 }
 
-class UpdateAnalysis extends PrescriptionEvent {
+class UpdateAnalysis extends ExaminationEvent {
   final int index;
   final AnalysisRequest analysis;
   const UpdateAnalysis(this.index, this.analysis);
@@ -57,21 +57,21 @@ class UpdateAnalysis extends PrescriptionEvent {
   List<Object?> get props => [index, analysis];
 }
 
-class AddMedicine extends PrescriptionEvent {
+class AddMedicine extends ExaminationEvent {
   final MedicineRequest medicine;
   const AddMedicine(this.medicine);
   @override
   List<Object?> get props => [medicine];
 }
 
-class RemoveMedicine extends PrescriptionEvent {
+class RemoveMedicine extends ExaminationEvent {
   final int index;
   const RemoveMedicine(this.index);
   @override
   List<Object?> get props => [index];
 }
 
-class UpdateMedicine extends PrescriptionEvent {
+class UpdateMedicine extends ExaminationEvent {
   final int index;
   final MedicineRequest medicine;
   const UpdateMedicine(this.index, this.medicine);
@@ -79,10 +79,10 @@ class UpdateMedicine extends PrescriptionEvent {
   List<Object?> get props => [index, medicine];
 }
 
-class SubmitPrescription extends PrescriptionEvent {
-  const SubmitPrescription();
+class SubmitExamination extends ExaminationEvent {
+  const SubmitExamination();
 }
 
-class ResetPrescription extends PrescriptionEvent {
-  const ResetPrescription();
+class ResetExamination extends ExaminationEvent {
+  const ResetExamination();
 }

@@ -196,8 +196,7 @@ class UserBookScreen extends StatelessWidget {
             BlocConsumer<BookingBloc, BookingState>(
               listener: (context, state) {
                 if (state is BookingSuccess) {
-                  final appLocalizations = S.of(context);
-                  final doctorName = doctorInfo.name ?? "";
+                  final doctorName = doctorInfo.name;
                   final dayState = context.read<DayBloc>().state;
                   final hourState = context.read<HourBloc>().state;
                   String date = "";

@@ -10,14 +10,17 @@ import 'package:image_picker/image_picker.dart';
 
 class AnalysisSection extends StatefulWidget {
   final String initialName;
-  final String? initialImagePath;
-  final void Function(String name, String? imagePath)? onChanged;
+  final String initialImagePath;
+  final String initialDescription;
+  final void Function(String name, String imagePath, String description)?
+      onChanged;
   final VoidCallback? onRemove;
   final int? index;
   const AnalysisSection({
     super.key,
     required this.initialName,
-    this.initialImagePath,
+    required this.initialImagePath,
+    required this.initialDescription,
     this.onChanged,
     this.onRemove,
     this.index,
@@ -29,18 +32,22 @@ class AnalysisSection extends StatefulWidget {
 
 class _AnalysisSectionState extends State<AnalysisSection> {
   late TextEditingController nameController;
-  String? imagePath;
+  late TextEditingController descriptionController;
+  late String imagePath;
 
   @override
   void initState() {
     super.initState();
     nameController = TextEditingController(text: widget.initialName);
+    descriptionController =
+        TextEditingController(text: widget.initialDescription);
     imagePath = widget.initialImagePath;
   }
 
   @override
   void dispose() {
     nameController.dispose();
+    descriptionController.dispose();
     super.dispose();
   }
 
@@ -51,15 +58,17 @@ class _AnalysisSectionState extends State<AnalysisSection> {
       setState(() {
         imagePath = picked.path;
       });
-      widget.onChanged?.call(nameController.text, imagePath);
+      widget.onChanged
+          ?.call(nameController.text, imagePath, descriptionController.text);
     }
   }
 
   void _removeImage() {
     setState(() {
-      imagePath = null;
+      imagePath = '';
     });
-    widget.onChanged?.call(nameController.text, null);
+    widget.onChanged
+        ?.call(nameController.text, imagePath, descriptionController.text);
   }
 
   @override
@@ -111,18 +120,27 @@ class _AnalysisSectionState extends State<AnalysisSection> {
             controller: nameController,
             hintText: S.of(context).enterAnalysisName,
             keyboardType: TextInputType.name,
-            onChanged: (val) => widget.onChanged?.call(val, imagePath),
+            onChanged: (val) => widget.onChanged
+                ?.call(val, imagePath, descriptionController.text),
+          ),
+          SizedBox(height: 14.h),
+          CustomTextField(
+            controller: descriptionController,
+            hintText: S.of(context).enterAnalysisDescription,
+            keyboardType: TextInputType.text,
+            onChanged: (val) =>
+                widget.onChanged?.call(nameController.text, imagePath, val),
           ),
           SizedBox(height: 14.h),
           Row(
             children: [
-              if (imagePath != null)
+              if (imagePath.isNotEmpty)
                 Stack(
                   children: [
                     ClipRRect(
                       borderRadius: BorderRadius.circular(10.r),
                       child: Image.file(
-                        File(imagePath!),
+                        File(imagePath),
                         width: 80.w,
                         height: 80.h,
                         fit: BoxFit.cover,

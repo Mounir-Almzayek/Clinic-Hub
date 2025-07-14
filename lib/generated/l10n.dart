@@ -934,6 +934,66 @@ class S {
   String get drug {
     return Intl.message('Drug', name: 'drug', desc: '', args: []);
   }
+
+  /// `Enter diagnosis description`
+  String get enterDiagnosisDescription {
+    return Intl.message(
+      'Enter diagnosis description',
+      name: 'enterDiagnosisDescription',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Analysis description`
+  String get analysisDescription {
+    return Intl.message(
+      'Analysis description',
+      name: 'analysisDescription',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Enter medicine description`
+  String get enterMedicineDescription {
+    return Intl.message(
+      'Enter medicine description',
+      name: 'enterMedicineDescription',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Enter analysis description`
+  String get enterAnalysisDescription {
+    return Intl.message(
+      'Enter analysis description',
+      name: 'enterAnalysisDescription',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Medical Examination`
+  String get medicalExamination {
+    return Intl.message(
+      'Medical Examination',
+      name: 'medicalExamination',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Prescription sent successfully`
+  String get prescriptionSentSuccessfully {
+    return Intl.message(
+      'Prescription sent successfully',
+      name: 'prescriptionSentSuccessfully',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

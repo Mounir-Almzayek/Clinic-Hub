@@ -1,13 +1,13 @@
 import 'package:project1/data/datasources/network/api_request.dart';
 import 'package:project1/data/models/appointment_response.dart';
 
-class CompletedAppointmentRepository {
+class UpcomingPatientAppointmentRepository {
 
-  Future<List<AppointmentResponse>> getAppointments({
+  static Future<List<AppointmentResponse>> getAppointments({
     required int page,
   }) async {
     final request = APIRequest(
-      path: '/archive/patient/show_finished_appointments?page=$page',
+      path: '/archive/patient/show_upcoming_appointments?page=$page',
       method: HTTPMethod.get,
     );
 

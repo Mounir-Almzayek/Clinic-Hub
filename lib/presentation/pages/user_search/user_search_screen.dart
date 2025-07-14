@@ -5,7 +5,6 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:project1/presentation/widget/loader.dart';
 import '../../../app/routes/app_routes.dart';
-import '../../../app/styles/app_colors.dart';
 import '../../../app/styles/app_text_styles.dart';
 import '../../../business_logic/doctor/doctor_bloc.dart';
 import '../../../business_logic/doctor/doctor_event.dart';
@@ -18,8 +17,6 @@ import '../../widget/custom_search_field.dart';
 import '../../widget/doctor_info_widget.dart';
 import '../../widget/section_title.dart';
 import '../../widget/selectable_categories.dart';
-import 'package:project1/app/routes/app_routes.dart';
-import 'package:project1/data/models/doctors_response.dart';
 import '../../widget/retry_widget.dart';
 
 class UserSearchScreen extends StatelessWidget {

@@ -40,6 +40,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "addValue": m0,
     "aiVoiceChat": MessageLookupByLibrary.simpleMessage("محادثة مع المساعد"),
     "analysis": MessageLookupByLibrary.simpleMessage("تحليل"),
+    "analysisDescription": MessageLookupByLibrary.simpleMessage("وصف التحليل"),
     "appBarTitle": MessageLookupByLibrary.simpleMessage(
       "نحتاج بعض المعلومات عنك!",
     ),
@@ -75,10 +76,16 @@ class MessageLookup extends MessageLookupByLibrary {
     "done": MessageLookupByLibrary.simpleMessage("تأكيد"),
     "drug": MessageLookupByLibrary.simpleMessage("دواء"),
     "english": MessageLookupByLibrary.simpleMessage("الانجليزية"),
+    "enterAnalysisDescription": MessageLookupByLibrary.simpleMessage(
+      "أدخل وصف التحليل",
+    ),
     "enterAnalysisName": MessageLookupByLibrary.simpleMessage(
       "أدخل اسم التحليل",
     ),
     "enterCode": MessageLookupByLibrary.simpleMessage("أدخل رمز التحقق"),
+    "enterDiagnosisDescription": MessageLookupByLibrary.simpleMessage(
+      "أدخل وصف التشخيص",
+    ),
     "enterDiagnosisName": MessageLookupByLibrary.simpleMessage(
       "أدخل اسم التشخيص",
     ),
@@ -87,6 +94,9 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "enterFirstName": MessageLookupByLibrary.simpleMessage("أدخل الاسم الأول"),
     "enterLastName": MessageLookupByLibrary.simpleMessage("أدخل الاسم الأخير"),
+    "enterMedicineDescription": MessageLookupByLibrary.simpleMessage(
+      "أدخل وصف الدواء",
+    ),
     "enterMedicineName": MessageLookupByLibrary.simpleMessage(
       "أدخل اسم الدواء",
     ),
@@ -116,6 +126,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "loginAs": m4,
     "logout": MessageLookupByLibrary.simpleMessage("تسجيل الخروج"),
     "male": MessageLookupByLibrary.simpleMessage("ذكر"),
+    "medicalExamination": MessageLookupByLibrary.simpleMessage("الفحص الطبي"),
     "medicalRecord": MessageLookupByLibrary.simpleMessage("السجل الطبي"),
     "medical_record": MessageLookupByLibrary.simpleMessage("السجلات الطبية"),
     "medicine": MessageLookupByLibrary.simpleMessage("دواء"),
@@ -157,6 +168,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "phoneNumber": MessageLookupByLibrary.simpleMessage("رقم الهاتف"),
     "pleaseConfirm": MessageLookupByLibrary.simpleMessage("يرجى التأكيد"),
     "prescription": MessageLookupByLibrary.simpleMessage("الوصفة الطبية"),
+    "prescriptionSentSuccessfully": MessageLookupByLibrary.simpleMessage(
+      "تم إرسال الوصفة بنجاح",
+    ),
     "previous": MessageLookupByLibrary.simpleMessage("السابق"),
     "profile": MessageLookupByLibrary.simpleMessage("الحساب"),
     "progressWillBeSaved": MessageLookupByLibrary.simpleMessage(

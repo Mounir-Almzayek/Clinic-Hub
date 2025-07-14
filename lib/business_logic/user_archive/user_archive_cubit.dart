@@ -1,20 +1,15 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:project1/business_logic/user_archive/user_archive_state.dart';
 import 'package:project1/data/models/appointment_response.dart';
-import 'package:project1/data/repositories/completed_appointment_repository.dart';
-import 'package:project1/data/repositories/upcoming_appointment_repository.dart';
+import 'package:project1/data/repositories/completed_patient_appointment_repository.dart';
+import 'package:project1/data/repositories/upcoming_patient_appointment_repository.dart';
 import '../../app/enums/appointment_status.dart';
 import '../../app/utils/async_runner.dart';
 
 class UserArchiveCubit extends Cubit<UserArchiveState> {
-  final CompletedAppointmentRepository completedRepo;
-  final UpcomingAppointmentRepository upcomingRepo;
   final AsyncRunner<List<AppointmentResponse>> _runner = AsyncRunner();
 
-  UserArchiveCubit({
-    required this.completedRepo,
-    required this.upcomingRepo,
-  }) : super(UserArchiveState.initial());
+  UserArchiveCubit() : super(UserArchiveState.initial());
 
   Future<void> fetchAppointments({bool isInitial = false}) async {
     if (state.isLoading || (!state.hasMore && !isInitial)) return;
@@ -24,9 +19,9 @@ class UserArchiveCubit extends Cubit<UserArchiveState> {
     await _runner.run(
       task: (_) async {
         if (state.selectedStatus == AppointmentStatus.completed) {
-          return await completedRepo.getAppointments(page: page);
+          return await CompletedPatientAppointmentRepository.getAppointments(page: page);
         } else {
-          return await upcomingRepo.getAppointments(page: page);
+          return await UpcomingPatientAppointmentRepository.getAppointments(page: page);
         }
       },
       onStart: () {

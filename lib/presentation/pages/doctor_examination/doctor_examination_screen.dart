@@ -1,31 +1,34 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:project1/app/enums/prescription_section.dart';
+import 'package:project1/app/enums/examination_section.dart';
 import 'package:project1/app/styles/app_colors.dart';
-import 'package:project1/presentation/widget/doctor_prescription/diagnosis_section.dart';
-import 'package:project1/presentation/widget/doctor_prescription/analysis_section.dart';
-import 'package:project1/presentation/widget/doctor_prescription/medicines_section.dart';
-import '../../../business_logic/prescription/prescription_bloc.dart';
+import 'package:project1/presentation/widget/doctor_examination/diagnosis_section.dart';
+import 'package:project1/presentation/widget/doctor_examination/analysis_section.dart';
+import 'package:project1/presentation/widget/doctor_examination/medicines_section.dart';
+import 'package:project1/presentation/widget/loader.dart';
+import 'package:project1/presentation/widget/prescription_success_dialog.dart';
+import '../../../business_logic/examination/examination_bloc.dart';
 import 'package:project1/data/models/diagnosis_request.dart';
 import 'package:project1/data/models/analysis_request.dart';
 import 'package:project1/data/models/medicine_request.dart';
 import 'package:project1/generated/l10n.dart';
 import 'package:project1/presentation/widget/custom_app_bar.dart';
 import 'package:project1/app/styles/app_text_styles.dart';
+import 'package:project1/data/models/medicine_suggestion_response.dart';
 
-class DoctorPrescriptionScreen extends StatefulWidget {
-  final String patientId;
-  const DoctorPrescriptionScreen({super.key, required this.patientId});
+class DoctorExaminationScreen extends StatefulWidget {
+  final int patientId;
+  const DoctorExaminationScreen({super.key, required this.patientId});
 
   @override
-  State<DoctorPrescriptionScreen> createState() =>
-      _DoctorPrescriptionScreenState();
+  State<DoctorExaminationScreen> createState() =>
+      _DoctorExaminationScreenState();
 }
 
-class _DoctorPrescriptionScreenState extends State<DoctorPrescriptionScreen> {
-  late final String patientId;
-  PrescriptionSection selectedSection = PrescriptionSection.diagnosis;
+class _DoctorExaminationScreenState extends State<DoctorExaminationScreen> {
+  late final int patientId;
+  ExaminationSection selectedSection = ExaminationSection.diagnosis;
   final GlobalKey<AnimatedListState> _diagnosisListKey =
       GlobalKey<AnimatedListState>();
   final GlobalKey<AnimatedListState> _analysisListKey =
@@ -40,27 +43,56 @@ class _DoctorPrescriptionScreenState extends State<DoctorPrescriptionScreen> {
   void initState() {
     super.initState();
     patientId = widget.patientId;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      context.read<ExaminationBloc>().add(SetPatientId(patientId));
+    });
   }
 
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    final state = context.read<PrescriptionBloc>().state;
-    _lastDiagnosisCount = state.prescription.diagnoses.length;
-    _lastAnalysisCount = state.prescription.analyses.length;
-    _lastMedicinesCount = state.prescription.medicines.length;
+    final state = context.read<ExaminationBloc>().state;
+    _lastDiagnosisCount = state.examination.diagnoses.length;
+    _lastAnalysisCount = state.examination.analyses.length;
+    _lastMedicinesCount = state.examination.medicines.length;
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: CustomAppBar(
-        title: S.of(context).prescription,
-        trailingWidget: GestureDetector(
-          onTap: () {
-            context.read<PrescriptionBloc>().add(const SubmitPrescription());
+        title: S.of(context).medicalExamination,
+        trailingWidget: BlocConsumer<ExaminationBloc, ExaminationState>(
+          listenWhen: (previous, current) => previous.status != current.status,
+          listener: (context, state) async {
+            if (state.status == ExaminationStatus.success) {
+              await showDialog(
+                context: context,
+                barrierDismissible: false,
+                builder: (context) => PrescriptionSuccessDialog(
+                  onDone: () {
+                    Navigator.of(context).pop(); // Close dialog
+                    Navigator.of(context).pop(); // Close examination page
+                  },
+                ),
+              );
+            } else if (state.status == ExaminationStatus.failure) {
+              ScaffoldMessenger.of(context).showSnackBar(
+                SnackBar(content: Text(state.errorMessage!)),
+              );
+            }
           },
-          child: Icon(Icons.check, color: AppColors.dark),
+          builder: (context, state) {
+            if (state.status == ExaminationStatus.loading) {
+              return const Loader();
+            }
+            return GestureDetector(
+              onTap: () {
+                context.read<ExaminationBloc>().add(const SubmitExamination());
+              },
+              child: Icon(Icons.check, color: AppColors.dark),
+            );
+          },
         ),
       ),
       body: Padding(
@@ -71,19 +103,19 @@ class _DoctorPrescriptionScreenState extends State<DoctorPrescriptionScreen> {
             _buildTabSelector(context),
             SizedBox(height: 30.h),
             Expanded(
-              child: BlocConsumer<PrescriptionBloc, PrescriptionState>(
+              child: BlocConsumer<ExaminationBloc, ExaminationState>(
                 listenWhen: (previous, current) =>
-                    previous.prescription.diagnoses.length !=
-                        current.prescription.diagnoses.length ||
-                    previous.prescription.analyses.length !=
-                        current.prescription.analyses.length ||
-                    previous.prescription.medicines.length !=
-                        current.prescription.medicines.length,
+                    previous.examination.diagnoses.length !=
+                        current.examination.diagnoses.length ||
+                    previous.examination.analyses.length !=
+                        current.examination.analyses.length ||
+                    previous.examination.medicines.length !=
+                        current.examination.medicines.length,
                 listener: (context, state) {
-                  final newDiagnosisCount = state.prescription.diagnoses.length;
-                  final newAnalysisCount = state.prescription.analyses.length;
-                  final newMedicinesCount = state.prescription.medicines.length;
-                  if (selectedSection == PrescriptionSection.diagnosis) {
+                  final newDiagnosisCount = state.examination.diagnoses.length;
+                  final newAnalysisCount = state.examination.analyses.length;
+                  final newMedicinesCount = state.examination.medicines.length;
+                  if (selectedSection == ExaminationSection.diagnosis) {
                     if (newDiagnosisCount > _lastDiagnosisCount) {
                       _diagnosisListKey.currentState?.insertItem(
                           newDiagnosisCount - 1,
@@ -92,7 +124,7 @@ class _DoctorPrescriptionScreenState extends State<DoctorPrescriptionScreen> {
                       // الحذف يتم في onRemove
                     }
                   }
-                  if (selectedSection == PrescriptionSection.analysis) {
+                  if (selectedSection == ExaminationSection.analysis) {
                     if (newAnalysisCount > _lastAnalysisCount) {
                       _analysisListKey.currentState?.insertItem(
                           newAnalysisCount - 1,
@@ -101,7 +133,7 @@ class _DoctorPrescriptionScreenState extends State<DoctorPrescriptionScreen> {
                       // الحذف يتم في onRemove
                     }
                   }
-                  if (selectedSection == PrescriptionSection.medicine) {
+                  if (selectedSection == ExaminationSection.medicine) {
                     if (newMedicinesCount > _lastMedicinesCount) {
                       _medicinesListKey.currentState?.insertItem(
                           newMedicinesCount - 1,
@@ -116,23 +148,26 @@ class _DoctorPrescriptionScreenState extends State<DoctorPrescriptionScreen> {
                 },
                 builder: (context, state) {
                   switch (selectedSection) {
-                    case PrescriptionSection.diagnosis:
+                    case ExaminationSection.diagnosis:
                       return AnimatedList(
                         key: _diagnosisListKey,
-                        initialItemCount: state.prescription.diagnoses.length,
+                        initialItemCount: state.examination.diagnoses.length,
                         itemBuilder: (context, index, animation) {
-                          final diagnosis = state.prescription.diagnoses[index];
+                          final diagnosis = state.examination.diagnoses[index];
                           return SizeTransition(
                             sizeFactor: animation,
                             child: DiagnosisSection(
                               initialName: diagnosis.name,
                               initialType: diagnosis.type,
-                              onChanged: (name, type) {
-                                context.read<PrescriptionBloc>().add(
+                              initialDescription: diagnosis.description,
+                              onChanged: (name, type, description) {
+                                context.read<ExaminationBloc>().add(
                                       UpdateDiagnosis(
                                           index,
                                           diagnosis.copyWith(
-                                              name: name, type: type)),
+                                              name: name,
+                                              type: type,
+                                              description: description)),
                                     );
                               },
                               onRemove: () {
@@ -146,13 +181,15 @@ class _DoctorPrescriptionScreenState extends State<DoctorPrescriptionScreen> {
                                       child: DiagnosisSection(
                                         initialName: removedDiagnosis.name,
                                         initialType: removedDiagnosis.type,
+                                        initialDescription:
+                                            removedDiagnosis.description,
                                       ),
                                     ),
                                   ),
                                   duration: const Duration(milliseconds: 600),
                                 );
                                 context
-                                    .read<PrescriptionBloc>()
+                                    .read<ExaminationBloc>()
                                     .add(RemoveDiagnosis(index));
                               },
                               index: index,
@@ -160,24 +197,26 @@ class _DoctorPrescriptionScreenState extends State<DoctorPrescriptionScreen> {
                           );
                         },
                       );
-                    case PrescriptionSection.analysis:
+                    case ExaminationSection.analysis:
                       return AnimatedList(
                         key: _analysisListKey,
-                        initialItemCount: state.prescription.analyses.length,
+                        initialItemCount: state.examination.analyses.length,
                         itemBuilder: (context, index, animation) {
-                          final analysis = state.prescription.analyses[index];
+                          final analysis = state.examination.analyses[index];
                           return SizeTransition(
                             sizeFactor: animation,
                             child: AnalysisSection(
                               initialName: analysis.name,
-                              initialImagePath: analysis.imagePath,
-                              onChanged: (name, imagePath) {
-                                context.read<PrescriptionBloc>().add(
+                              initialImagePath: analysis.imagePath ?? '',
+                              initialDescription: analysis.description,
+                              onChanged: (name, imagePath, description) {
+                                context.read<ExaminationBloc>().add(
                                       UpdateAnalysis(
                                           index,
                                           analysis.copyWith(
                                               name: name,
-                                              imagePath: imagePath)),
+                                              imagePath: imagePath,
+                                              description: description)),
                                     );
                               },
                               onRemove: () {
@@ -191,14 +230,16 @@ class _DoctorPrescriptionScreenState extends State<DoctorPrescriptionScreen> {
                                       child: AnalysisSection(
                                         initialName: removedAnalysis.name,
                                         initialImagePath:
-                                            removedAnalysis.imagePath,
+                                            removedAnalysis.imagePath ?? '',
+                                        initialDescription:
+                                            removedAnalysis.description,
                                       ),
                                     ),
                                   ),
                                   duration: const Duration(milliseconds: 600),
                                 );
                                 context
-                                    .read<PrescriptionBloc>()
+                                    .read<ExaminationBloc>()
                                     .add(RemoveAnalysis(index));
                               },
                               index: index,
@@ -206,27 +247,31 @@ class _DoctorPrescriptionScreenState extends State<DoctorPrescriptionScreen> {
                           );
                         },
                       );
-                    case PrescriptionSection.medicine:
+                    case ExaminationSection.medicine:
                       return AnimatedList(
                         key: _medicinesListKey,
-                        initialItemCount: state.prescription.medicines.length,
+                        initialItemCount: state.examination.medicines.length,
                         itemBuilder: (context, index, animation) {
-                          final medicine = state.prescription.medicines[index];
+                          final medicine = state.examination.medicines[index];
                           return SizeTransition(
                             sizeFactor: animation,
                             child: MedicinesSection(
-                              initialName: medicine.name,
+                              initialMedicine: medicine.medicine,
                               initialDoseCount: medicine.doseCount,
                               initialIntervalHours: medicine.intervalHours,
-                              onChanged: (name, doseCount, intervalHours) {
-                                context.read<PrescriptionBloc>().add(
+                              initialDescription: medicine.description,
+                              onChanged:
+                                  (med, doseCount, intervalHours, description) {
+                                context.read<ExaminationBloc>().add(
                                       UpdateMedicine(
-                                          index,
-                                          medicine.copyWith(
-                                            name: name,
-                                            doseCount: doseCount,
-                                            intervalHours: intervalHours,
-                                          )),
+                                        index,
+                                        medicine.copyWith(
+                                          medicine: med,
+                                          doseCount: doseCount,
+                                          intervalHours: intervalHours,
+                                          description: description,
+                                        ),
+                                      ),
                                     );
                               },
                               onRemove: () {
@@ -238,18 +283,21 @@ class _DoctorPrescriptionScreenState extends State<DoctorPrescriptionScreen> {
                                     child: SizeTransition(
                                       sizeFactor: animation,
                                       child: MedicinesSection(
-                                        initialName: removedMedicine.name,
+                                        initialMedicine:
+                                            removedMedicine.medicine,
                                         initialDoseCount:
                                             removedMedicine.doseCount,
                                         initialIntervalHours:
                                             removedMedicine.intervalHours,
+                                        initialDescription:
+                                            removedMedicine.description,
                                       ),
                                     ),
                                   ),
                                   duration: const Duration(milliseconds: 600),
                                 );
                                 context
-                                    .read<PrescriptionBloc>()
+                                    .read<ExaminationBloc>()
                                     .add(RemoveMedicine(index));
                               },
                               index: index,
@@ -267,20 +315,26 @@ class _DoctorPrescriptionScreenState extends State<DoctorPrescriptionScreen> {
       floatingActionButton: FloatingActionButton(
         onPressed: () {
           switch (selectedSection) {
-            case PrescriptionSection.diagnosis:
-              context.read<PrescriptionBloc>().add(
-                    AddDiagnosis(DiagnosisRequest(name: '', type: '')),
+            case ExaminationSection.diagnosis:
+              context.read<ExaminationBloc>().add(
+                    AddDiagnosis(
+                        DiagnosisRequest(name: '', type: '', description: '')),
                   );
               break;
-            case PrescriptionSection.analysis:
-              context.read<PrescriptionBloc>().add(
-                    AddAnalysis(AnalysisRequest(name: '')),
+            case ExaminationSection.analysis:
+              context.read<ExaminationBloc>().add(
+                    AddAnalysis(AnalysisRequest(
+                        name: '', imagePath: null, description: '')),
                   );
               break;
-            case PrescriptionSection.medicine:
-              context.read<PrescriptionBloc>().add(
+            case ExaminationSection.medicine:
+              context.read<ExaminationBloc>().add(
                     AddMedicine(MedicineRequest(
-                        name: '', doseCount: 1, intervalHours: 1)),
+                      medicine: MedicineSuggestionResponse(id: 0, name: ''),
+                      doseCount: 1,
+                      intervalHours: 1,
+                      description: '',
+                    )),
                   );
               break;
           }

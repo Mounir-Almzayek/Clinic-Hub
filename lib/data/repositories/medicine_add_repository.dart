@@ -1,12 +1,14 @@
 import '../datasources/network/api_request.dart';
+import '../models/medicine_suggestion_response.dart';
 
 class MedicineAddRepository {
-  static Future<void> addMedicine(String name) async {
+  static Future<MedicineSuggestionResponse> addMedicine(String name) async {
     final request = APIRequest(
-      path: '/medicines/add',
+      path: '/medicine/add_medicine_db',
       method: HTTPMethod.post,
-      body: {'name': name},
+      body: {'medicine_name': name},
     );
-    await request.send();
+    final response = await request.send();
+    return MedicineSuggestionResponse.fromJson(response.data);
   }
 }

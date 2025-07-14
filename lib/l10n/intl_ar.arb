@@ -137,5 +137,12 @@
   "now":"الآن",
   "skipped": "فائت",
   "waiting": "قيد الانتظار",
-  "drug":"دواء"
+  "drug":"دواء",
+  "enterDiagnosisDescription": "أدخل وصف التشخيص",
+  "analysisDescription": "وصف التحليل",
+  "enterMedicineDescription": "أدخل وصف الدواء",
+  "enterAnalysisDescription": "أدخل وصف التحليل",
+  "medicalExamination": "الفحص الطبي",
+  "prescriptionSentSuccessfully": "تم إرسال الوصفة بنجاح"
+
 }

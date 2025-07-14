@@ -1,7 +1,6 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../app/utils/async_runner.dart';
 import '../../data/models/doctors_response.dart';
-import '../../data/models/speciality_response.dart';
 import 'doctor_event.dart';
 import 'doctor_state.dart';
 import '../../data/repositories/doctor_repository.dart';

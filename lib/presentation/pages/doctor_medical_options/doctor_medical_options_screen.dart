@@ -9,7 +9,7 @@ import 'package:project1/app/routes/app_routes.dart';
 import 'package:go_router/go_router.dart';
 
 class DoctorMedicalOptionsScreen extends StatelessWidget {
-  final String patientId;
+  final int patientId;
   const DoctorMedicalOptionsScreen({Key? key, required this.patientId})
       : super(key: key);
 

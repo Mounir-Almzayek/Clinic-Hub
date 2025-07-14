@@ -9,13 +9,15 @@ import 'package:project1/generated/l10n.dart';
 class DiagnosisSection extends StatefulWidget {
   final String initialName;
   final String initialType;
-  final void Function(String name, String type)? onChanged;
+  final String initialDescription;
+  final void Function(String name, String type, String description)? onChanged;
   final VoidCallback? onRemove;
   final int? index;
   const DiagnosisSection({
     super.key,
     required this.initialName,
     required this.initialType,
+    required this.initialDescription,
     this.onChanged,
     this.onRemove,
     this.index,
@@ -28,18 +30,22 @@ class DiagnosisSection extends StatefulWidget {
 class _DiagnosisSectionState extends State<DiagnosisSection> {
   late TextEditingController nameController;
   late TextEditingController typeController;
+  late TextEditingController descriptionController;
 
   @override
   void initState() {
     super.initState();
     nameController = TextEditingController(text: widget.initialName);
     typeController = TextEditingController(text: widget.initialType);
+    descriptionController =
+        TextEditingController(text: widget.initialDescription);
   }
 
   @override
   void dispose() {
     nameController.dispose();
     typeController.dispose();
+    descriptionController.dispose();
     super.dispose();
   }
 
@@ -92,16 +98,24 @@ class _DiagnosisSectionState extends State<DiagnosisSection> {
             controller: nameController,
             hintText: S.of(context).enterDiagnosisName,
             keyboardType: TextInputType.name,
-            onChanged: (val) =>
-                widget.onChanged?.call(val, typeController.text),
+            onChanged: (val) => widget.onChanged
+                ?.call(val, typeController.text, descriptionController.text),
           ),
           SizedBox(height: 12.h),
           CustomTextField(
             controller: typeController,
             hintText: S.of(context).enterDiagnosisType,
             keyboardType: TextInputType.name,
-            onChanged: (val) =>
-                widget.onChanged?.call(nameController.text, val),
+            onChanged: (val) => widget.onChanged
+                ?.call(nameController.text, val, descriptionController.text),
+          ),
+          SizedBox(height: 12.h),
+          CustomTextField(
+            controller: descriptionController,
+            hintText: S.of(context).enterDiagnosisDescription,
+            keyboardType: TextInputType.text,
+            onChanged: (val) => widget.onChanged
+                ?.call(nameController.text, typeController.text, val),
           ),
         ],
       ),

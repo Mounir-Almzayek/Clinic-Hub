@@ -2,26 +2,26 @@ import 'diagnosis_request.dart';
 import 'analysis_request.dart';
 import 'medicine_request.dart';
 
-class PrescriptionRequest {
-  final String patientId;
+class ExaminationRequest {
+  final int patientId;
   final List<DiagnosisRequest> diagnoses;
   final List<AnalysisRequest> analyses;
   final List<MedicineRequest> medicines;
 
-  PrescriptionRequest({
+  ExaminationRequest({
     required this.patientId,
     required this.diagnoses,
     required this.analyses,
     required this.medicines,
   });
 
-  PrescriptionRequest copyWith({
-    String? patientId,
+  ExaminationRequest copyWith({
+    int? patientId,
     List<DiagnosisRequest>? diagnoses,
     List<AnalysisRequest>? analyses,
     List<MedicineRequest>? medicines,
   }) {
-    return PrescriptionRequest(
+    return ExaminationRequest(
       patientId: patientId ?? this.patientId,
       diagnoses: diagnoses ?? this.diagnoses,
       analyses: analyses ?? this.analyses,
@@ -30,9 +30,9 @@ class PrescriptionRequest {
   }
 
   Map<String, dynamic> toJson() => {
-        'patientId': patientId,
+        'patient_id': patientId,
         'diagnoses': diagnoses.map((d) => d.toJson()).toList(),
-        'analyses': analyses.map((a) => a.toJson()).toList(),
+        'analysiss': analyses.map((a) => a.toJson()).toList(),
         'medicines': medicines.map((m) => m.toJson()).toList(),
       };
 }

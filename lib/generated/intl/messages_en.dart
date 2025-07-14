@@ -40,6 +40,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "addValue": m0,
     "aiVoiceChat": MessageLookupByLibrary.simpleMessage("AI Voice chat"),
     "analysis": MessageLookupByLibrary.simpleMessage("Analysis"),
+    "analysisDescription": MessageLookupByLibrary.simpleMessage(
+      "Analysis description",
+    ),
     "appBarTitle": MessageLookupByLibrary.simpleMessage(
       "We Need Some Info About You!",
     ),
@@ -77,11 +80,17 @@ class MessageLookup extends MessageLookupByLibrary {
     "done": MessageLookupByLibrary.simpleMessage("Done"),
     "drug": MessageLookupByLibrary.simpleMessage("Drug"),
     "english": MessageLookupByLibrary.simpleMessage("English"),
+    "enterAnalysisDescription": MessageLookupByLibrary.simpleMessage(
+      "Enter analysis description",
+    ),
     "enterAnalysisName": MessageLookupByLibrary.simpleMessage(
       "Enter analysis name",
     ),
     "enterCode": MessageLookupByLibrary.simpleMessage(
       "Enter verification code",
+    ),
+    "enterDiagnosisDescription": MessageLookupByLibrary.simpleMessage(
+      "Enter diagnosis description",
     ),
     "enterDiagnosisName": MessageLookupByLibrary.simpleMessage(
       "Enter diagnosis name",
@@ -91,6 +100,9 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "enterFirstName": MessageLookupByLibrary.simpleMessage("Enter first name"),
     "enterLastName": MessageLookupByLibrary.simpleMessage("Enter last name"),
+    "enterMedicineDescription": MessageLookupByLibrary.simpleMessage(
+      "Enter medicine description",
+    ),
     "enterMedicineName": MessageLookupByLibrary.simpleMessage(
       "Enter medicine name",
     ),
@@ -124,6 +136,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "loginAs": m4,
     "logout": MessageLookupByLibrary.simpleMessage("Logout"),
     "male": MessageLookupByLibrary.simpleMessage("Male"),
+    "medicalExamination": MessageLookupByLibrary.simpleMessage(
+      "Medical Examination",
+    ),
     "medicalRecord": MessageLookupByLibrary.simpleMessage("Medical Record"),
     "medical_record": MessageLookupByLibrary.simpleMessage("Medical Record"),
     "medicine": MessageLookupByLibrary.simpleMessage("Medicine"),
@@ -169,6 +184,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "phoneNumber": MessageLookupByLibrary.simpleMessage("Phone number"),
     "pleaseConfirm": MessageLookupByLibrary.simpleMessage("Please confirm"),
     "prescription": MessageLookupByLibrary.simpleMessage("Prescription"),
+    "prescriptionSentSuccessfully": MessageLookupByLibrary.simpleMessage(
+      "Prescription sent successfully",
+    ),
     "previous": MessageLookupByLibrary.simpleMessage("Previous"),
     "profile": MessageLookupByLibrary.simpleMessage("Profile"),
     "progressWillBeSaved": MessageLookupByLibrary.simpleMessage(

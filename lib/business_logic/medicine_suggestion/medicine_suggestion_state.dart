@@ -10,28 +10,32 @@ enum MedicineSuggestionStatus {
 }
 
 class MedicineSuggestionState extends Equatable {
-  final List<MedicineSuggestionResponse> suggestions;
   final MedicineSuggestionStatus status;
+  final List<MedicineSuggestionResponse> suggestions;
   final String? error;
+  final MedicineSuggestionResponse? addedMedicine;
 
   const MedicineSuggestionState({
-    this.suggestions = const [],
     this.status = MedicineSuggestionStatus.initial,
+    this.suggestions = const [],
     this.error,
+    this.addedMedicine,
   });
 
   MedicineSuggestionState copyWith({
-    List<MedicineSuggestionResponse>? suggestions,
     MedicineSuggestionStatus? status,
+    List<MedicineSuggestionResponse>? suggestions,
     String? error,
+    MedicineSuggestionResponse? addedMedicine,
   }) {
     return MedicineSuggestionState(
-      suggestions: suggestions ?? this.suggestions,
       status: status ?? this.status,
-      error: error,
+      suggestions: suggestions ?? this.suggestions,
+      error: error ?? this.error,
+      addedMedicine: addedMedicine ?? this.addedMedicine,
     );
   }
 
   @override
-  List<Object?> get props => [suggestions, status, error];
+  List<Object?> get props => [status, suggestions, error, addedMedicine];
 }
