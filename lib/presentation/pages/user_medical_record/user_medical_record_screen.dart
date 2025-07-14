@@ -7,6 +7,7 @@ import 'package:project1/business_logic/patient_info/patient_info_bloc.dart';
 import 'package:project1/business_logic/patient_info/patient_info_state.dart';
 import 'package:project1/generated/l10n.dart';
 import 'package:project1/presentation/widget/loader.dart';
+import 'package:project1/presentation/widget/medical_record_category_selector.dart';
 import 'package:project1/presentation/widget/profile_info.dart';
 import '../../widget/custom_app_bar.dart';
 
@@ -79,7 +80,7 @@ class UserMedicalRecordScreen extends StatelessWidget {
                                 color: AppColors.brightWhite,
                                 borderRadius:
                                     BorderRadius.all(Radius.circular(10.r)),
-                                boxShadow:  [
+                                boxShadow: [
                                   BoxShadow(
                                     color: AppColors.lightGray,
                                     offset: Offset(-3, 3),
@@ -89,8 +90,8 @@ class UserMedicalRecordScreen extends StatelessWidget {
                                 ],
                               ),
                               child: Center(
-                                  child: Text("${patientData.getAge()}"
-                                ,
+                                  child: Text(
+                                "${patientData.getAge()}",
                                 style: AppTextStyles.language(context),
                               )),
                             ),
@@ -101,7 +102,7 @@ class UserMedicalRecordScreen extends StatelessWidget {
                                 color: AppColors.brightWhite,
                                 borderRadius:
                                     BorderRadius.all(Radius.circular(10.r)),
-                                boxShadow:  [
+                                boxShadow: [
                                   BoxShadow(
                                     color: AppColors.lightGray,
                                     offset: Offset(-3, 3),
@@ -127,9 +128,10 @@ class UserMedicalRecordScreen extends StatelessWidget {
                   }
                 })),
             SizedBox(height: 30.h),
-            Text(
-              "${appLocalizations.medical_record} :",
-              style: AppTextStyles.language(context).copyWith(fontSize: 20.sp),
+            MedicalRecordCategorySelector(
+              // onSelectionChanged: (status) {
+              //   context.read<ArchiveCubit>().changeStatus(status);
+              // },
             ),
             SizedBox(height: 30.h),
             ListView.separated(
@@ -144,12 +146,12 @@ class UserMedicalRecordScreen extends StatelessWidget {
                   child: Padding(
                     padding: EdgeInsets.only(bottom: 10.h),
                     child: Container(
-                      height: 140.h,
+                      height: 100.h,
                       width: 300.w,
                       decoration: BoxDecoration(
                         color: AppColors.brightWhite,
                         borderRadius: BorderRadius.all(Radius.circular(10.r)),
-                        boxShadow:  [
+                        boxShadow: [
                           BoxShadow(
                             color: AppColors.lightGray,
                             offset: Offset(0, 3),
@@ -164,22 +166,6 @@ class UserMedicalRecordScreen extends StatelessWidget {
                           ProfileTabs(
                               svgPath: 'assets/Stethoscope.svg',
                               title: appLocalizations.diagnosis),
-                          Padding(
-                            padding: EdgeInsets.only(left: 25.w),
-                            child: Text(
-                              "•   ",
-                              style: AppTextStyles.language(context)
-                                  .copyWith(color: AppColors.mediumGray),
-                            ),
-                          ),
-                          Padding(
-                            padding: EdgeInsets.only(left: 25.w),
-                            child: Text(
-                              "•   ",
-                              style: AppTextStyles.language(context)
-                                  .copyWith(color: AppColors.mediumGray),
-                            ),
-                          ),
                           Padding(
                             padding: EdgeInsets.only(left: 25.w),
                             child: Text(

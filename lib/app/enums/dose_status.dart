@@ -13,7 +13,7 @@ String getLocalizedStatus(DoseStatus status, String langCode) {
         case DoseStatus.skipped:
           return 'تم التخطي';
         case DoseStatus.waiting:
-          return 'بانتظار';
+          return 'بالإنتظار';
       }
     case 'en':
     default:

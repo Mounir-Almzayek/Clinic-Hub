@@ -1,4 +1,3 @@
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class PatientResponse {
   int id;
@@ -8,7 +7,6 @@ class PatientResponse {
   String number;
   String motherName;
   String birthdate;
-  //DateTime birthdate;
   String nationalNumber;
   String gender;
   int? dailyDosesNumber;

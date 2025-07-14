@@ -73,6 +73,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "doctor": MessageLookupByLibrary.simpleMessage("طبيب"),
     "doctorDetail": MessageLookupByLibrary.simpleMessage("معلومات الطبيب"),
     "done": MessageLookupByLibrary.simpleMessage("تأكيد"),
+    "drug": MessageLookupByLibrary.simpleMessage("دواء"),
     "english": MessageLookupByLibrary.simpleMessage("الانجليزية"),
     "enterAnalysisName": MessageLookupByLibrary.simpleMessage(
       "أدخل اسم التحليل",

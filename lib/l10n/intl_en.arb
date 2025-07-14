@@ -129,5 +129,6 @@
   "loading":"Loading . . . ",
   "now":"Now",
   "skipped": "Skipped",
-  "waiting": "Waiting"
+  "waiting": "Waiting",
+  "drug":"Drug"
 }

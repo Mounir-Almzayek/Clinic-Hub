@@ -1,9 +1,11 @@
 class DiagnosisResponse {
   final String name;
-  final String status;
+  final String? status;
 
-  DiagnosisResponse(
-    this.name,
-    this.status,
-  );
+  DiagnosisResponse({
+    required this.name,
+    required this.status,
+  });
+  factory DiagnosisResponse.fromJson(Map<String, dynamic> json) =>
+      DiagnosisResponse(name: json["name"], status: json["type"]);
 }

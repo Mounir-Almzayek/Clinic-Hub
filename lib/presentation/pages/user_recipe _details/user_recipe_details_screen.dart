@@ -4,6 +4,7 @@ import 'package:project1/app/styles/app_colors.dart';
 import 'package:project1/data/models/recipe_response.dart';
 import 'package:project1/presentation/widget/diagnosis_info_card.dart';
 import 'package:project1/presentation/widget/analysis_info_card.dart';
+import 'package:project1/presentation/widget/medicine_info_card.dart';
 import '../../widget/custom_app_bar.dart';
 import 'package:project1/generated/l10n.dart';
 
@@ -31,9 +32,11 @@ class UserRecipeDetailsScreen extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
+              recipe.diagnostics.isNotEmpty ?
               SectionTitle(
                 text: appLocalizations.diagnosis,
-              ),
+              )
+              : SizedBox(),
               SizedBox(height: 16.h),
               ...recipe.diagnostics.asMap().entries.map((entry) => Column(
                     children: [
@@ -45,9 +48,11 @@ class UserRecipeDetailsScreen extends StatelessWidget {
                     ],
                   )),
               SizedBox(height: 24.h),
+              recipe.analyzes.isNotEmpty ?
               SectionTitle(
                 text: appLocalizations.analysis,
-              ),
+              )
+              : SizedBox(),
               SizedBox(height: 16.h),
               ...recipe.analyzes.asMap().entries.map((entry) => Column(
                     children: [
@@ -56,6 +61,22 @@ class UserRecipeDetailsScreen extends StatelessWidget {
                         index: entry.key + 1,
                       ),
                       SizedBox(height: 20.h),
+                    ],
+                  )),
+              SizedBox(height: 24.h),
+              recipe.medicine.isNotEmpty ?
+              SectionTitle(
+                text: appLocalizations.medicine,
+              )
+              :  SizedBox(),
+              SizedBox(height: 16.h),
+              ...recipe.medicine.asMap().entries.map((entry) => Column(
+                    children: [
+                      MedicineInfoCard(
+                        medicine: entry.value,
+                        index: entry.key + 1,
+                      ),
+                      SizedBox(height: 16.h),
                     ],
                   )),
             ],

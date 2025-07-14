@@ -12,19 +12,19 @@ class MedicationBloc extends Bloc<MedicationEvent, MedicationState> {
         name: "GRIPPE STOP",
         totalNumberOfDoses: 25,
         theNumberOfDosesTaken: 5,
-        theDifferenceBetweenDoses: "05:00",
+        theDifferenceBetweenDoses: "5",
         lastTimeTaken: null),
     MedicineResponse(
         name: "DE-HISTAMINE",
         totalNumberOfDoses: 30,
         theNumberOfDosesTaken: 7,
-        theDifferenceBetweenDoses: "06:00",
+        theDifferenceBetweenDoses: "6",
         lastTimeTaken: "03:00"),
     MedicineResponse(
         name: "PANADOL",
         totalNumberOfDoses: 20,
         theNumberOfDosesTaken: 8,
-        theDifferenceBetweenDoses: "08:00",
+        theDifferenceBetweenDoses: "8",
         lastTimeTaken: "13:00"),
   ];
 

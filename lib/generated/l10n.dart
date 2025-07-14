@@ -929,6 +929,11 @@ class S {
   String get waiting {
     return Intl.message('Waiting', name: 'waiting', desc: '', args: []);
   }
+
+  /// `Drug`
+  String get drug {
+    return Intl.message('Drug', name: 'drug', desc: '', args: []);
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

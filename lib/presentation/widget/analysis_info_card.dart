@@ -4,6 +4,7 @@ import 'package:flutter_svg/svg.dart';
 import 'package:project1/app/styles/app_colors.dart';
 import 'package:project1/app/styles/app_text_styles.dart';
 import 'package:project1/data/models/analysis_response.dart';
+import 'package:project1/presentation/widget/loader.dart';
 
 import '../../generated/l10n.dart';
 
@@ -62,6 +63,32 @@ class AnalysisInfoCard extends StatelessWidget {
                     color: AppColors.mediumGray,
                   ),
                 ),
+                SizedBox(height: 4.h),
+                ClipRRect(
+              borderRadius: BorderRadius.circular(12.0),
+              child: Image.network(
+                analysis.imagePath,
+                width: 220.w,
+                height: 200.h,
+                fit: BoxFit.cover,
+                loadingBuilder: (context, child, loadingProgress) {
+                  if (loadingProgress == null) return child;
+                  return Center(
+                    child: Loader(
+                      value: loadingProgress.expectedTotalBytes != null
+                          ? loadingProgress.cumulativeBytesLoaded /
+                          (loadingProgress.expectedTotalBytes ?? 1)
+                          : null,
+                    ),
+                  );
+                },
+                errorBuilder: (context, error, stackTrace) => const Icon(
+                  Icons.broken_image_rounded,
+                  size: 50,
+                  color: Colors.grey,
+                ),
+              ),
+            ),
               ],
             ),
           ),

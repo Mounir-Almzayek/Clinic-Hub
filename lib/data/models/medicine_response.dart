@@ -19,11 +19,11 @@ class MedicineResponse {
 
   factory MedicineResponse.fromJson(Map<String, dynamic> json) =>
       MedicineResponse(
-        name: json["name"],
-        totalNumberOfDoses: json["totalNumberOfDoses"],
-        theNumberOfDosesTaken: json["TheNumberOfDosesTaken"],
-        theDifferenceBetweenDoses: json["TheDifferenceBetweenDoses"],
-        lastTimeTaken: json["LastTimeTaken"],
+        name: json["medicine_name"],
+        totalNumberOfDoses: json["quantity"],
+        theNumberOfDosesTaken: json["number_of_taken_doses"],
+        theDifferenceBetweenDoses: json["rest_time"],
+        lastTimeTaken: null //json["last_time_has_taken"],
       );
 
   Map<String, dynamic> toJson() => {
@@ -39,10 +39,10 @@ class MedicineResponse {
     int current;
     DateTime now = DateTime.now();
 
-    theDifferenceBetweenDoses = theDifferenceBetweenDoses.trim();
-    final diffParts = theDifferenceBetweenDoses.split(':');
+    // theDifferenceBetweenDoses = theDifferenceBetweenDoses.trim();
+    // final diffParts = theDifferenceBetweenDoses.split(':');
     int intervalMinutes =
-        int.parse(diffParts[0]) * 60 + int.parse(diffParts[1]);
+        int.parse(theDifferenceBetweenDoses) * 60 ;
 
     if (lastTimeTaken == null) {
       current = now.hour * 60 + now.minute;
@@ -55,7 +55,7 @@ class MedicineResponse {
     while (current < 1440) {
       int hour = current ~/ 60;
       int minute = current % 60;
-      final dt = DateTime(2025, 11, 11, hour, minute); // تاريخ وهمي
+      final dt = DateTime(2025, 11, 11, hour, minute); 
       final formatted = DateFormat('HH:mm', 'en').format(dt);
       doseTimes.add(formatted);
       current += intervalMinutes;
