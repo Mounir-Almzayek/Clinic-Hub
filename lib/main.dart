@@ -10,6 +10,7 @@ import 'package:project1/business_logic/theme/theme_cubit.dart';
 import 'package:project1/business_logic/theme/theme_state.dart';
 import 'package:project1/generated/l10n.dart';
 import 'package:project1/app/routes/app_pages.dart';
+import 'package:project1/app/routes/app_routes.dart';
 import 'app/service/local_notification_service.dart';
 import 'business_logic/language/language_cubit.dart';
 import 'business_logic/language/language_state.dart';
@@ -43,25 +44,38 @@ class MyApp extends StatelessWidget {
               create: (_) => ThemeCubit(),
             ),
           ],
-          child: BlocBuilder<LanguageCubit, LanguageState>(
-            builder: (context, state) {
-              return BlocBuilder<ThemeCubit, ThemeState>(
-                  builder: (context, themeState) {
-                return MaterialApp.router(
-                  debugShowCheckedModeBanner: false,
-                  routerConfig: Pages.appRouter,
-                  theme: AppTheme.lightTheme,
-                  locale: state.locale,
-                  supportedLocales: S.delegate.supportedLocales,
-                  localizationsDelegates: const [
-                    S.delegate,
-                    GlobalMaterialLocalizations.delegate,
-                    GlobalWidgetsLocalizations.delegate,
-                    GlobalCupertinoLocalizations.delegate,
-                  ],
-                );
-              });
+          child: BlocListener<LanguageCubit, LanguageState>(
+            listenWhen: (prev, curr) => prev.locale != curr.locale,
+            listener: (context, state) {
+              Pages.appRouter.go(Routes.splashPath);
             },
+            child: BlocListener<ThemeCubit, ThemeState>(
+              listenWhen: (prev, curr) => prev.isDark != curr.isDark,
+              listener: (context, state) {
+                Pages.appRouter.go(Routes.splashPath);
+              },
+              child: BlocBuilder<LanguageCubit, LanguageState>(
+                builder: (context, langState) {
+                  return BlocBuilder<ThemeCubit, ThemeState>(
+                    builder: (context, themeState) {
+                      return MaterialApp.router(
+                        debugShowCheckedModeBanner: false,
+                        routerConfig: Pages.appRouter,
+                        theme: AppTheme.lightTheme,
+                        locale: langState.locale,
+                        supportedLocales: S.delegate.supportedLocales,
+                        localizationsDelegates: const [
+                          S.delegate,
+                          GlobalMaterialLocalizations.delegate,
+                          GlobalWidgetsLocalizations.delegate,
+                          GlobalCupertinoLocalizations.delegate,
+                        ],
+                      );
+                    },
+                  );
+                },
+              ),
+            ),
           ),
         );
       },

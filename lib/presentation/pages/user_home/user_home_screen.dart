@@ -32,126 +32,142 @@ class UserHomeScreen extends StatelessWidget {
           left: 15.w,
           right: 15.w,
         ),
-        child: Center(
-          child: ListView(
-            children: <Widget>[
-              SizedBox(height: 40.h),
-              BlocListener<PatientInfoBloc, PatientInfoState>(
-                  listener: (context, state) {},
-                  child: BlocBuilder<PatientInfoBloc, PatientInfoState>(
-                      builder: (context, state) {
-                    if (state is PatientInfoLoading) {
-                      return Column(
-                        children: [
-                          WelcomeWidget(
-                              userName: "",
-                              loaded: false,
-                              hasError: false,
-                              onTap: () {
-                                context
-                                    .read<PatientInfoBloc>()
-                                    .add(LoadPatientInfo());
-                              }),
-                          SizedBox(height: 30.h),
-                          const PercentageSection(percentage: 0),
-                        ],
-                      );
-                    } else if (state is PatientInfoLoaded) {
-                      final patientData = state.patientData;
-                      return Column(
-                        children: [
-                          WelcomeWidget(
-                            userName: patientData.firstName,
-                            loaded: true,
-                            hasError: false,
-                            onTap: () {
-                              context
-                                  .read<PatientInfoBloc>()
-                                  .add(LoadPatientInfo());
-                            },
-                          ),
-                          SizedBox(height: 30.h),
-                          PercentageSection(
-                              percentage: patientData.percentage()),
-                        ],
-                      );
-                    } else if (state is PatientInfoError) {
-                      return Column(
-                        children: [
-                          WelcomeWidget(
-                            userName: "",
-                            loaded: true,
-                            hasError: true,
-                            onTap: () {
-                              context
-                                  .read<PatientInfoBloc>()
-                                  .add(LoadPatientInfo());
-                            },
-                          ),
-                          SizedBox(height: 30.h),
-                          PercentageSection(percentage: 0),
-                        ],
-                      );
-                    } else {
-                      return const SizedBox();
-                    }
-                  })),
-              SizedBox(height: 10.h),
-              PercentageKeys(
-                text: appLocalizations.completed,
-                color: AppColors.darkGreen,
-              ),
-              PercentageKeys(
-                text: appLocalizations.notCompleted,
-                color: AppColors.dark,
-              ),
-              SizedBox(height: 20.h),
-              SectionTitle(
-                text: appLocalizations.dailyReminders,
-              ),
-              SizedBox(height: 20.h),
-              BlocBuilder<MedicationBloc, MedicationState>(
-                  builder: (context, state) {
-                if (state is MedicationLoading) {
-                  return const Center(child: Loader());
-                } else if (state is MedicationLoaded) {
-                  final List<Map<dynamic, dynamic>> allProcessed = [];
-                  for (var med in state.med) {
-                    allProcessed
-                        .addAll(med.processedMedsWithLang(currentLanguageCode));
+        child: Column(
+          children: <Widget>[
+            SizedBox(height: 40.h),
+            // Pinned welcome header (stays visible while scrolling)
+            BlocListener<PatientInfoBloc, PatientInfoState>(
+              listener: (context, state) {},
+              child: BlocBuilder<PatientInfoBloc, PatientInfoState>(
+                builder: (context, state) {
+                  if (state is PatientInfoLoading) {
+                    return WelcomeWidget(
+                      userName: "",
+                      loaded: false,
+                      hasError: false,
+                      onTap: () {
+                        context.read<PatientInfoBloc>().add(LoadPatientInfo());
+                      },
+                    );
+                  } else if (state is PatientInfoLoaded) {
+                    final patientData = state.patientData;
+                    return WelcomeWidget(
+                      userName: patientData.firstName,
+                      loaded: true,
+                      hasError: false,
+                      onTap: () {
+                        context.read<PatientInfoBloc>().add(LoadPatientInfo());
+                      },
+                    );
+                  } else if (state is PatientInfoError) {
+                    return WelcomeWidget(
+                      userName: "",
+                      loaded: true,
+                      hasError: true,
+                      onTap: () {
+                        context.read<PatientInfoBloc>().add(LoadPatientInfo());
+                      },
+                    );
+                  } else {
+                    return const SizedBox();
                   }
-                  return allProcessed.isEmpty
-                      ? EmptyStateWidget(
-                          state: EmptyState.noMedications,
-                        )
-                      : ListView.builder(
-                          shrinkWrap: true,
-                          physics: NeverScrollableScrollPhysics(),
-                          itemCount: allProcessed.length,
-                          itemBuilder: (context, index) {
-                            final med = allProcessed[index];
-                            return Padding(
-                              padding: EdgeInsets.only(
-                                left: 10.w,
-                                right: 10.w,
-                                bottom: 20.h,
-                              ),
-                              child: CustomInfo(
-                                title: med['name'],
-                                timeToTake: med['expectedTime'],
-                                stateOfMedication: med['status'],
-                                leadingSvgPath: "assets/drugs.svg",
-                              ),
-                            );
-                          },
+                },
+              ),
+            ),
+            SizedBox(height: 10.h),
+            // Scrollable content
+            Expanded(
+              child: ListView(
+                children: [
+                  BlocBuilder<PatientInfoBloc, PatientInfoState>(
+                    builder: (context, state) {
+                      if (state is PatientInfoLoaded) {
+                        return Column(
+                          children: [
+                            SizedBox(height: 30.h),
+                            PercentageSection(
+                              percentage: state.patientData.percentage(),
+                            ),
+                          ],
                         );
-                } else {
-                  return SizedBox();
-                }
-              }),
-              SizedBox(height: 30.h),
-            ],
-          ),
+                      } else if (state is PatientInfoLoading) {
+                        return Column(
+                          children: const [
+                            SizedBox(height: 30),
+                            PercentageSection(percentage: 0),
+                          ],
+                        );
+                      } else if (state is PatientInfoError) {
+                        return Column(
+                          children: const [
+                            SizedBox(height: 30),
+                            PercentageSection(percentage: 0),
+                          ],
+                        );
+                      }
+                      return const SizedBox();
+                    },
+                  ),
+                  SizedBox(height: 10.h),
+                  PercentageKeys(
+                    text: appLocalizations.completed,
+                    color: AppColors.darkGreen,
+                  ),
+                  PercentageKeys(
+                    text: appLocalizations.notCompleted,
+                    color: AppColors.dark,
+                  ),
+                  SizedBox(height: 20.h),
+                  SectionTitle(
+                    text: appLocalizations.dailyReminders,
+                  ),
+                  SizedBox(height: 20.h),
+                  BlocBuilder<MedicationBloc, MedicationState>(
+                    builder: (context, state) {
+                      if (state is MedicationLoading) {
+                        return const Center(child: Loader());
+                      } else if (state is MedicationLoaded) {
+                        final List<Map<dynamic, dynamic>> allProcessed = [];
+                        for (var med in state.med) {
+                          allProcessed.addAll(
+                            med.processedMedsWithLang(currentLanguageCode),
+                          );
+                        }
+                        return allProcessed.isEmpty
+                            ? const EmptyStateWidget(
+                                state: EmptyState.noMedications,
+                              )
+                            : ListView.builder(
+                                shrinkWrap: true,
+                                physics: const NeverScrollableScrollPhysics(),
+                                itemCount: allProcessed.length,
+                                itemBuilder: (context, index) {
+                                  final med = allProcessed[index];
+                                  return Padding(
+                                    padding: EdgeInsets.only(
+                                      left: 10.w,
+                                      right: 10.w,
+                                      bottom: 20.h,
+                                    ),
+                                    child: CustomInfo(
+                                      title: med['name'],
+                                      timeToTake: med['expectedTime'],
+                                      stateOfMedication: med['status'],
+                                      leadingSvgPath: "assets/drugs.svg",
+                                    ),
+                                  );
+                                },
+                              );
+                      } else {
+                        return const SizedBox();
+                      }
+                    },
+                  ),
+                  SizedBox(height: 30.h),
+                ],
+              ),
+            ),
+          ],
         ),
       ),
     );

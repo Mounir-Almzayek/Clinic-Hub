@@ -22,43 +22,40 @@ class AppointmentStatusSelectionWidget extends StatelessWidget {
         color: Colors.white,
         borderRadius: BorderRadius.circular(8.0.r),
       ),
-      child: DefaultTabController(
-        length: 2,
-        child: TabBar(
-          onTap: (index) {
-            final selection = appointmentStatusIndex(index);
-            if (onSelectionChanged != null) {
-              onSelectionChanged!(selection);
-            }
-          },
-          dividerColor: Colors.transparent,
-          labelPadding: EdgeInsets.zero,
-          labelColor: AppColors.brightWhite,
-          unselectedLabelColor: AppColors.mediumGray,
-          indicatorSize: TabBarIndicatorSize.tab,
-          indicator: BoxDecoration(
-            color: AppColors.dark,
-            borderRadius: BorderRadius.circular(8.0.r),
-          ),
-          tabs: [
-            Tab(
-              child: Text(
-                appLocalizations.upcoming,
-                style: AppTextStyles.language(context).copyWith(
-                  fontWeight: FontWeight.w500,
-                ),
-              ),
-            ),
-            Tab(
-              child: Text(
-                appLocalizations.completed,
-                style: AppTextStyles.language(context).copyWith(
-                  fontWeight: FontWeight.w500,
-                ),
-              ),
-            ),
-          ],
+      child: TabBar(
+        onTap: (index) {
+          final selection = appointmentStatusIndex(index);
+          if (onSelectionChanged != null) {
+            onSelectionChanged!(selection);
+          }
+        },
+        dividerColor: Colors.transparent,
+        labelPadding: EdgeInsets.zero,
+        labelColor: AppColors.brightWhite,
+        unselectedLabelColor: AppColors.mediumGray,
+        indicatorSize: TabBarIndicatorSize.tab,
+        indicator: BoxDecoration(
+          color: AppColors.dark,
+          borderRadius: BorderRadius.circular(8.0.r),
         ),
+        tabs: [
+          Tab(
+            child: Text(
+              appLocalizations.upcoming,
+              style: AppTextStyles.language(context).copyWith(
+                fontWeight: FontWeight.w500,
+              ),
+            ),
+          ),
+          Tab(
+            child: Text(
+              appLocalizations.completed,
+              style: AppTextStyles.language(context).copyWith(
+                fontWeight: FontWeight.w500,
+              ),
+            ),
+          ),
+        ],
       ),
     );
   }

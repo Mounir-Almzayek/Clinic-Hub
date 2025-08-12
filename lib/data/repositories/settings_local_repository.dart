@@ -9,12 +9,23 @@ class SettingsLocalRepository {
   static const String _isDarkThemeKey = 'isDarkTheme';
 
   static Locale loadLanguage() {
-    String? languageCode = StorageService.getString(_languageKey);
-    String? countryCode = StorageService.getString(_countryKey);
-    if (languageCode != null && countryCode != null) {
-      return Locale(languageCode, countryCode);
+    final String? storedLanguageCode = StorageService.getString(_languageKey);
+    final String? storedCountryCode = StorageService.getString(_countryKey);
+
+    if (storedLanguageCode != null) {
+      if (storedCountryCode != null && storedCountryCode.isNotEmpty) {
+        return Locale(storedLanguageCode, storedCountryCode);
+      }
+      return Locale(storedLanguageCode);
     }
-    return const Locale('en', 'US');
+
+    // First run: fall back to device locale instead of hard-coded English
+    try {
+      final deviceLocale = WidgetsBinding.instance.platformDispatcher.locale;
+      return Locale(deviceLocale.languageCode, deviceLocale.countryCode);
+    } catch (_) {
+      return const Locale('en', 'US');
+    }
   }
 
   static void storeLanguage(Locale locale) {
@@ -38,4 +49,3 @@ class SettingsLocalRepository {
     StorageService.setBool(_isDarkThemeKey, isDark);
   }
 }
-
