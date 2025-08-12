@@ -53,7 +53,7 @@ class UserHomeScreen extends StatelessWidget {
                                     .add(LoadPatientInfo());
                               }),
                           SizedBox(height: 30.h),
-                          PercentageSection(percentage: 0),
+                          const PercentageSection(percentage: 0),
                         ],
                       );
                     } else if (state is PatientInfoLoaded) {
@@ -117,7 +117,8 @@ class UserHomeScreen extends StatelessWidget {
                 } else if (state is MedicationLoaded) {
                   final List<Map<dynamic, dynamic>> allProcessed = [];
                   for (var med in state.med) {
-                    allProcessed.addAll(med.processedMedsWithLang(currentLanguageCode));
+                    allProcessed
+                        .addAll(med.processedMedsWithLang(currentLanguageCode));
                   }
                   return allProcessed.isEmpty
                       ? EmptyStateWidget(
@@ -136,9 +137,9 @@ class UserHomeScreen extends StatelessWidget {
                                 bottom: 20.h,
                               ),
                               child: CustomInfo(
-                                title: med['name'] ,
-                                timeToTake: med['expectedTime'] ,
-                                stateOfMedication: med['status'] ,
+                                title: med['name'],
+                                timeToTake: med['expectedTime'],
+                                stateOfMedication: med['status'],
                                 leadingSvgPath: "assets/drugs.svg",
                               ),
                             );

@@ -35,9 +35,10 @@ class CirculeContainer extends StatelessWidget {
         child: Text(
           "${(percentage * 100).round()}%",
           style: AppTextStyles.language(context).copyWith(
-            fontSize: 18.sp,
+            fontSize: 16.sp,
             fontWeight: FontWeight.bold,
           ),
+          textAlign: TextAlign.center,
         ),
       ),
     );

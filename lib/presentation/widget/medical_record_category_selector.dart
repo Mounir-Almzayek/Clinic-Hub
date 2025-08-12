@@ -4,13 +4,14 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:project1/app/styles/app_colors.dart';
 import 'package:project1/app/styles/app_text_styles.dart';
 import 'package:project1/generated/l10n.dart';
+import 'package:project1/app/enums/examination_section.dart';
 
 class MedicalRecordCategorySelector extends StatelessWidget {
-  // final ValueChanged<MedicalRecordCategory>? onSelectionChanged;
+  final ValueChanged<ExaminationSection>? onSelectionChanged;
 
   const MedicalRecordCategorySelector({
     super.key,
-  //  this.onSelectionChanged,
+    this.onSelectionChanged,
   });
 
   @override
@@ -26,6 +27,7 @@ class MedicalRecordCategorySelector extends StatelessWidget {
         length: 3,
         child: TabBar(
           onTap: (index) {
+            onSelectionChanged?.call(getSectionByIndex(index));
           },
           dividerColor: Colors.transparent,
           labelPadding: EdgeInsets.zero,
@@ -47,7 +49,7 @@ class MedicalRecordCategorySelector extends StatelessWidget {
             ),
             Tab(
               child: Text(
-                appLocalizations.analysis, 
+                appLocalizations.analysis,
                 style: AppTextStyles.language(context).copyWith(
                   fontWeight: FontWeight.w500,
                 ),
@@ -55,7 +57,7 @@ class MedicalRecordCategorySelector extends StatelessWidget {
             ),
             Tab(
               child: Text(
-                appLocalizations.medicine, 
+                appLocalizations.medicine,
                 style: AppTextStyles.language(context).copyWith(
                   fontWeight: FontWeight.w500,
                 ),

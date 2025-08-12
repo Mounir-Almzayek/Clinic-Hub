@@ -116,29 +116,34 @@ class UserProfileScreen extends StatelessWidget {
               children: [
                 BlocBuilder<PatientInfoBloc, PatientInfoState>(
                   builder: (context, state) {
-                    if (state is PatientInfoLoaded) {
-                      return ProfileTabs(
-                          svgPath: 'assets/user_scan.svg',
-                          title: appLocalizations.user_scan,
-                          onTap: () {
-                            showAnimatedDialog(
+                    final onTap = (state is PatientInfoLoaded)
+                        ? () => showAnimatedDialog(
                               context,
                               state: DialogState.qrCode,
-                              id: state.patientData.id
-                            );
-                          });
-                    } else {
-                      return ProfileTabs(
-                          svgPath: 'assets/user_scan.svg',
-                          title: appLocalizations.user_scan,
-                          onTap: () {});
-                    }
+                              id: state.patientData.id,
+                            )
+                        : () {};
+                    return ProfileTabs(
+                      svgPath: 'assets/user_scan.svg',
+                      title: appLocalizations.user_scan,
+                      onTap: onTap,
+                    );
                   },
                 ),
-                ProfileTabs(
-                  svgPath: 'assets/medical_record.svg',
-                  title: appLocalizations.medical_record,
-                  onTap: () => context.push(Routes.userMedicalRecordPath),
+                BlocBuilder<PatientInfoBloc, PatientInfoState>(
+                  builder: (context, state) {
+                    final onTap = (state is PatientInfoLoaded)
+                        ? () => context.push(
+                              Routes.userMedicalRecordPath,
+                              extra: state.patientData.id,
+                            )
+                        : () {};
+                    return ProfileTabs(
+                      svgPath: 'assets/medical_record.svg',
+                      title: appLocalizations.medical_record,
+                      onTap: onTap,
+                    );
+                  },
                 ),
                 ProfileTabs(
                   svgPath: 'assets/translate.svg',

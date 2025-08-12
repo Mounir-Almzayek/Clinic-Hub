@@ -1,6 +1,7 @@
 import 'package:dio/dio.dart';
 import '../../models/api_response.dart';
 import '../../repositories/auth_local_repository.dart';
+import '../../repositories/settings_local_repository.dart';
 import 'api_config.dart';
 import 'dio_provider.dart';
 
@@ -119,6 +120,15 @@ class APIRequest {
         break;
       case AuthorizationOption.unauthorized:
         break;
+    }
+
+    // Attach current language header from settings repository
+    try {
+      final locale = SettingsLocalRepository.loadLanguage();
+      headers['lan'] = locale.languageCode;
+    } catch (_) {
+      // Fallback silently to English if anything goes wrong
+      headers['lan'] = 'en';
     }
 
     // Convert body to FormData if required.

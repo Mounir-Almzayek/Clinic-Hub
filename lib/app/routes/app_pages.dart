@@ -82,7 +82,8 @@ class Pages {
         path: Routes.userMedicalRecordPath,
         name: Routes.userMedicalRecord,
         builder: (context, state) {
-          return const UserMedicalRecordPage();
+          final patientId = state.extra as int? ?? 0;
+          return UserMedicalRecordPage(patientId: patientId);
         },
       ),
       GoRoute(

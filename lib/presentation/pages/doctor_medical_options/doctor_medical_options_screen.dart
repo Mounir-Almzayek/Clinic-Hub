@@ -27,7 +27,7 @@ class DoctorMedicalOptionsScreen extends StatelessWidget {
               iconPath: 'assets/File_dock_search_light.svg',
               label: appLocalizations.medicalRecord,
               onTap: () {
-                // Handle medical record tap
+                context.push(Routes.userMedicalRecordPath, extra: patientId);
               },
             ),
             SizedBox(height: 50.h),
