@@ -159,8 +159,11 @@ class _ArchiveList extends StatelessWidget {
                   ),
                 );
               }
-              return appointmentCard;
-            },
+              return Padding(
+                padding: EdgeInsets.only(bottom: 15.h),
+                child: appointmentCard,
+              );
+              },
           ),
         );
       },

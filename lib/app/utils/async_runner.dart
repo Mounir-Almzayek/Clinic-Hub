@@ -18,9 +18,9 @@ class AsyncRunner<T> {
 
   AsyncRunner({
     this.multipleCallsBehavior = MultipleCallsBehavior.abortNew,
-    this.maxRetryAttempts = 0,
-    this.retryDelay = const Duration(seconds: 1),
-    this.useExponentialBackoff = false,
+    this.maxRetryAttempts = 3,
+    this.retryDelay = const Duration(milliseconds: 500),
+    this.useExponentialBackoff = true,
     this.timeout,
   });
 
