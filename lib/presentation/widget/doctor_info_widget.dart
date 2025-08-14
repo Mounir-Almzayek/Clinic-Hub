@@ -3,6 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:project1/app/styles/app_colors.dart';
 import 'package:project1/app/styles/app_text_styles.dart';
 import 'package:project1/data/models/doctors_response.dart';
+import 'package:project1/generated/l10n.dart';
 
 import 'loader.dart';
 
@@ -75,13 +76,26 @@ class DoctorInfoWidget extends StatelessWidget {
                     overflow: TextOverflow.ellipsis,
                   ),
                   SizedBox(height: 4.h),
-                  Text(
-                    "${doctorInfo.sessionCost ?? 0}\$",
-                    style: AppTextStyles.language(context).copyWith(
-                      color: AppColors.mediumGray,
-                      fontSize: 14.sp,
-                      fontWeight: FontWeight.w500,
-                    ),
+                  Row(
+                    children: [
+                      Text(
+                        S.of(context).sessionCost,
+                        style: AppTextStyles.language(context).copyWith(
+                          color: AppColors.mediumGray,
+                          fontSize: 14.sp,
+                          fontWeight: FontWeight.w500,
+                        ),
+                      ),
+                      SizedBox(width: 6.w),
+                      Text(
+                        "${doctorInfo.sessionCost ?? 0}\$",
+                        style: AppTextStyles.language(context).copyWith(
+                          color: AppColors.darkGreen,
+                          fontSize: 14.sp,
+                          fontWeight: FontWeight.w500,
+                        ),
+                      ),
+                    ],
                   ),
                 ],
               ),

@@ -1,8 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:flutter_svg/flutter_svg.dart';
-import 'package:go_router/go_router.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:project1/app/styles/app_colors.dart';
 import 'package:project1/app/styles/app_text_styles.dart';
@@ -10,7 +8,6 @@ import 'package:project1/business_logic/doctor_image_upload/doctor_image_upload_
 import 'package:project1/data/models/doctor_response.dart';
 import 'package:project1/generated/l10n.dart';
 import 'package:project1/presentation/widget/custom_app_bar.dart';
-import 'package:project1/presentation/widget/loader.dart';
 
 class DoctorPersonalInfoScreen extends StatefulWidget {
   final DoctorResponse doctorInfo;
@@ -128,7 +125,7 @@ class _DoctorPersonalInfoScreenState extends State<DoctorPersonalInfoScreen> {
 
             _buildInfoCard(
               title: t.phoneNumber,
-              subtitle:widget.doctorInfo.number  ,
+              subtitle: widget.doctorInfo.number,
             ),
 
             SizedBox(height: 20.h),

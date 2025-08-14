@@ -132,7 +132,7 @@ class Pages {
             patientId = extra;
           } else if (extra is Map) {
             // Expecting keys: 'patientId' and/or 'sessionId'
-            final map = extra as Map;
+            final map = extra;
             final dynamic p = map['patientId'];
             final dynamic s = map['sessionId'];
             if (p is int) patientId = p;

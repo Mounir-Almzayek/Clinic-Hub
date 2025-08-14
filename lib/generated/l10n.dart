@@ -1100,6 +1100,16 @@ class S {
   String get minutes {
     return Intl.message('minutes', name: 'minutes', desc: '', args: []);
   }
+
+  /// `session cost`
+  String get sessionCost {
+    return Intl.message(
+      'session cost',
+      name: 'sessionCost',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

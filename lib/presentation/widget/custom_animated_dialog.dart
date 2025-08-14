@@ -8,6 +8,7 @@ import 'package:project1/presentation/widget/logout_dialog.dart';
 import 'package:project1/presentation/widget/qr_code_dialog.dart';
 import 'package:project1/presentation/widget/theme_dialog.dart';
 
+// ignore: must_be_immutable
 class CustomAnimatedDialog extends StatelessWidget {
   final DialogState state;
   int? id;

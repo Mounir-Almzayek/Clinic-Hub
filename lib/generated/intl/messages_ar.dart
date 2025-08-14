@@ -204,6 +204,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "search": MessageLookupByLibrary.simpleMessage("ابحث هنا..."),
     "selectBirthdate": MessageLookupByLibrary.simpleMessage("حدد تاريخ ميلادك"),
     "sendCode": MessageLookupByLibrary.simpleMessage("إرسال الرمز"),
+    "sessionCost": MessageLookupByLibrary.simpleMessage("كلفة الجلسة"),
     "skipped": MessageLookupByLibrary.simpleMessage("فائت"),
     "specialities": MessageLookupByLibrary.simpleMessage("الاختصاصات"),
     "specialization": MessageLookupByLibrary.simpleMessage("التخصص"),

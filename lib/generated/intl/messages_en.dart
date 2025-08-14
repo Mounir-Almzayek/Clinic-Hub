@@ -224,6 +224,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Select your birthdate",
     ),
     "sendCode": MessageLookupByLibrary.simpleMessage("Send code"),
+    "sessionCost": MessageLookupByLibrary.simpleMessage("session cost"),
     "skipped": MessageLookupByLibrary.simpleMessage("Skipped"),
     "specialities": MessageLookupByLibrary.simpleMessage("Specialities"),
     "specialization": MessageLookupByLibrary.simpleMessage("Specialization"),

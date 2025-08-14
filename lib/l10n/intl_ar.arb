@@ -159,5 +159,6 @@
   "escapeCounter": "زمن الجلسة",
   "minutes": "دقائق",
   "noBiography": "لا توجد سيرة ذاتية متاحة",
-  "phoneNumber": "رقم الهاتف"
+  "phoneNumber": "رقم الهاتف",
+  "sessionCost": "كلفة الجلسة"
 }
