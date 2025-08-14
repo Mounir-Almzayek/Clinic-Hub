@@ -124,7 +124,7 @@ class _ArchiveList extends StatelessWidget {
                     (isUpcoming && isToday && appointment.status == "upcoming")
                         ? () {
                             context.pushNamed(
-                              Routes.doctorIssuePrescriptionPath,
+                              Routes.doctorIssuePrescription,
                               extra: {
                                 'sessionId': appointment.id,
                               },

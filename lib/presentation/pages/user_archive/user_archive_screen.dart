@@ -107,7 +107,7 @@ class _ArchiveList extends StatelessWidget {
               final appointmentCard = AppointmentCard(
                 name: appointment.doctorName,
                 date: appointment.date,
-                onTap: appointment.status == "completed"
+                onTap: appointment.status == "finished"
                     ? () {
                         context.pushNamed(
                           Routes.userRecipeDetails,
