@@ -147,5 +147,17 @@
   "prescriptionSentSuccessfully": "تم إرسال الوصفة بنجاح",
   "balance": "الرصيد",
   "availableBalance": "الرصيد المتاح",
-  "close": "إغلاق"
+  "close": "إغلاق",
+  "personalInfo": "المعلومات الشخصية",
+  "uploadImage": "رفع صورة",
+  "changeImage": "تغيير الصورة",
+  "imageUploaded": "تم رفع الصورة بنجاح",
+  "imageUploadFailed": "فشل في رفع الصورة",
+  "consultationDuration": "مدة الاستشارة",
+  "specialization": "التخصص",
+  "biography": "السيرة الذاتية",
+  "escapeCounter": "زمن الجلسة",
+  "minutes": "دقائق",
+  "noBiography": "لا توجد سيرة ذاتية متاحة",
+  "phoneNumber": "رقم الهاتف"
 }

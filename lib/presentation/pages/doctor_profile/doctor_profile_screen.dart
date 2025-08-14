@@ -2,7 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:go_router/go_router.dart';
 import 'package:project1/app/enums/dialog_state.dart';
+import 'package:project1/app/routes/app_routes.dart';
 import 'package:project1/app/styles/app_colors.dart';
 import 'package:project1/app/styles/app_text_styles.dart';
 import 'package:project1/business_logic/doctor_info/doctor_info_bloc.dart';
@@ -113,6 +115,21 @@ class DoctorProfileScreen extends StatelessWidget {
             padding: EdgeInsets.symmetric(horizontal: 10.w),
             child: Column(
               children: [
+                BlocBuilder<DoctorInfoBloc, DoctorInfoState>(
+                  builder: (context, state) {
+                    final onTap = (state is DoctorInfoLoaded)
+                        ? () => context.push(
+                              Routes.doctorPersonalInfoPath,
+                              extra: state.doctorData,
+                            )
+                        : () {};
+                    return ProfileTabs(
+                      svgPath: 'assets/user_info.svg',
+                      title: appLocalizations.personalInfo,
+                      onTap: onTap,
+                    );
+                  },
+                ),
                 ProfileTabs(
                   svgPath: 'assets/translate.svg',
                   title: appLocalizations.language,

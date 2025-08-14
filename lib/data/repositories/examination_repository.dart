@@ -6,6 +6,7 @@ import '../models/api_response.dart';
 class ExaminationRepository {
   static Future<ApiResponse> addExamination(
       ExaminationRequest examinationRequest) async {
+
     List<Map<String, dynamic>> analyses = [];
     for (final analysis in examinationRequest.analyses) {
       final Map<String, dynamic> map = {
@@ -20,11 +21,16 @@ class ExaminationRepository {
     }
 
     final Map<String, dynamic> body = {
-      'patient_id': examinationRequest.patientId,
       'diagnoses': examinationRequest.diagnoses.map((d) => d.toJson()).toList(),
       'analysiss': analyses,
       'medicines': examinationRequest.medicines.map((m) => m.toJson()).toList(),
     };
+    if (examinationRequest.sessionId != null) {
+      body['session_id'] = examinationRequest.sessionId;
+    } else {
+      body['patient_id'] = examinationRequest.patientId;
+    }
+
 
     final request = APIRequest(
       path: '/examination/add_examination',

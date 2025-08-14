@@ -305,10 +305,10 @@ class S {
     return Intl.message('Read less', name: 'readLess', desc: '', args: []);
   }
 
-  /// `No biography available.`
+  /// `No biography available`
   String get noBiography {
     return Intl.message(
-      'No biography available.',
+      'No biography available',
       name: 'noBiography',
       desc: '',
       args: [],
@@ -505,10 +505,10 @@ class S {
     return Intl.message('Patient', name: 'patient', desc: '', args: []);
   }
 
-  /// `Phone number`
+  /// `Phone Number`
   String get phoneNumber {
     return Intl.message(
-      'Phone number',
+      'Phone Number',
       name: 'phoneNumber',
       desc: '',
       args: [],
@@ -1014,6 +1014,91 @@ class S {
   /// `Close`
   String get close {
     return Intl.message('Close', name: 'close', desc: '', args: []);
+  }
+
+  /// `Personal Information`
+  String get personalInfo {
+    return Intl.message(
+      'Personal Information',
+      name: 'personalInfo',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Upload Image`
+  String get uploadImage {
+    return Intl.message(
+      'Upload Image',
+      name: 'uploadImage',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Change Image`
+  String get changeImage {
+    return Intl.message(
+      'Change Image',
+      name: 'changeImage',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Image uploaded successfully`
+  String get imageUploaded {
+    return Intl.message(
+      'Image uploaded successfully',
+      name: 'imageUploaded',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Failed to upload image`
+  String get imageUploadFailed {
+    return Intl.message(
+      'Failed to upload image',
+      name: 'imageUploadFailed',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Consultation Duration`
+  String get consultationDuration {
+    return Intl.message(
+      'Consultation Duration',
+      name: 'consultationDuration',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Specialization`
+  String get specialization {
+    return Intl.message(
+      'Specialization',
+      name: 'specialization',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Escape Counter`
+  String get escapeCounter {
+    return Intl.message(
+      'Escape Counter',
+      name: 'escapeCounter',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `minutes`
+  String get minutes {
+    return Intl.message('minutes', name: 'minutes', desc: '', args: []);
   }
 }
 

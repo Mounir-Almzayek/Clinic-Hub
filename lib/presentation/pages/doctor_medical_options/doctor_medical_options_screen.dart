@@ -41,7 +41,7 @@ class DoctorMedicalOptionsScreen extends StatelessWidget {
               label: appLocalizations.prescription,
               onTap: () {
                 context.push(Routes.doctorIssuePrescriptionPath,
-                    extra: patientId);
+                    extra: patientId,);
               },
             ),
           ],

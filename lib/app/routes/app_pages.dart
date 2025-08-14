@@ -1,7 +1,9 @@
 import 'package:go_router/go_router.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:project1/app/enums/user_role.dart';
 import 'package:project1/data/models/doctors_response.dart';
 import 'package:project1/data/models/recipe_response.dart';
+import 'package:project1/data/models/doctor_response.dart';
 import 'package:project1/presentation/pages/doctor_dashboard/doctor_dash_board_page.dart';
 import 'package:project1/presentation/pages/doctor_examination/doctor_examination_page.dart';
 import 'package:project1/presentation/pages/onboarding/onboarding_screen.dart';
@@ -15,6 +17,8 @@ import '../../presentation/pages/doctor_qr_scan/doctor_qr_scan_page.dart';
 import '../../presentation/pages/user_recipe _details/user_recipe_details_screen.dart';
 import '../../presentation/pages/doctor_medical_options/doctor_medical_options_screen.dart';
 import '../../presentation/pages/eleven_labs_web_view/eleven_labs_web_view.dart';
+import '../../presentation/pages/doctor_profile/doctor_personal_info_screen.dart';
+import '../../business_logic/doctor_image_upload/doctor_image_upload_bloc.dart';
 import 'app_routes.dart';
 import 'package:project1/presentation/pages/verification/verification_page.dart';
 
@@ -120,11 +124,35 @@ class Pages {
         path: Routes.doctorIssuePrescriptionPath,
         name: Routes.doctorIssuePrescription,
         builder: (context, state) {
-          final patientId = state.extra as int?;
-          final sessionId = state.extra as int?;
+          final dynamic extra = state.extra;
+          int patientId = 0;
+          int? sessionId;
+
+          if (extra is int) {
+            patientId = extra;
+          } else if (extra is Map) {
+            // Expecting keys: 'patientId' and/or 'sessionId'
+            final map = extra as Map;
+            final dynamic p = map['patientId'];
+            final dynamic s = map['sessionId'];
+            if (p is int) patientId = p;
+            if (s is int) sessionId = s;
+          }
+
           return DoctorExaminationPage(
-            patientId: patientId ?? 0,
+            patientId: patientId,
             sessionId: sessionId,
+          );
+        },
+      ),
+      GoRoute(
+        path: Routes.doctorPersonalInfoPath,
+        name: Routes.doctorPersonalInfo,
+        builder: (context, state) {
+          final doctorData = state.extra as DoctorResponse;
+          return BlocProvider(
+            create: (_) => DoctorImageUploadBloc(),
+            child: DoctorPersonalInfoScreen(doctorInfo: doctorData),
           );
         },
       ),

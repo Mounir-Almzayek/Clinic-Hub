@@ -63,6 +63,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "هل تريد إلغاء موعدك؟",
     ),
     "categories": MessageLookupByLibrary.simpleMessage("الفئات"),
+    "changeImage": MessageLookupByLibrary.simpleMessage("تغيير الصورة"),
     "checkCode": MessageLookupByLibrary.simpleMessage("التحقق من الرمز"),
     "close": MessageLookupByLibrary.simpleMessage("إغلاق"),
     "complete": MessageLookupByLibrary.simpleMessage("المكتمل"),
@@ -71,6 +72,9 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "completed": MessageLookupByLibrary.simpleMessage("مكتمل"),
     "congratulations": MessageLookupByLibrary.simpleMessage("تهانينا!"),
+    "consultationDuration": MessageLookupByLibrary.simpleMessage(
+      "مدة الاستشارة",
+    ),
     "dailyReminders": MessageLookupByLibrary.simpleMessage("تذكير يومي"),
     "dark": MessageLookupByLibrary.simpleMessage("ليلي"),
     "diagnosis": MessageLookupByLibrary.simpleMessage("تشخيص"),
@@ -108,6 +112,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "enterNationalNumber": MessageLookupByLibrary.simpleMessage(
       "أدخل رقم الهوية",
     ),
+    "escapeCounter": MessageLookupByLibrary.simpleMessage("زمن الجلسة"),
     "female": MessageLookupByLibrary.simpleMessage("انثى"),
     "findTopDoctor": MessageLookupByLibrary.simpleMessage(
       "لنبحث عن\nأفضل طبيب لك!",
@@ -118,6 +123,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "home": MessageLookupByLibrary.simpleMessage("رئيسية"),
     "howCanIHelpYou": MessageLookupByLibrary.simpleMessage(
       "كيف يمكنني تقديم المساعدة",
+    ),
+    "imageUploadFailed": MessageLookupByLibrary.simpleMessage(
+      "فشل في رفع الصورة",
+    ),
+    "imageUploaded": MessageLookupByLibrary.simpleMessage(
+      "تم رفع الصورة بنجاح",
     ),
     "intervalInHours": MessageLookupByLibrary.simpleMessage(
       "الفاصل بين الجرعات (بالساعات):",
@@ -134,6 +145,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "medical_record": MessageLookupByLibrary.simpleMessage("السجلات الطبية"),
     "medicine": MessageLookupByLibrary.simpleMessage("دواء"),
     "middleName": MessageLookupByLibrary.simpleMessage("اسم الأب"),
+    "minutes": MessageLookupByLibrary.simpleMessage("دقائق"),
     "mothersName": MessageLookupByLibrary.simpleMessage("اسم الأم"),
     "nationalNumber": MessageLookupByLibrary.simpleMessage("رقم الهوية"),
     "noAppointments": MessageLookupByLibrary.simpleMessage(
@@ -142,7 +154,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "noAvailableDays": MessageLookupByLibrary.simpleMessage(
       "لا يوجد أيام متاحة للحجز حالياً.",
     ),
-    "noBiography": MessageLookupByLibrary.simpleMessage("لا توجد سيرة ذاتية."),
+    "noBiography": MessageLookupByLibrary.simpleMessage(
+      "لا توجد سيرة ذاتية متاحة",
+    ),
     "noDisease": MessageLookupByLibrary.simpleMessage(
       "لم يتم علاج أي مرض سابقاً.",
     ),
@@ -162,6 +176,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "الرجاء إدخال جميع الأرقام الأربعة لرمز التحقق",
     ),
     "patient": MessageLookupByLibrary.simpleMessage("مريض"),
+    "personalInfo": MessageLookupByLibrary.simpleMessage("المعلومات الشخصية"),
     "phoneEmpty": MessageLookupByLibrary.simpleMessage(
       "الرجاء إدخال رقم الهاتف",
     ),
@@ -191,6 +206,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "sendCode": MessageLookupByLibrary.simpleMessage("إرسال الرمز"),
     "skipped": MessageLookupByLibrary.simpleMessage("فائت"),
     "specialities": MessageLookupByLibrary.simpleMessage("الاختصاصات"),
+    "specialization": MessageLookupByLibrary.simpleMessage("التخصص"),
     "submitButton": MessageLookupByLibrary.simpleMessage("إرسال"),
     "suggestionsLoadingError": MessageLookupByLibrary.simpleMessage(
       "حدث خطأ أثناء تحميل الاقتراحات 😢",
@@ -206,6 +222,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "uploadAnalysisImage": MessageLookupByLibrary.simpleMessage(
       "ارفع صورة التحليل",
     ),
+    "uploadImage": MessageLookupByLibrary.simpleMessage("رفع صورة"),
     "useItHere": MessageLookupByLibrary.simpleMessage("استخدمه هنا."),
     "user_scan": MessageLookupByLibrary.simpleMessage(" رمز QR"),
     "verificationCodeSent": MessageLookupByLibrary.simpleMessage(

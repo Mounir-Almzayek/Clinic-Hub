@@ -16,6 +16,7 @@ import '../../widget/gender_selection.dart';
 import '../../widget/section_title.dart';
 import '../../widget/birthdate_field.dart';
 
+// ignore: must_be_immutable
 class FieldDataScreen extends StatelessWidget {
   FieldDataScreen({super.key});
 

@@ -140,5 +140,17 @@
   "prescriptionSentSuccessfully": "Prescription sent successfully",
   "balance": "Balance",
   "availableBalance": "Available balance",
-  "close": "Close"
+  "close": "Close",
+  "personalInfo": "Personal Information",
+  "uploadImage": "Upload Image",
+  "changeImage": "Change Image",
+  "imageUploaded": "Image uploaded successfully",
+  "imageUploadFailed": "Failed to upload image",
+  "consultationDuration": "Consultation Duration",
+  "specialization": "Specialization",
+  "biography": "Biography",
+  "escapeCounter": "Escape Counter",
+  "minutes": "minutes",
+  "noBiography": "No biography available",
+  "phoneNumber": "Phone Number"
 }

@@ -69,6 +69,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Do you want to cancel your appointment?",
     ),
     "categories": MessageLookupByLibrary.simpleMessage("Categories"),
+    "changeImage": MessageLookupByLibrary.simpleMessage("Change Image"),
     "checkCode": MessageLookupByLibrary.simpleMessage("Check the code"),
     "close": MessageLookupByLibrary.simpleMessage("Close"),
     "complete": MessageLookupByLibrary.simpleMessage("Complete"),
@@ -77,6 +78,9 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "completed": MessageLookupByLibrary.simpleMessage("Completed"),
     "congratulations": MessageLookupByLibrary.simpleMessage("Congratulations!"),
+    "consultationDuration": MessageLookupByLibrary.simpleMessage(
+      "Consultation Duration",
+    ),
     "dailyReminders": MessageLookupByLibrary.simpleMessage("Daily Reminders"),
     "dark": MessageLookupByLibrary.simpleMessage("Dark"),
     "diagnosis": MessageLookupByLibrary.simpleMessage("Diagnosis"),
@@ -120,6 +124,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "enterNationalNumber": MessageLookupByLibrary.simpleMessage(
       "Enter national number",
     ),
+    "escapeCounter": MessageLookupByLibrary.simpleMessage("Escape Counter"),
     "female": MessageLookupByLibrary.simpleMessage("Female"),
     "findTopDoctor": MessageLookupByLibrary.simpleMessage(
       "Let\'s find\nyour top doctor!",
@@ -130,6 +135,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "home": MessageLookupByLibrary.simpleMessage("Home"),
     "howCanIHelpYou": MessageLookupByLibrary.simpleMessage(
       "How can i help you",
+    ),
+    "imageUploadFailed": MessageLookupByLibrary.simpleMessage(
+      "Failed to upload image",
+    ),
+    "imageUploaded": MessageLookupByLibrary.simpleMessage(
+      "Image uploaded successfully",
     ),
     "intervalInHours": MessageLookupByLibrary.simpleMessage(
       "Interval in hours:",
@@ -148,6 +159,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "medical_record": MessageLookupByLibrary.simpleMessage("Medical Record"),
     "medicine": MessageLookupByLibrary.simpleMessage("Medicine"),
     "middleName": MessageLookupByLibrary.simpleMessage("Middle Name"),
+    "minutes": MessageLookupByLibrary.simpleMessage("minutes"),
     "mothersName": MessageLookupByLibrary.simpleMessage("Mother\'s Name"),
     "nationalNumber": MessageLookupByLibrary.simpleMessage("National Number"),
     "noAppointments": MessageLookupByLibrary.simpleMessage(
@@ -157,7 +169,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "There are no available days for booking.",
     ),
     "noBiography": MessageLookupByLibrary.simpleMessage(
-      "No biography available.",
+      "No biography available",
     ),
     "noDisease": MessageLookupByLibrary.simpleMessage(
       "No disease has been treated previously.",
@@ -180,13 +192,16 @@ class MessageLookup extends MessageLookupByLibrary {
       "Please enter all 4 digits of the verification code",
     ),
     "patient": MessageLookupByLibrary.simpleMessage("Patient"),
+    "personalInfo": MessageLookupByLibrary.simpleMessage(
+      "Personal Information",
+    ),
     "phoneEmpty": MessageLookupByLibrary.simpleMessage(
       "Please enter your phone number",
     ),
     "phoneInvalid": MessageLookupByLibrary.simpleMessage(
       "Phone number must be 10 digits and start with 09",
     ),
-    "phoneNumber": MessageLookupByLibrary.simpleMessage("Phone number"),
+    "phoneNumber": MessageLookupByLibrary.simpleMessage("Phone Number"),
     "pleaseConfirm": MessageLookupByLibrary.simpleMessage("Please confirm"),
     "prescription": MessageLookupByLibrary.simpleMessage("Prescription"),
     "prescriptionSentSuccessfully": MessageLookupByLibrary.simpleMessage(
@@ -211,6 +226,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "sendCode": MessageLookupByLibrary.simpleMessage("Send code"),
     "skipped": MessageLookupByLibrary.simpleMessage("Skipped"),
     "specialities": MessageLookupByLibrary.simpleMessage("Specialities"),
+    "specialization": MessageLookupByLibrary.simpleMessage("Specialization"),
     "submitButton": MessageLookupByLibrary.simpleMessage("Submit"),
     "suggestionsLoadingError": MessageLookupByLibrary.simpleMessage(
       "An error occurred while loading suggestions 😢",
@@ -228,6 +244,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "uploadAnalysisImage": MessageLookupByLibrary.simpleMessage(
       "Upload analysis image",
     ),
+    "uploadImage": MessageLookupByLibrary.simpleMessage("Upload Image"),
     "useItHere": MessageLookupByLibrary.simpleMessage("Use it here."),
     "user_scan": MessageLookupByLibrary.simpleMessage("QR Code"),
     "verificationCodeSent": MessageLookupByLibrary.simpleMessage(
