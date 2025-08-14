@@ -25,8 +25,8 @@ class MessageLookup extends MessageLookupByLibrary {
   static String m1(doctor, date, time) =>
       "Your appointment with Dr. ${doctor} is confirmed for ${date} at ${time}.";
 
-  static String m2(doctor, date, startTime, endTime) =>
-      "Your appointment with Dr. ${doctor} is confirmed for ${date} from ${startTime} to ${endTime}.";
+  static String m2(doctor, date, startTime, endTime, sessionCost) =>
+      "Your appointment with Dr. ${doctor} is confirmed for ${date} from ${startTime} to ${endTime} At a cost of ${sessionCost}\$.";
 
   static String m3(value) => "Hello ${value}!";
 
@@ -53,6 +53,10 @@ class MessageLookup extends MessageLookupByLibrary {
     "askPatientToOpenQr": MessageLookupByLibrary.simpleMessage(
       "Ask the patient to open their profile\'s QR code.",
     ),
+    "availableBalance": MessageLookupByLibrary.simpleMessage(
+      "Available balance",
+    ),
+    "balance": MessageLookupByLibrary.simpleMessage("Balance"),
     "biography": MessageLookupByLibrary.simpleMessage("Biography"),
     "birthdate": MessageLookupByLibrary.simpleMessage("Birthdate"),
     "book": MessageLookupByLibrary.simpleMessage("Book"),
@@ -66,6 +70,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "categories": MessageLookupByLibrary.simpleMessage("Categories"),
     "checkCode": MessageLookupByLibrary.simpleMessage("Check the code"),
+    "close": MessageLookupByLibrary.simpleMessage("Close"),
     "complete": MessageLookupByLibrary.simpleMessage("Complete"),
     "completeProfile": MessageLookupByLibrary.simpleMessage(
       "Please complete your profile",

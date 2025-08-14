@@ -13,6 +13,13 @@ class SetPatientId extends ExaminationEvent {
   List<Object?> get props => [patientId];
 }
 
+class SetSessionId extends ExaminationEvent {
+  final int sessionId;
+  const SetSessionId(this.sessionId);
+  @override
+  List<Object?> get props => [sessionId];
+}
+
 class AddDiagnosis extends ExaminationEvent {
   final DiagnosisRequest diagnosis;
   const AddDiagnosis(this.diagnosis);

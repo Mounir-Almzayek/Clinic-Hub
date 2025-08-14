@@ -1,6 +1,8 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
+import 'package:project1/app/styles/app_colors.dart';
 import 'package:project1/app/styles/app_text_styles.dart';
 import 'package:project1/generated/l10n.dart';
 import 'package:project1/presentation/widget/custom_green_button.dart';
@@ -25,6 +27,24 @@ Clinic is a smart healthcare app that streamlines the entire care journey for pa
       crossAxisAlignment: CrossAxisAlignment.start,
       mainAxisSize: MainAxisSize.min,
       children: [
+        Center(
+          child: Container(
+            padding: EdgeInsets.all(16.w),
+            decoration: BoxDecoration(
+              color: AppColors.darkGreen.withValues(alpha: 0.1),
+              shape: BoxShape.circle,
+            ),
+            child: SvgPicture.asset(
+              'assets/about_us.svg',
+              width: 32.w,
+              height: 32.h,
+              colorFilter: ColorFilter.mode(
+                AppColors.darkGreen,
+                BlendMode.srcIn,
+              ),
+            ),
+          ),
+        ),
         Text(
           "${appLocalizations.aboutUs}:",
           style: AppTextStyles.language(context).copyWith(fontSize: 20.sp),

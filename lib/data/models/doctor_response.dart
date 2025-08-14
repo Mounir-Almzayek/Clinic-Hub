@@ -6,26 +6,27 @@ class DoctorResponse extends PatientResponse {
   String imageUrl;
   int consultationDuration;
   String specialization;
-  DoctorResponse(
-      {required super.id,
-      required super.firstName,
-      required super.middleName,
-      required super.lastName,
-      required super.number,
-      required super.motherName,
-      required super.birthdate,
-      required super.nationalNumber,
-      required super.gender,
-      required super.dailyDosesNumber,
-      required super.takenDoses,
-      required this.escapeCounter,
-      required this.bio,
-      required this.imageUrl,
-      required this.consultationDuration,
-      required this.specialization});
+  DoctorResponse({
+    required super.id,
+    required super.firstName,
+    required super.middleName,
+    required super.lastName,
+    required super.number,
+    required super.motherName,
+    required super.birthdate,
+    required super.nationalNumber,
+    required super.gender,
+    required super.dailyDosesNumber,
+    required super.takenDoses,
+    required super.balance,
+    required this.escapeCounter,
+    required this.bio,
+    required this.imageUrl,
+    required this.consultationDuration,
+    required this.specialization,
+  });
 
-  factory DoctorResponse.fromJson(Map<String, dynamic> json) =>
-      new DoctorResponse(
+  factory DoctorResponse.fromJson(Map<String, dynamic> json) => DoctorResponse(
         id: json["id"],
         firstName: json["first_name"],
         middleName: json["middle_name"],
@@ -37,11 +38,11 @@ class DoctorResponse extends PatientResponse {
         gender: json["gender"],
         dailyDosesNumber: json["daily_doses_number"],
         takenDoses: json["taken_doses"],
+        balance: json["balance"],
         escapeCounter: json["escape_counter"],
-        bio:  json["bio"],
-        imageUrl:  json["imageUrl"],
-        consultationDuration:  json["consultation_duration"],
-        specialization:  json["specialization"],
-        
+        bio: json["bio"],
+        imageUrl: json["imageUrl"],
+        consultationDuration: json["consultation_duration"],
+        specialization: json["specialization"],
       );
 }

@@ -795,18 +795,19 @@ class S {
     );
   }
 
-  /// `Your appointment with Dr. {doctor} is confirmed for {date} from {startTime} to {endTime}.`
+  /// `Your appointment with Dr. {doctor} is confirmed for {date} from {startTime} to {endTime} At a cost of {sessionCost}$.`
   String appointmentConfirmedRange(
     Object doctor,
     Object date,
     Object startTime,
     Object endTime,
+    Object sessionCost,
   ) {
     return Intl.message(
-      'Your appointment with Dr. $doctor is confirmed for $date from $startTime to $endTime.',
+      'Your appointment with Dr. $doctor is confirmed for $date from $startTime to $endTime At a cost of $sessionCost\$.',
       name: 'appointmentConfirmedRange',
       desc: '',
-      args: [doctor, date, startTime, endTime],
+      args: [doctor, date, startTime, endTime, sessionCost],
     );
   }
 
@@ -993,6 +994,26 @@ class S {
       desc: '',
       args: [],
     );
+  }
+
+  /// `Balance`
+  String get balance {
+    return Intl.message('Balance', name: 'balance', desc: '', args: []);
+  }
+
+  /// `Available balance`
+  String get availableBalance {
+    return Intl.message(
+      'Available balance',
+      name: 'availableBalance',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Close`
+  String get close {
+    return Intl.message('Close', name: 'close', desc: '', args: []);
   }
 }
 

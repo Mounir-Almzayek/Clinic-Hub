@@ -1,4 +1,3 @@
-
 class PatientResponse {
   int id;
   String firstName;
@@ -11,6 +10,7 @@ class PatientResponse {
   String gender;
   int? dailyDosesNumber;
   int? takenDoses;
+  int? balance;
 
   PatientResponse({
     required this.id,
@@ -24,6 +24,7 @@ class PatientResponse {
     required this.gender,
     required dailyDosesNumber,
     required takenDoses,
+    required balance,
   });
 
   factory PatientResponse.fromJson(Map<String, dynamic> json) =>
@@ -39,6 +40,7 @@ class PatientResponse {
         gender: json["gender"],
         dailyDosesNumber: json["daily_doses_number"],
         takenDoses: json["taken_doses"],
+        balance: json["balance"],
       );
 
   Map<String, dynamic> toJson() {
@@ -54,17 +56,18 @@ class PatientResponse {
       'gender': gender,
       'daily_doses_number': dailyDosesNumber,
       'taken_doses': takenDoses.toString().split('.').last,
+      'balance': balance,
     };
   }
 
   String getName() {
-    String name = "${firstName} ${lastName}";
+    String name = "$firstName $lastName";
     return name;
   }
 
   String getfullName() {
-    String full_name = "${firstName} ${middleName} ${lastName}";
-    return full_name;
+    String fullName = "$firstName $middleName $lastName";
+    return fullName;
   }
 
   int getAge() {

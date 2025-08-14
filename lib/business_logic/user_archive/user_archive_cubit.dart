@@ -3,11 +3,13 @@ import 'package:project1/business_logic/user_archive/user_archive_state.dart';
 import 'package:project1/data/models/appointment_response.dart';
 import 'package:project1/data/repositories/completed_patient_appointment_repository.dart';
 import 'package:project1/data/repositories/upcoming_patient_appointment_repository.dart';
+import 'package:project1/data/repositories/cancel_appointment_repository.dart';
 import '../../app/enums/appointment_status.dart';
 import '../../app/utils/async_runner.dart';
 
 class UserArchiveCubit extends Cubit<UserArchiveState> {
   final AsyncRunner<List<AppointmentResponse>> _runner = AsyncRunner();
+  final AsyncRunner _cancelRunner = AsyncRunner();
 
   UserArchiveCubit() : super(UserArchiveState.initial());
 
@@ -19,9 +21,11 @@ class UserArchiveCubit extends Cubit<UserArchiveState> {
     await _runner.run(
       task: (_) async {
         if (state.selectedStatus == AppointmentStatus.completed) {
-          return await CompletedPatientAppointmentRepository.getAppointments(page: page);
+          return await CompletedPatientAppointmentRepository.getAppointments(
+              page: page);
         } else {
-          return await UpcomingPatientAppointmentRepository.getAppointments(page: page);
+          return await UpcomingPatientAppointmentRepository.getAppointments(
+              page: page);
         }
       },
       onStart: () {
@@ -38,17 +42,51 @@ class UserArchiveCubit extends Cubit<UserArchiveState> {
           isLoading: false,
           currentPage: page + 1,
           hasMore: newAppointments.length == 5,
-          completedAppointments: state.selectedStatus == AppointmentStatus.completed
-              ? updatedList
-              : state.completedAppointments,
-          upcomingAppointments: state.selectedStatus == AppointmentStatus.upcoming
-              ? updatedList
-              : state.upcomingAppointments,
+          completedAppointments:
+              state.selectedStatus == AppointmentStatus.completed
+                  ? updatedList
+                  : state.completedAppointments,
+          upcomingAppointments:
+              state.selectedStatus == AppointmentStatus.upcoming
+                  ? updatedList
+                  : state.upcomingAppointments,
         ));
       },
       onError: (error) {
         emit(state.copyWith(isLoading: false));
         print("خطأ أثناء تحميل المواعيد: $error");
+      },
+    );
+  }
+
+  Future<void> cancelAppointment({
+    required int appointmentId,
+  }) async {
+    await _cancelRunner.run(
+      task: (_) async {
+        return await CancelAppointmentRepository.cancelAppointment(
+          appointmentId: appointmentId,
+        );
+      },
+      onStart: () {
+        emit(state.copyWith(isCancelling: true));
+      },
+      onSuccess: (response) {
+        if (response.success == true) {
+          final updatedUpcoming = state.upcomingAppointments
+              .where((appointment) => appointment.id != appointmentId)
+              .toList();
+
+          emit(state.copyWith(
+            upcomingAppointments: updatedUpcoming,
+            isCancelling: false,
+          ));
+        } else {
+          emit(state.copyWith(isCancelling: false));
+        }
+      },
+      onError: (error) {
+        emit(state.copyWith(isCancelling: false));
       },
     );
   }
@@ -65,5 +103,6 @@ class UserArchiveCubit extends Cubit<UserArchiveState> {
 
   void cancelRequests() {
     _runner.cancel();
+    _cancelRunner.cancel();
   }
 }

@@ -6,7 +6,12 @@ import 'doctor_examination_screen.dart';
 
 class DoctorExaminationPage extends StatelessWidget {
   final int patientId;
-  const DoctorExaminationPage({super.key, required this.patientId});
+  final int? sessionId;
+  const DoctorExaminationPage({
+    super.key,
+    required this.patientId,
+    this.sessionId,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -15,7 +20,10 @@ class DoctorExaminationPage extends StatelessWidget {
         BlocProvider(create: (_) => ExaminationBloc()),
         BlocProvider(create: (_) => MedicineSuggestionBloc()),
       ],
-      child: DoctorExaminationScreen(patientId: patientId),
+      child: DoctorExaminationScreen(
+        patientId: patientId,
+        sessionId: sessionId,
+      ),
     );
   }
 }

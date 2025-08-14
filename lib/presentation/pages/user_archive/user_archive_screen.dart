@@ -137,7 +137,9 @@ class _ArchiveList extends StatelessWidget {
                       return shouldDelete ?? false;
                     },
                     onDismissed: (_) {
-                      // TODO: تنفيذ الحذف
+                      context.read<UserArchiveCubit>().cancelAppointment(
+                            appointmentId: appointment.id,
+                          );
                     },
                     background: Container(
                       alignment:
@@ -163,7 +165,7 @@ class _ArchiveList extends StatelessWidget {
                 padding: EdgeInsets.only(bottom: 15.h),
                 child: appointmentCard,
               );
-              },
+            },
           ),
         );
       },

@@ -29,6 +29,11 @@ class ExaminationBloc extends Bloc<ExaminationEvent, ExaminationState> {
         examination: state.examination.copyWith(patientId: event.patientId),
       ));
     });
+    on<SetSessionId>((event, emit) {
+      emit(state.copyWith(
+        examination: state.examination.copyWith(sessionId: event.sessionId),
+      ));
+    });
     on<AddDiagnosis>((event, emit) {
       emit(state.copyWith(
         examination: state.examination.copyWith(

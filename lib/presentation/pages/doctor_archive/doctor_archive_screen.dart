@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:go_router/go_router.dart';
+import 'package:project1/app/routes/app_routes.dart';
 import 'package:project1/app/styles/app_colors.dart';
 import 'package:project1/business_logic/doctor_archive/doctor_archive_cubit.dart';
 import 'package:project1/business_logic/doctor_archive/doctor_archive_state.dart';
@@ -60,6 +62,17 @@ class _ArchiveList extends StatelessWidget {
   final bool isUpcomingTab;
   const _ArchiveList({required this.isUpcomingTab});
 
+  bool _isTodayAppointment(String appointmentDate) {
+    final today = DateTime.now();
+    final appointmentDateTime = DateTime.tryParse(appointmentDate);
+
+    if (appointmentDateTime == null) return false;
+
+    return today.year == appointmentDateTime.year &&
+        today.month == appointmentDateTime.month &&
+        today.day == appointmentDateTime.day;
+  }
+
   @override
   Widget build(BuildContext context) {
     return BlocBuilder<DoctorArchiveCubit, DoctorArchiveState>(
@@ -102,17 +115,22 @@ class _ArchiveList extends StatelessWidget {
                 );
               }
               final appointment = appointments[index];
+              final isToday = _isTodayAppointment(appointment.date);
+
               final appointmentCard = AppointmentCard(
                 name: appointment.patientName,
                 date: appointment.date,
-                onTap: appointment.status == "upcoming"
-                    ? () {
-                  // context.pushNamed(
-                  //   Routes.userRecipeDetails,
-                  //   extra: appointment.recipe,
-                  // );
-                }
-                    : null,
+                onTap:
+                    (isUpcoming && isToday && appointment.status == "upcoming")
+                        ? () {
+                            context.pushNamed(
+                              Routes.doctorIssuePrescriptionPath,
+                              extra: {
+                                'sessionId': appointment.id,
+                              },
+                            );
+                          }
+                        : null,
               );
 
               if (!isUpcoming) {
@@ -135,11 +153,13 @@ class _ArchiveList extends StatelessWidget {
                       return shouldDelete ?? false;
                     },
                     onDismissed: (_) {
-                      // TODO: تنفيذ الحذف
+                      context.read<DoctorArchiveCubit>().cancelAppointment(
+                            appointmentId: appointment.id,
+                          );
                     },
                     background: Container(
                       alignment:
-                      isRtl ? Alignment.centerLeft : Alignment.centerRight,
+                          isRtl ? Alignment.centerLeft : Alignment.centerRight,
                       padding: EdgeInsets.symmetric(horizontal: 20.w),
                       decoration: BoxDecoration(
                         color: AppColors.red,
@@ -161,7 +181,7 @@ class _ArchiveList extends StatelessWidget {
                 padding: EdgeInsets.only(bottom: 15.h),
                 child: appointmentCard,
               );
-              },
+            },
           ),
         );
       },

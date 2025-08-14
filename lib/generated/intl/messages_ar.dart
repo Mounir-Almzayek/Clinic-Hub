@@ -25,8 +25,8 @@ class MessageLookup extends MessageLookupByLibrary {
   static String m1(doctor, date, time) =>
       "تم تأكيد موعدك مع الدكتور ${doctor} بتاريخ ${date} في الساعة ${time}.";
 
-  static String m2(doctor, date, startTime, endTime) =>
-      "تم تأكيد موعدك مع الدكتور ${doctor} بتاريخ ${date} من ${startTime} إلى ${endTime}.";
+  static String m2(doctor, date, startTime, endTime, sessionCost) =>
+      "تم تأكيد موعدك مع الدكتور ${doctor} بتاريخ ${date} من ${startTime} إلى ${endTime} بتكلفة ${sessionCost}\$.";
 
   static String m3(value) => "مرحبا ${value}!";
 
@@ -51,6 +51,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "askPatientToOpenQr": MessageLookupByLibrary.simpleMessage(
       "اطلب من المريض فتح رمز QR الخاص بملفه الشخصي.",
     ),
+    "availableBalance": MessageLookupByLibrary.simpleMessage("الرصيد المتاح"),
+    "balance": MessageLookupByLibrary.simpleMessage("الرصيد"),
     "biography": MessageLookupByLibrary.simpleMessage("السيرة الذاتية"),
     "birthdate": MessageLookupByLibrary.simpleMessage("تاريخ الميلاد"),
     "book": MessageLookupByLibrary.simpleMessage("حجز"),
@@ -62,6 +64,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "categories": MessageLookupByLibrary.simpleMessage("الفئات"),
     "checkCode": MessageLookupByLibrary.simpleMessage("التحقق من الرمز"),
+    "close": MessageLookupByLibrary.simpleMessage("إغلاق"),
     "complete": MessageLookupByLibrary.simpleMessage("المكتمل"),
     "completeProfile": MessageLookupByLibrary.simpleMessage(
       "الرجاء إكمال ملفك الشخصي",

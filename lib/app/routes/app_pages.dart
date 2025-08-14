@@ -121,7 +121,11 @@ class Pages {
         name: Routes.doctorIssuePrescription,
         builder: (context, state) {
           final patientId = state.extra as int?;
-          return DoctorExaminationPage(patientId: patientId ?? 0);
+          final sessionId = state.extra as int?;
+          return DoctorExaminationPage(
+            patientId: patientId ?? 0,
+            sessionId: sessionId,
+          );
         },
       ),
       GoRoute(

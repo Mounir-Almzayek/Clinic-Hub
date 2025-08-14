@@ -113,13 +113,14 @@
       "time": {}
     }
   },
-  "appointmentConfirmedRange": "تم تأكيد موعدك مع الدكتور {doctor} بتاريخ {date} من {startTime} إلى {endTime}.",
+  "appointmentConfirmedRange": "تم تأكيد موعدك مع الدكتور {doctor} بتاريخ {date} من {startTime} إلى {endTime} بتكلفة {sessionCost}$.",
   "@appointmentConfirmedRange": {
     "placeholders": {
       "doctor": {},
       "date": {},
       "startTime": {},
-      "endTime": {}
+      "endTime": {},
+      "sessionCost": {}
     }
   },
   "noAvailableDays": "لا يوجد أيام متاحة للحجز حالياً.",
@@ -143,6 +144,8 @@
   "enterMedicineDescription": "أدخل وصف الدواء",
   "enterAnalysisDescription": "أدخل وصف التحليل",
   "medicalExamination": "الفحص الطبي",
-  "prescriptionSentSuccessfully": "تم إرسال الوصفة بنجاح"
-
+  "prescriptionSentSuccessfully": "تم إرسال الوصفة بنجاح",
+  "balance": "الرصيد",
+  "availableBalance": "الرصيد المتاح",
+  "close": "إغلاق"
 }

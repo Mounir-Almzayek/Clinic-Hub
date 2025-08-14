@@ -6,17 +6,19 @@ import 'package:project1/presentation/widget/loader.dart';
 
 class SelectableCategories extends StatelessWidget {
   final bool isSelected;
-  final String svgUrl;
+  final String imageUrl;
   final VoidCallback onTap;
   final double size;
 
   const SelectableCategories({
     super.key,
     required this.isSelected,
-    required this.svgUrl,
+    required this.imageUrl,
     required this.onTap,
     this.size = 64.0,
   });
+
+  bool get isSvg => imageUrl.toLowerCase().endsWith('.svg');
 
   @override
   Widget build(BuildContext context) {
@@ -30,20 +32,35 @@ class SelectableCategories extends StatelessWidget {
           color: isSelected ? AppColors.darkGreen : AppColors.brightWhite,
           boxShadow: [
             BoxShadow(
-              color: Colors.black.withValues(alpha:0.05),
+              color: Colors.black.withValues(alpha: 0.05),
               blurRadius: 4,
               offset: const Offset(0, 2),
             ),
           ],
         ),
         child: Center(
-          child: SvgPicture.network(
-            svgUrl,
-            width: size * 0.5,
-            height: size * 0.5,
-            color: isSelected ? AppColors.brightWhite : AppColors.dark,
-            placeholderBuilder: (context) => const Loader(),
-          ),
+          child: isSvg
+              ? SvgPicture.network(
+                  imageUrl,
+                  width: size * 0.5,
+                  height: size * 0.5,
+                  color: isSelected ? AppColors.brightWhite : AppColors.dark,
+                  placeholderBuilder: (context) => const Loader(),
+                )
+              : Image.network(
+                  imageUrl,
+                  width: size * 0.5,
+                  height: size * 0.5,
+                  loadingBuilder: (context, child, loadingProgress) {
+                    if (loadingProgress == null) return child;
+                    return const Loader();
+                  },
+                  errorBuilder: (context, error, stackTrace) => Icon(
+                    Icons.image_not_supported,
+                    size: size * 0.4,
+                    color: AppColors.mediumGray,
+                  ),
+                ),
         ),
       ),
     );

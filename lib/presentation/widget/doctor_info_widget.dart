@@ -48,7 +48,7 @@ class DoctorInfoWidget extends StatelessWidget {
                     child: Loader(
                       value: loadingProgress.expectedTotalBytes != null
                           ? loadingProgress.cumulativeBytesLoaded /
-                          (loadingProgress.expectedTotalBytes ?? 1)
+                              (loadingProgress.expectedTotalBytes ?? 1)
                           : null,
                     ),
                   );
@@ -76,7 +76,7 @@ class DoctorInfoWidget extends StatelessWidget {
                   ),
                   SizedBox(height: 4.h),
                   Text(
-                    doctorInfo.speciality.name,
+                    "${doctorInfo.sessionCost ?? 0}\$",
                     style: AppTextStyles.language(context).copyWith(
                       color: AppColors.mediumGray,
                       fontSize: 14.sp,

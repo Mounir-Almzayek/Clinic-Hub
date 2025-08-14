@@ -222,6 +222,7 @@ class UserBookScreen extends StatelessWidget {
                       date: date,
                       startTime: startTime,
                       endTime: endTime,
+                      sessionCost: doctorInfo.sessionCost,
                       onDone: () {
                         Navigator.of(context).pop(); // Close dialog
                         Navigator.of(context).pop(); // Close booking page

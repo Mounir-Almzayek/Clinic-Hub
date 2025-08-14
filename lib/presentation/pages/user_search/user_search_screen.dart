@@ -25,102 +25,98 @@ class UserSearchScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final appLocalizations = S.of(context);
+    final isRtl = Localizations.localeOf(context).languageCode == 'ar';
 
     return Scaffold(
-      body: Stack(
-        children: [
-          Positioned(
-            top: 0,
-            left: 0,
-            child: SvgPicture.asset(
-              'assets/curved background.svg',
-              width: 360.w,
-              height: 329.w,
-            ),
-          ),
-          Positioned(
-            top: 85.h,
-            child: SizedBox(
-              width: 290.w,
-              child: Padding(
-                padding: EdgeInsets.only(
-                  right: Localizations.localeOf(context).languageCode == 'ar'
-                      ? 20.w
-                      : 0,
-                  left: Localizations.localeOf(context).languageCode == 'en'
-                      ? 20.w
-                      : 0,
-                ),
-                child: Text(
-                  appLocalizations.findTopDoctor,
-                  style: AppTextStyles.language(context).copyWith(
-                    color: Colors.white,
-                    fontSize: 28.sp,
-                    fontWeight: FontWeight.w800,
+      body: SingleChildScrollView(
+        child: Column(
+          children: [
+            // Header Section with Background
+            SizedBox(
+              height: 340.h,
+              width: double.infinity,
+              child: Stack(
+                children: [
+                  Positioned(
+                    top: 0,
+                    left: 0,
+                    child: SvgPicture.asset(
+                      'assets/curved background.svg',
+                      width: 360.w,
+                      height: 329.w,
+                    ),
                   ),
-                  textDirection:
-                      Localizations.localeOf(context).languageCode == 'ar'
-                          ? TextDirection.rtl
-                          : TextDirection.ltr,
-                ),
+
+                  // AI Chat Button
+                  Positioned(
+                    top: 40.h,
+                    left: isRtl ? 20.w : null,
+                    right: isRtl ? null : 20.w,
+                    child: GestureDetector(
+                      onTap: () {
+                        context.push(Routes.elevenLabsPath);
+                      },
+                      child: Container(
+                        decoration: const BoxDecoration(
+                          color: Colors.transparent,
+                          shape: BoxShape.circle,
+                        ),
+                        child: SvgPicture.asset(
+                          'assets/comment_light.svg',
+                          width: 24.w,
+                          height: 24.w,
+                        ),
+                      ),
+                    ),
+                  ),
+
+                  // Title
+                  Positioned(
+                    top: 65.h,
+                    left: isRtl ? 20.w : 20.w,
+                    right: isRtl ? 20.w : 20.w,
+                    child: Text(
+                      appLocalizations.findTopDoctor,
+                      style: AppTextStyles.language(context).copyWith(
+                        color: Colors.white,
+                        fontSize: 28.sp,
+                        fontWeight: FontWeight.w800,
+                      ),
+                      textDirection:
+                          isRtl ? TextDirection.rtl : TextDirection.ltr,
+                    ),
+                  ),
+
+                  // Search Field
+                  Positioned(
+                    bottom: 55.h,
+                    left: 20.w,
+                    right: 20.w,
+                    child: CustomSearchField(
+                      controller: TextEditingController(),
+                      onChanged: (query) {
+                        context.read<DoctorBloc>().add(SearchDoctors(query));
+                      },
+                    ),
+                  ),
+                ],
               ),
             ),
-          ),
-          Positioned(
-            top: 40.h,
-            left: Localizations.localeOf(context).languageCode == 'ar'
-                ? 20.w
-                : null,
-            right: Localizations.localeOf(context).languageCode == 'en'
-                ? 20.w
-                : null,
-            child: GestureDetector(
-              onTap: () {
-                context.push(Routes.elevenLabsPath);
-              },
-              child: Container(
-                decoration: const BoxDecoration(
-                  color: Colors.transparent,
-                  shape: BoxShape.circle,
-                ),
-                child: SvgPicture.asset(
-                  'assets/comment_light.svg',
-                  width: 24.w,
-                  height: 24.w,
-                ),
-              ),
-            ),
-          ),
-          Positioned(
-            top: 203.h,
-            left: 19.5.w,
-            child: SizedBox(
-              width: 322.w,
-              height: 56.h,
-              child: CustomSearchField(
-                controller: TextEditingController(),
-                onChanged: (query) {
-                  context.read<DoctorBloc>().add(SearchDoctors(query));
-                },
-              ),
-            ),
-          ),
-          Positioned(
-            top: 341.h,
-            child: Container(
-              padding: EdgeInsets.only(
-                left: 15.w,
-                right: 15.w,
-              ),
-              width: 360.w,
-              height: 455.h,
+            // Content Section
+            Padding(
+              padding: EdgeInsets.symmetric(horizontal: 20.w),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
+                  SizedBox(height: 10.h),
+
+                  // Categories Section
                   SectionTitle(
                     text: appLocalizations.categories,
                   ),
                   SizedBox(height: 12.h),
+
+                  // Specialities List
                   BlocListener<SpecialityBloc, SpecialityState>(
                     listener: (context, state) {
                       if (state is SpecialityLoaded) {
@@ -148,7 +144,7 @@ class UserSearchScreen extends StatelessWidget {
                                 final spec = specialities[index];
                                 return SelectableCategories(
                                   isSelected: spec.isSelected,
-                                  svgUrl: spec.iconUrl,
+                                  imageUrl: spec.iconUrl,
                                   onTap: () {
                                     context
                                         .read<SpecialityBloc>()
@@ -174,39 +170,44 @@ class UserSearchScreen extends StatelessWidget {
                       },
                     ),
                   ),
-                  SizedBox(height: 20.h),
+
+                  SizedBox(height: 30.h),
+
+                  // Doctors List Section
                   BlocBuilder<DoctorBloc, DoctorState>(
                     builder: (context, state) {
                       if (state is DoctorLoading) {
                         return const Center(child: Loader());
                       } else if (state is DoctorsLoaded) {
                         final doctors = state.doctors;
-                        return Expanded(
-                          child: ListView.separated(
-                            itemCount: doctors.length,
-                            separatorBuilder: (_, __) => SizedBox(height: 20.h),
-                            itemBuilder: (context, index) {
-                              final doc = doctors[index];
-                              return DoctorInfoWidget(
-                                doctorInfo: doc,
-                                onTap: () {
-                                  context.push(Routes.userBookingPath,
-                                      extra: doc);
-                                },
-                              );
-                            },
-                          ),
+                        return ListView.separated(
+                          shrinkWrap: true,
+                          physics: const NeverScrollableScrollPhysics(),
+                          itemCount: doctors.length,
+                          separatorBuilder: (_, __) => SizedBox(height: 20.h),
+                          itemBuilder: (context, index) {
+                            final doc = doctors[index];
+                            return DoctorInfoWidget(
+                              doctorInfo: doc,
+                              onTap: () {
+                                context.push(Routes.userBookingPath,
+                                    extra: doc);
+                              },
+                            );
+                          },
                         );
                       } else {
                         return const SizedBox();
                       }
                     },
                   ),
+
+                  SizedBox(height: 30.h), // Bottom padding
                 ],
               ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }

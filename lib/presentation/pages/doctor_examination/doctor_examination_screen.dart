@@ -19,7 +19,13 @@ import 'package:project1/data/models/medicine_suggestion_response.dart';
 
 class DoctorExaminationScreen extends StatefulWidget {
   final int patientId;
-  const DoctorExaminationScreen({super.key, required this.patientId});
+  final int? sessionId;
+
+  const DoctorExaminationScreen({
+    super.key,
+    required this.patientId,
+    this.sessionId,
+  });
 
   @override
   State<DoctorExaminationScreen> createState() =>
@@ -28,6 +34,7 @@ class DoctorExaminationScreen extends StatefulWidget {
 
 class _DoctorExaminationScreenState extends State<DoctorExaminationScreen> {
   late final int patientId;
+  late final int? sessionId;
   ExaminationSection selectedSection = ExaminationSection.diagnosis;
   final GlobalKey<AnimatedListState> _diagnosisListKey =
       GlobalKey<AnimatedListState>();
@@ -43,8 +50,13 @@ class _DoctorExaminationScreenState extends State<DoctorExaminationScreen> {
   void initState() {
     super.initState();
     patientId = widget.patientId;
+    sessionId = widget.sessionId;
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      context.read<ExaminationBloc>().add(SetPatientId(patientId));
+      if (sessionId != null) {
+        context.read<ExaminationBloc>().add(SetSessionId(sessionId!));
+      } else {
+        context.read<ExaminationBloc>().add(SetPatientId(patientId));
+      }
     });
   }
 
