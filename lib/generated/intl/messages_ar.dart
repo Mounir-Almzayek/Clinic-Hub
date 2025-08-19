@@ -20,32 +20,38 @@ typedef String MessageIfAbsent(String messageStr, List<dynamic> args);
 class MessageLookup extends MessageLookupByLibrary {
   String get localeName => 'ar';
 
-  static String m0(value) => "إضافة \"${value}\"";
+  static String m0(medicineName) => "هل أنت متأكد أنك أخذت ${medicineName} ؟";
 
-  static String m1(doctor, date, time) =>
+  static String m1(value) => "إضافة \"${value}\"";
+
+  static String m2(doctor, date, time) =>
       "تم تأكيد موعدك مع الدكتور ${doctor} بتاريخ ${date} في الساعة ${time}.";
 
-  static String m2(doctor, date, startTime, endTime, sessionCost) =>
+  static String m3(doctor, date, startTime, endTime, sessionCost) =>
       "تم تأكيد موعدك مع الدكتور ${doctor} بتاريخ ${date} من ${startTime} إلى ${endTime} بتكلفة ${sessionCost}\$.";
 
-  static String m3(value) => "مرحبا ${value}!";
+  static String m4(value) => "مرحبا ${value}!";
 
-  static String m4(role) =>
+  static String m5(medicineName) => "حان وقت أخذ ${medicineName} ";
+
+  static String m6(role) =>
       "أدخل رقم هاتفك المحمول لإكمال تسجيل الدخول كـ ${role}";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
+    "AreYouSure": m0,
+    "Confirmation": MessageLookupByLibrary.simpleMessage("تأكيد أخذ الدواء!"),
     "aboutUs": MessageLookupByLibrary.simpleMessage("حول"),
     "addNewMedicine": MessageLookupByLibrary.simpleMessage("إضافة دواء جديد"),
-    "addValue": m0,
+    "addValue": m1,
     "aiVoiceChat": MessageLookupByLibrary.simpleMessage("محادثة مع المساعد"),
     "analysis": MessageLookupByLibrary.simpleMessage("تحليل"),
     "analysisDescription": MessageLookupByLibrary.simpleMessage("وصف التحليل"),
     "appBarTitle": MessageLookupByLibrary.simpleMessage(
       "نحتاج بعض المعلومات عنك!",
     ),
-    "appointmentConfirmed": m1,
-    "appointmentConfirmedRange": m2,
+    "appointmentConfirmed": m2,
+    "appointmentConfirmedRange": m3,
     "arabic": MessageLookupByLibrary.simpleMessage("العربية"),
     "archive": MessageLookupByLibrary.simpleMessage("أرشيف"),
     "askPatientToOpenQr": MessageLookupByLibrary.simpleMessage(
@@ -71,6 +77,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "الرجاء إكمال ملفك الشخصي",
     ),
     "completed": MessageLookupByLibrary.simpleMessage("مكتمل"),
+    "confirmed": MessageLookupByLibrary.simpleMessage("تم تأكيد أخذ الدواء ."),
     "congratulations": MessageLookupByLibrary.simpleMessage("تهانينا!"),
     "consultationDuration": MessageLookupByLibrary.simpleMessage(
       "مدة الاستشارة",
@@ -119,7 +126,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "firstName": MessageLookupByLibrary.simpleMessage("الاسم الأول"),
     "gender": MessageLookupByLibrary.simpleMessage("الجنس"),
-    "hello": m3,
+    "hello": m4,
     "home": MessageLookupByLibrary.simpleMessage("رئيسية"),
     "howCanIHelpYou": MessageLookupByLibrary.simpleMessage(
       "كيف يمكنني تقديم المساعدة",
@@ -133,11 +140,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "intervalInHours": MessageLookupByLibrary.simpleMessage(
       "الفاصل بين الجرعات (بالساعات):",
     ),
+    "itsTime": m5,
     "language": MessageLookupByLibrary.simpleMessage("اللغة"),
     "lastName": MessageLookupByLibrary.simpleMessage("الاسم الأخير"),
     "light": MessageLookupByLibrary.simpleMessage("نهاري"),
     "loading": MessageLookupByLibrary.simpleMessage("جارٍ التحميل . . . "),
-    "loginAs": m4,
+    "loginAs": m6,
     "logout": MessageLookupByLibrary.simpleMessage("تسجيل الخروج"),
     "male": MessageLookupByLibrary.simpleMessage("ذكر"),
     "medicalExamination": MessageLookupByLibrary.simpleMessage("الفحص الطبي"),
@@ -212,6 +220,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "suggestionsLoadingError": MessageLookupByLibrary.simpleMessage(
       "حدث خطأ أثناء تحميل الاقتراحات 😢",
     ),
+    "takeTheMedicine": MessageLookupByLibrary.simpleMessage("خذ الدواء "),
     "tapToScan": MessageLookupByLibrary.simpleMessage("اضغط لمسح QR المريض"),
     "theme": MessageLookupByLibrary.simpleMessage("النمط"),
     "time": MessageLookupByLibrary.simpleMessage("الوقت"),

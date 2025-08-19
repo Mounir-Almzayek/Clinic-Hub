@@ -3,50 +3,55 @@ import 'package:project1/app/utils/async_runner.dart';
 import 'package:project1/business_logic/medication/medication_event.dart';
 import 'package:project1/business_logic/medication/medication_state.dart';
 import 'package:project1/data/models/medicine_response.dart';
+import 'package:project1/data/repositories/daily_medical_info_repository.dart';
 
 class MedicationBloc extends Bloc<MedicationEvent, MedicationState> {
   final AsyncRunner<List<MedicineResponse>> medicationRunner = AsyncRunner();
 
-  final List<MedicineResponse> jsonResponse = [
-    MedicineResponse(
-        name: "GRIPPE STOP",
-        totalNumberOfDoses: 25,
-        theNumberOfDosesTaken: 5,
-        theDifferenceBetweenDoses: "5",
-        lastTimeTaken: null),
-    MedicineResponse(
-        name: "DE-HISTAMINE",
-        totalNumberOfDoses: 30,
-        theNumberOfDosesTaken: 7,
-        theDifferenceBetweenDoses: "6",
-        lastTimeTaken: "03:00"),
-    MedicineResponse(
-        name: "PANADOL",
-        totalNumberOfDoses: 20,
-        theNumberOfDosesTaken: 8,
-        theDifferenceBetweenDoses: "8",
-        lastTimeTaken: "13:00"),
-  ];
-
   MedicationBloc() : super(MedicationInitial()) {
     on<FetchMedication>(_onLoad);
+   // on<ScheduleMedicationNotification>(_onScheduleNotification);
   }
 
   Future<void> _onLoad(
       FetchMedication event, Emitter<MedicationState> emit) async {
     await medicationRunner.run(
       task: (_) async {
-        await Future.delayed(const Duration(milliseconds: 500));
 
-        final specs = jsonResponse;
-        return specs;
+        return DailyMedicalInfoRepository.getDailyMedicine();
       },
       onStart: () {
-        emit(MedicationLoading());
+        if (state is MedicationLoaded) {
+          emit(MedicationLoading((state as MedicationLoaded).med));
+        } else {
+          emit(MedicationLoading([]));
+        }      },
+      onSuccess: (specs) {
+        emit(MedicationLoaded(specs));
       },
-      onSuccess: (specs) => emit(MedicationLoaded(specs)),
-      onError: (err) => emit(MedicationError(err.toString())),
+      onError: (err) {
+        emit(MedicationError(err.toString()));
+        },
     );
   }
-}
 
+  // void _onScheduleNotification(
+  //     ScheduleMedicationNotification event, Emitter<MedicationState> emit) {
+  //   final parts = event.scheduledTime.split(':');
+  //   final now = DateTime.now();
+  //   final scheduledDateTime = DateTime(
+  //     now.year,
+  //     now.month,
+  //     now.day,
+  //     int.parse(parts[0]),
+  //     int.parse(parts[1]),
+  //   );
+  //
+  //   LocalNotificationService.scheduleNotification(
+  //     id: event.medicine.name.hashCode,
+  //     title: "خذ الدوا",
+  //     body: "حان وقت أخذ ${event.medicine.name}",
+  //     scheduledTime: scheduledDateTime,
+  //   );
+  // }
+}

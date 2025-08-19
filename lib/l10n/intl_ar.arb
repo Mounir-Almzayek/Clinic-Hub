@@ -160,5 +160,10 @@
   "minutes": "دقائق",
   "noBiography": "لا توجد سيرة ذاتية متاحة",
   "phoneNumber": "رقم الهاتف",
-  "sessionCost": "كلفة الجلسة"
+  "sessionCost": "كلفة الجلسة",
+  "takeTheMedicine": "خذ الدواء ",
+  "itsTime":"حان وقت أخذ {medicineName} ",
+  "confirmed": "تم تأكيد أخذ الدواء .",
+  "Confirmation": "تأكيد أخذ الدواء!",
+  "AreYouSure": "هل أنت متأكد أنك أخذت {medicineName} ؟"
 }

@@ -153,6 +153,10 @@
   "minutes": "minutes",
   "noBiography": "No biography available",
   "phoneNumber": "Phone Number",
-    "sessionCost": "session cost"
-
+    "sessionCost": "session cost",
+  "takeTheMedicine": "Take The Medicine",
+  "itsTime":"It's time to take {medicineName} ",
+  "confirmed": "This medication has been confirmed to be taken.",
+  "Confirmation": "Confirmation of taking the medication!",
+  "AreYouSure": "Are you sure you took the medication {medicineName} ?"
 }

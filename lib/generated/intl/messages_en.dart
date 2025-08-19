@@ -20,24 +20,33 @@ typedef String MessageIfAbsent(String messageStr, List<dynamic> args);
 class MessageLookup extends MessageLookupByLibrary {
   String get localeName => 'en';
 
-  static String m0(value) => "Add \"${value}\"";
+  static String m0(medicineName) =>
+      "Are you sure you took the medication ${medicineName} ?";
 
-  static String m1(doctor, date, time) =>
+  static String m1(value) => "Add \"${value}\"";
+
+  static String m2(doctor, date, time) =>
       "Your appointment with Dr. ${doctor} is confirmed for ${date} at ${time}.";
 
-  static String m2(doctor, date, startTime, endTime, sessionCost) =>
+  static String m3(doctor, date, startTime, endTime, sessionCost) =>
       "Your appointment with Dr. ${doctor} is confirmed for ${date} from ${startTime} to ${endTime} At a cost of ${sessionCost}\$.";
 
-  static String m3(value) => "Hello ${value}!";
+  static String m4(value) => "Hello ${value}!";
 
-  static String m4(role) =>
+  static String m5(medicineName) => "It\'s time to take ${medicineName} ";
+
+  static String m6(role) =>
       "Enter your phone number to complete your login as a ${role}";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
+    "AreYouSure": m0,
+    "Confirmation": MessageLookupByLibrary.simpleMessage(
+      "Confirmation of taking the medication!",
+    ),
     "aboutUs": MessageLookupByLibrary.simpleMessage("About Us"),
     "addNewMedicine": MessageLookupByLibrary.simpleMessage("Add new medicine"),
-    "addValue": m0,
+    "addValue": m1,
     "aiVoiceChat": MessageLookupByLibrary.simpleMessage("AI Voice chat"),
     "analysis": MessageLookupByLibrary.simpleMessage("Analysis"),
     "analysisDescription": MessageLookupByLibrary.simpleMessage(
@@ -46,8 +55,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "appBarTitle": MessageLookupByLibrary.simpleMessage(
       "We Need Some Info About You!",
     ),
-    "appointmentConfirmed": m1,
-    "appointmentConfirmedRange": m2,
+    "appointmentConfirmed": m2,
+    "appointmentConfirmedRange": m3,
     "arabic": MessageLookupByLibrary.simpleMessage("Arabic"),
     "archive": MessageLookupByLibrary.simpleMessage("Archive"),
     "askPatientToOpenQr": MessageLookupByLibrary.simpleMessage(
@@ -77,6 +86,9 @@ class MessageLookup extends MessageLookupByLibrary {
       "Please complete your profile",
     ),
     "completed": MessageLookupByLibrary.simpleMessage("Completed"),
+    "confirmed": MessageLookupByLibrary.simpleMessage(
+      "This medication has been confirmed to be taken.",
+    ),
     "congratulations": MessageLookupByLibrary.simpleMessage("Congratulations!"),
     "consultationDuration": MessageLookupByLibrary.simpleMessage(
       "Consultation Duration",
@@ -131,7 +143,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "firstName": MessageLookupByLibrary.simpleMessage("First Name"),
     "gender": MessageLookupByLibrary.simpleMessage("Gender"),
-    "hello": m3,
+    "hello": m4,
     "home": MessageLookupByLibrary.simpleMessage("Home"),
     "howCanIHelpYou": MessageLookupByLibrary.simpleMessage(
       "How can i help you",
@@ -145,11 +157,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "intervalInHours": MessageLookupByLibrary.simpleMessage(
       "Interval in hours:",
     ),
+    "itsTime": m5,
     "language": MessageLookupByLibrary.simpleMessage("Language"),
     "lastName": MessageLookupByLibrary.simpleMessage("Last Name"),
     "light": MessageLookupByLibrary.simpleMessage("Light"),
     "loading": MessageLookupByLibrary.simpleMessage("Loading . . . "),
-    "loginAs": m4,
+    "loginAs": m6,
     "logout": MessageLookupByLibrary.simpleMessage("Logout"),
     "male": MessageLookupByLibrary.simpleMessage("Male"),
     "medicalExamination": MessageLookupByLibrary.simpleMessage(
@@ -231,6 +244,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "submitButton": MessageLookupByLibrary.simpleMessage("Submit"),
     "suggestionsLoadingError": MessageLookupByLibrary.simpleMessage(
       "An error occurred while loading suggestions 😢",
+    ),
+    "takeTheMedicine": MessageLookupByLibrary.simpleMessage(
+      "Take The Medicine",
     ),
     "tapToScan": MessageLookupByLibrary.simpleMessage(
       "Tap to scan patient\'s QR code",

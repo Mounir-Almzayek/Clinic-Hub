@@ -1110,6 +1110,56 @@ class S {
       args: [],
     );
   }
+
+  /// `Take The Medicine`
+  String get takeTheMedicine {
+    return Intl.message(
+      'Take The Medicine',
+      name: 'takeTheMedicine',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `It's time to take {medicineName} `
+  String itsTime(Object medicineName) {
+    return Intl.message(
+      'It\'s time to take $medicineName ',
+      name: 'itsTime',
+      desc: '',
+      args: [medicineName],
+    );
+  }
+
+  /// `This medication has been confirmed to be taken.`
+  String get confirmed {
+    return Intl.message(
+      'This medication has been confirmed to be taken.',
+      name: 'confirmed',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Confirmation of taking the medication!`
+  String get Confirmation {
+    return Intl.message(
+      'Confirmation of taking the medication!',
+      name: 'Confirmation',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Are you sure you took the medication {medicineName} ?`
+  String AreYouSure(Object medicineName) {
+    return Intl.message(
+      'Are you sure you took the medication $medicineName ?',
+      name: 'AreYouSure',
+      desc: '',
+      args: [medicineName],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {
