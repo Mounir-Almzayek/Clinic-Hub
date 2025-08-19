@@ -193,14 +193,17 @@ class UserHomeScreen extends StatelessWidget {
                                                     med.rawStatus! ==
                                                         DoseStatus.skipped)&& State is! ConfirmMedLoading )
                                                 ? () {
-                                              final comfirmMedBloc = context.read<ConfirmMedBloc>();
+                                              final confirmMedBloc = context.read<ConfirmMedBloc>();
+                                              final medicationBloc = context.read<MedicationBloc>();
 
                                             showDialog(
                                                       context: context,
                                                       builder: (context) {
-                                                        return BlocProvider
-                                                            .value(
-                                                          value: comfirmMedBloc,
+                                                        return  MultiBlocProvider(
+                                                          providers: [
+                                                            BlocProvider.value(value: confirmMedBloc),
+                                                            BlocProvider.value(value: medicationBloc),
+                                                          ],
 
                                                           child: Dialog(
                                                             shape:

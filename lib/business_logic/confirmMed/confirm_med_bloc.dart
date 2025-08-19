@@ -15,7 +15,7 @@ class ConfirmMedBloc extends Bloc<ConfirmMedEvent, ConfirmMedState> {
   Future<void> _onLoad(ConfirmMed event, Emitter<ConfirmMedState> emit) async {
     await confirmMedRunner.run(
       task: (_) async {
-        return DailyMedicalInfoRepository.confirmTaken(id: event.med.id);
+        return DailyMedicalInfoRepository.confirmTaken(id: event.med.id!);
       },
       onStart: () {
         emit(ConfirmMedLoading());
@@ -34,7 +34,7 @@ class ConfirmMedBloc extends Bloc<ConfirmMedEvent, ConfirmMedState> {
               DateTime.now().add(Duration(hours: hoursToAdd));
 
           LocalNotificationService.scheduleNotification(
-            id: event.med.id,
+            id: event.med.id!,
             title: event.notificationTitle,
             body: event.notificationBody ,
             scheduledTime: scheduledTime,

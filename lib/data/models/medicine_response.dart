@@ -3,7 +3,7 @@ import '../../app/enums/dose_status.dart';
 
 class MedicineResponse {
   String name;
-  int id;
+  int? id;
   int totalNumberOfDoses;
   int theNumberOfDosesTaken;
   String theDifferenceBetweenDoses;
