@@ -155,7 +155,21 @@ class _PaymentDialogState extends State<PaymentDialog>
                       BlocConsumer<PaymentBloc, PaymentState>(
                         listener: (context, state) {
                           if (state is PaymentSuccess) {
-                            Navigator.of(context).pop('success');
+                            // Show success message in green
+                            ScaffoldMessenger.of(context).showSnackBar(
+                              SnackBar(
+                                content: Text(
+                                  state.message,
+                                  style: const TextStyle(color: Colors.white),
+                                ),
+                                backgroundColor: AppColors.darkGreen,
+                                duration: const Duration(seconds: 2),
+                              ),
+                            );
+                            // Close dialog after showing message
+                            Future.delayed(const Duration(seconds: 2), () {
+                              Navigator.of(context).pop('success');
+                            });
                           } else if (state is PaymentError) {
                             ScaffoldMessenger.of(context).showSnackBar(
                               SnackBar(
