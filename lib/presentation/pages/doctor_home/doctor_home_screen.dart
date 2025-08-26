@@ -6,7 +6,6 @@ import 'package:project1/business_logic/doctor_info/doctor_info_bloc.dart';
 import 'package:project1/business_logic/doctor_info/doctor_info_event.dart';
 import 'package:project1/business_logic/doctor_info/doctor_info_state.dart';
 import 'package:project1/generated/l10n.dart';
-import 'package:project1/presentation/widget/today_sessions_card.dart';
 import 'package:project1/presentation/widget/welcome_widget.dart';
 import '../../../app/routes/app_routes.dart';
 import '../../widget/big_round_button.dart';
@@ -81,11 +80,6 @@ class DoctorHomeScreen extends StatelessWidget {
                       return const SizedBox();
                     }
                   })),
-              SizedBox(height: 40.h),
-              const TodaySessionsCard(
-                totalSessions: 8,
-                completedSessions: 5,
-              ),
               SizedBox(height: 110.h),
               BigRoundButton(
                 iconPath: 'assets/qr_scan.svg',

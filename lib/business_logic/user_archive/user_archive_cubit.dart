@@ -91,6 +91,16 @@ class UserArchiveCubit extends Cubit<UserArchiveState> {
     );
   }
 
+  void removeAppointmentFromList(int appointmentId) {
+    final updatedUpcoming = state.upcomingAppointments
+        .where((appointment) => appointment.id != appointmentId)
+        .toList();
+
+    emit(state.copyWith(
+      upcomingAppointments: updatedUpcoming,
+    ));
+  }
+
   void changeStatus(AppointmentStatus status) {
     emit(state.copyWith(
       selectedStatus: status,

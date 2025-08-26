@@ -184,6 +184,12 @@ class MessageLookup extends MessageLookupByLibrary {
       "الرجاء إدخال جميع الأرقام الأربعة لرمز التحقق",
     ),
     "patient": MessageLookupByLibrary.simpleMessage("مريض"),
+    "payAtExamination": MessageLookupByLibrary.simpleMessage(
+      "ادفع عند المعاينة",
+    ),
+    "payNow": MessageLookupByLibrary.simpleMessage("ادفع الآن"),
+    "paymentFailed": MessageLookupByLibrary.simpleMessage("فشل في عملية الدفع"),
+    "paymentSuccess": MessageLookupByLibrary.simpleMessage("تم الدفع بنجاح"),
     "personalInfo": MessageLookupByLibrary.simpleMessage("المعلومات الشخصية"),
     "phoneEmpty": MessageLookupByLibrary.simpleMessage(
       "الرجاء إدخال رقم الهاتف",
@@ -198,6 +204,9 @@ class MessageLookup extends MessageLookupByLibrary {
       "تم إرسال الوصفة بنجاح",
     ),
     "previous": MessageLookupByLibrary.simpleMessage("السابق"),
+    "processingPayment": MessageLookupByLibrary.simpleMessage(
+      "جارٍ معالجة الدفع...",
+    ),
     "profile": MessageLookupByLibrary.simpleMessage("الحساب"),
     "progressWillBeSaved": MessageLookupByLibrary.simpleMessage(
       "سوف يتم حفظ تقدمك من اجل زياراتك المستقبلية",

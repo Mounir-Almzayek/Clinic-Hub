@@ -205,6 +205,14 @@ class MessageLookup extends MessageLookupByLibrary {
       "Please enter all 4 digits of the verification code",
     ),
     "patient": MessageLookupByLibrary.simpleMessage("Patient"),
+    "payAtExamination": MessageLookupByLibrary.simpleMessage(
+      "Pay at Examination",
+    ),
+    "payNow": MessageLookupByLibrary.simpleMessage("Pay Now"),
+    "paymentFailed": MessageLookupByLibrary.simpleMessage("Payment failed"),
+    "paymentSuccess": MessageLookupByLibrary.simpleMessage(
+      "Payment successful",
+    ),
     "personalInfo": MessageLookupByLibrary.simpleMessage(
       "Personal Information",
     ),
@@ -221,6 +229,9 @@ class MessageLookup extends MessageLookupByLibrary {
       "Prescription sent successfully",
     ),
     "previous": MessageLookupByLibrary.simpleMessage("Previous"),
+    "processingPayment": MessageLookupByLibrary.simpleMessage(
+      "Processing payment...",
+    ),
     "profile": MessageLookupByLibrary.simpleMessage("Profile"),
     "progressWillBeSaved": MessageLookupByLibrary.simpleMessage(
       "Your progress will be saved for future visits.",

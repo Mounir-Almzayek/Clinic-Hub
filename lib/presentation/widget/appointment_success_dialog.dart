@@ -10,7 +10,7 @@ class AppointmentSuccessDialog extends StatelessWidget {
   final String date;
   final String startTime;
   final String endTime;
-  final int? sessionCost;
+  final String sessionCost;
   final VoidCallback onDone;
 
   const AppointmentSuccessDialog(
@@ -20,7 +20,7 @@ class AppointmentSuccessDialog extends StatelessWidget {
       required this.startTime,
       required this.endTime,
       required this.onDone,
-      this.sessionCost});
+      required this.sessionCost});
 
   @override
   Widget build(BuildContext context) {
@@ -51,7 +51,7 @@ class AppointmentSuccessDialog extends StatelessWidget {
             SizedBox(height: 8.h),
             Text(
               appLocalizations.appointmentConfirmedRange(
-                  doctorName, date, startTime, endTime, sessionCost ?? 0),
+                  doctorName, date, startTime, endTime, sessionCost),
               textAlign: TextAlign.center,
               style: AppTextStyles.language(context).copyWith(
                 fontSize: 14.sp,

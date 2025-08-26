@@ -137,7 +137,11 @@ class _BalanceDialogState extends State<BalanceDialog>
                       ),
                       SizedBox(height: 24.h),
                       CustomGreenButton(
-                        onTap: () => context.pop(),
+                        onTap: () {
+                          if (mounted) {
+                            Navigator.of(context).pop();
+                          }
+                        },
                         isLoading: false,
                         buttonText: t.ok,
                       )

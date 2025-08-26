@@ -6,7 +6,7 @@ class DoctorsResponse {
   final String name;
   final String? bio;
   final SpecialityResponse speciality;
-  int? sessionCost;
+  String sessionCost;
 
   DoctorsResponse(
       {required this.id,
@@ -14,7 +14,7 @@ class DoctorsResponse {
       required this.name,
       required this.bio,
       required this.speciality,
-      this.sessionCost});
+      required this.sessionCost});
 
   factory DoctorsResponse.fromJson(Map<String, dynamic> json) {
     return DoctorsResponse(
@@ -24,6 +24,6 @@ class DoctorsResponse {
         bio: json['bio'] as String?,
         speciality: SpecialityResponse.fromJson(
             json['speciality'] as Map<String, dynamic>),
-        sessionCost: json['session_cost'] as int?);
+        sessionCost: json['session_cost'] as String);
   }
 }

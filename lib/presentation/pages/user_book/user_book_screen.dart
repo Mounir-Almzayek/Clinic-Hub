@@ -24,7 +24,7 @@ import '../../widget/selectable_hour.dart';
 import '../../widget/specialities_widget.dart';
 import 'package:intl/intl.dart';
 import '../../../data/models/booking_request.dart';
-import '../../widget/appointment_success_dialog.dart';
+import '../../widget/payment_dialog.dart';
 import '../../../app/styles/app_colors.dart';
 import '../../../app/styles/app_text_styles.dart';
 
@@ -194,7 +194,7 @@ class UserBookScreen extends StatelessWidget {
             ),
             SizedBox(height: 30.h),
             BlocConsumer<BookingBloc, BookingState>(
-              listener: (context, state) {
+              listener: (context, state) async {
                 if (state is BookingSuccess) {
                   final doctorName = doctorInfo.name;
                   final dayState = context.read<DayBloc>().state;
@@ -214,21 +214,19 @@ class UserBookScreen extends StatelessWidget {
                     startTime = selectedHour.start;
                     endTime = selectedHour.end;
                   }
-                  showDialog(
-                    context: context,
-                    barrierDismissible: false,
-                    builder: (context) => AppointmentSuccessDialog(
-                      doctorName: doctorName,
-                      date: date,
-                      startTime: startTime,
-                      endTime: endTime,
-                      sessionCost: doctorInfo.sessionCost,
-                      onDone: () {
-                        Navigator.of(context).pop(); // Close dialog
-                        Navigator.of(context).pop(); // Close booking page
-                      },
-                    ),
+                  final result = await showPaymentDialog(
+                    context,
+                    appointmentId: state.response.data['id'] ?? 0,
+                    doctorName: doctorName,
+                    date: date,
+                    startTime: startTime,
+                    endTime: endTime,
+                    sessionCost: doctorInfo.sessionCost,
                   );
+
+                  if (result == 'success' || result == 'payLater') {
+                    Navigator.of(context).pop();
+                  }
                 } else if (state is BookingFailure) {
                   ScaffoldMessenger.of(context).showSnackBar(
                     SnackBar(content: Text(state.message)),

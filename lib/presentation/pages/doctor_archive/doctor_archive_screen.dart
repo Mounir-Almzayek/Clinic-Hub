@@ -153,6 +153,13 @@ class _ArchiveList extends StatelessWidget {
                       return shouldDelete ?? false;
                     },
                     onDismissed: (_) {
+                      // Remove from list immediately
+                      context
+                          .read<DoctorArchiveCubit>()
+                          .removeAppointmentFromList(
+                            appointment.id,
+                          );
+                      // Send cancel request in background
                       context.read<DoctorArchiveCubit>().cancelAppointment(
                             appointmentId: appointment.id,
                           );

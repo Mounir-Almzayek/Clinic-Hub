@@ -1,5 +1,6 @@
 class PatientResponse {
   int id;
+  int? patientId;
   String firstName;
   String middleName;
   String lastName;
@@ -14,6 +15,7 @@ class PatientResponse {
 
   PatientResponse({
     required this.id,
+    this.patientId,
     required this.firstName,
     required this.middleName,
     required this.lastName,
@@ -22,14 +24,15 @@ class PatientResponse {
     required this.birthdate,
     required this.nationalNumber,
     required this.gender,
-    required dailyDosesNumber,
-    required takenDoses,
-    required balance,
+    this.dailyDosesNumber,
+    this.takenDoses,
+    this.balance,
   });
 
   factory PatientResponse.fromJson(Map<String, dynamic> json) =>
-      new PatientResponse(
+      PatientResponse(
         id: json["id"],
+        patientId: json["patient_id"],
         firstName: json["first_name"],
         middleName: json["middle_name"],
         lastName: json["last_name"],
@@ -40,7 +43,9 @@ class PatientResponse {
         gender: json["gender"],
         dailyDosesNumber: json["daily_doses_number"],
         takenDoses: json["taken_doses"],
-        balance: json["balance"],
+        balance: json["balance"] != null
+            ? (double.tryParse(json["balance"].toString()) ?? 0.0).toInt()
+            : null,
       );
 
   Map<String, dynamic> toJson() {

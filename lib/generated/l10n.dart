@@ -785,6 +785,51 @@ class S {
     );
   }
 
+  /// `Pay Now`
+  String get payNow {
+    return Intl.message('Pay Now', name: 'payNow', desc: '', args: []);
+  }
+
+  /// `Pay at Examination`
+  String get payAtExamination {
+    return Intl.message(
+      'Pay at Examination',
+      name: 'payAtExamination',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Payment successful`
+  String get paymentSuccess {
+    return Intl.message(
+      'Payment successful',
+      name: 'paymentSuccess',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Payment failed`
+  String get paymentFailed {
+    return Intl.message(
+      'Payment failed',
+      name: 'paymentFailed',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Processing payment...`
+  String get processingPayment {
+    return Intl.message(
+      'Processing payment...',
+      name: 'processingPayment',
+      desc: '',
+      args: [],
+    );
+  }
+
   /// `Your appointment with Dr. {doctor} is confirmed for {date} at {time}.`
   String appointmentConfirmed(Object doctor, Object date, Object time) {
     return Intl.message(

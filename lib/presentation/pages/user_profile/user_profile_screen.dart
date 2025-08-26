@@ -202,8 +202,6 @@ class UserProfileScreen extends StatelessWidget {
   }
 
   void showBalanceDialog(BuildContext context, int? balance) {
-    final effectiveBalance = balance ?? 0;
-
     showGeneralDialog(
       context: context,
       barrierDismissible: true,
@@ -211,7 +209,7 @@ class UserProfileScreen extends StatelessWidget {
       barrierColor: Colors.black.withValues(alpha: 0.5),
       transitionDuration: const Duration(milliseconds: 400),
       pageBuilder: (context, anim1, anim2) {
-        return BalanceDialog(balance: effectiveBalance);
+        return BalanceDialog(balance: balance);
       },
       transitionBuilder: (context, animation, secondaryAnimation, child) {
         return ScaleTransition(

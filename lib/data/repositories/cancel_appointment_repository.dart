@@ -6,10 +6,10 @@ class CancelAppointmentRepository {
     required int appointmentId,
   }) async {
     final request = APIRequest(
-      path: '/appointments/cancel',
+      path: '/patient/cancel/apointment',
       method: HTTPMethod.post,
       body: {
-        'appointment_id': appointmentId,
+        'Appointment_id': appointmentId,
       },
     );
     final response = await request.send();

@@ -10,7 +10,10 @@ class PatientInfoRepository {
     );
 
     final response = await request.send();
-    final  data = response.data ;
+    final data = response.data;
+    print("+++++++++++");
+    print(data["balance"]);
+    print(PatientResponse.fromJson(data).balance);
     return PatientResponse.fromJson(data);
   }
 }

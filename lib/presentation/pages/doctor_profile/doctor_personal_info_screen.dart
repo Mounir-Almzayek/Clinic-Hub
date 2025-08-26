@@ -43,17 +43,10 @@ class _DoctorPersonalInfoScreenState extends State<DoctorPersonalInfoScreen> {
               child: Column(
                 children: [
                   Container(
-                    width: 120.w,
-                    height: 120.w,
+                    width: 180.w,
+                    height: 180.w,
                     decoration: BoxDecoration(
                       shape: BoxShape.circle,
-                      boxShadow: [
-                        BoxShadow(
-                          color: AppColors.darkGreen.withValues(alpha: 0.3),
-                          blurRadius: 15,
-                          offset: const Offset(0, 5),
-                        ),
-                      ],
                     ),
                     child: ClipOval(
                       child: widget.doctorInfo.imageUrl.isNotEmpty
@@ -257,7 +250,7 @@ class _DoctorPersonalInfoScreenState extends State<DoctorPersonalInfoScreen> {
         context.read<DoctorImageUploadBloc>().add(
               UploadDoctorImage(
                 imagePath: image.path,
-                doctorId: widget.doctorInfo.id,
+                doctorId: widget.doctorInfo.doctorId,
               ),
             );
       }
