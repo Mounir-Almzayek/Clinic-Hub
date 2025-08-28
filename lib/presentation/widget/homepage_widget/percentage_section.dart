@@ -13,9 +13,7 @@ class PercentageSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // تحويل النسبة المئوية من 0-100 إلى 0-1
-    double normalizedPercentage = percentage / 100;
-    double completedPercentage = 1 - normalizedPercentage;
+    double completedPercentage = 1 - percentage;
 
     return Stack(
       children: [
@@ -23,9 +21,9 @@ class PercentageSection extends StatelessWidget {
           child: CircularPercentIndicator(
             radius: 110.r,
             animation: true,
-            animationDuration: 1400,
+            animationDuration: 1000,
             lineWidth: 36.w,
-            percent: normalizedPercentage,
+            percent: percentage,
             circularStrokeCap: CircularStrokeCap.butt,
             backgroundColor: AppColors.dark,
             progressColor: AppColors.darkGreen,
@@ -53,52 +51,50 @@ class PercentageSection extends StatelessWidget {
               ],
             );
           },
-          child: normalizedPercentage == 1.0
+          child: percentage == 1.0
               ? SizedBox(
-                  key: const ValueKey("completeText"),
-                  height: 260.h,
-                  width: double.infinity,
-                  child: Stack(
-                    children: [
-                      Positioned(
-                        top: 195.h,
-                        left: 0,
-                        right: 0,
-                        child: Center(
-                          child: CirculeContainer(
-                              percentage: percentage,
-                              offsetX: 0.0,
-                              offsetY: 6.0),
-                        ),
-                      ),
-                    ],
-                  ),
-                )
-              : SizedBox(
-                  key: const ValueKey("splitText"),
-                  height: 260.h,
-                  width: double.infinity,
-                  child: Stack(
-                    children: [
-                      Positioned(
-                        top: 85.h,
-                        left: 20.w,
-                        child: CirculeContainer(
-                            percentage: completedPercentage,
-                            offsetX: -6.0,
-                            offsetY: 0.0),
-                      ),
-                      Positioned(
-                        top: 85.h,
-                        right: 15.w,
-                        child: CirculeContainer(
-                            percentage: normalizedPercentage,
-                            offsetX: 6.0,
-                            offsetY: 0.0),
-                      ),
-                    ],
+            key: const ValueKey("completeText"),
+            height: 260.h,
+            width: double.infinity,
+            child: Stack(
+              children: [
+                Positioned(
+                  top: 195.h,
+                  left: 0,
+                  right: 0,
+                  child: Center(
+                    child: CirculeContainer(
+                        percentage: percentage,
+                        offsetX: 0.0,
+                        offsetY: 6.0),
                   ),
                 ),
+              ],
+            ),
+          )
+              : SizedBox(
+            key: const ValueKey("splitText"),
+            height: 260.h,
+            width: double.infinity,
+            child: Stack(
+              children: [
+                Positioned(
+                  top: 85.h,
+                  left: 20.w,
+                  child: CirculeContainer(
+                      percentage: completedPercentage, offsetX: -6.0, offsetY: 0.0),
+                ),
+                Positioned(
+                  top: 85.h,
+                  right: 15.w,
+                  child: CirculeContainer(
+                      percentage: percentage,
+                      offsetX: 6.0,
+                      offsetY: 0.0),
+                ),
+              ],
+            ),
+          ),
         ),
       ],
     );

@@ -85,31 +85,17 @@ class UserHomeScreen extends StatelessWidget {
             Expanded(
               child: ListView(
                 children: [
+                  SizedBox(height: 30.h),
                   BlocBuilder<PatientInfoBloc, PatientInfoState>(
                     builder: (context, state) {
                       if (state is PatientInfoLoaded) {
-                        return Column(
-                          children: [
-                            SizedBox(height: 30.h),
-                            PercentageSection(
-                              percentage: state.patientData.percentage(),
-                            ),
-                          ],
+                        return PercentageSection(
+                          percentage: state.patientData.percentage(),
                         );
                       } else if (state is PatientInfoLoading) {
-                        return Column(
-                          children: const [
-                            SizedBox(height: 30),
-                            PercentageSection(percentage: 0),
-                          ],
-                        );
+                        return PercentageSection(percentage: 0);
                       } else if (state is PatientInfoError) {
-                        return Column(
-                          children: const [
-                            SizedBox(height: 30),
-                            PercentageSection(percentage: 0),
-                          ],
-                        );
+                        return PercentageSection(percentage: 0);
                       }
                       return const SizedBox();
                     },
@@ -189,22 +175,32 @@ class UserHomeScreen extends StatelessWidget {
                                       child: CustomInfo(
                                         medicineResponse: med,
                                         onTap:
-                                            ((med.rawStatus! == DoseStatus.now ||
-                                                    med.rawStatus! ==
-                                                        DoseStatus.skipped)&& State is! ConfirmMedLoading )
+                                            ((med.rawStatus! ==
+                                                            DoseStatus.now ||
+                                                        med.rawStatus! ==
+                                                            DoseStatus
+                                                                .skipped) &&
+                                                    State is! ConfirmMedLoading)
                                                 ? () {
-                                              final confirmMedBloc = context.read<ConfirmMedBloc>();
-                                              final medicationBloc = context.read<MedicationBloc>();
+                                                    final confirmMedBloc =
+                                                        context.read<
+                                                            ConfirmMedBloc>();
+                                                    final medicationBloc =
+                                                        context.read<
+                                                            MedicationBloc>();
 
-                                            showDialog(
+                                                    showDialog(
                                                       context: context,
                                                       builder: (context) {
-                                                        return  MultiBlocProvider(
+                                                        return MultiBlocProvider(
                                                           providers: [
-                                                            BlocProvider.value(value: confirmMedBloc),
-                                                            BlocProvider.value(value: medicationBloc),
+                                                            BlocProvider.value(
+                                                                value:
+                                                                    confirmMedBloc),
+                                                            BlocProvider.value(
+                                                                value:
+                                                                    medicationBloc),
                                                           ],
-
                                                           child: Dialog(
                                                             shape:
                                                                 RoundedRectangleBorder(
@@ -232,7 +228,7 @@ class UserHomeScreen extends StatelessWidget {
                                                                     ScaffoldMessenger.of(
                                                                             context)
                                                                         .showSnackBar(
-                                                                       SnackBar(
+                                                                      SnackBar(
                                                                           content:
                                                                               Text(appLocalizations.confirmed)),
                                                                     );
@@ -258,7 +254,8 @@ class UserHomeScreen extends StatelessWidget {
                                                                           .min,
                                                                   children: [
                                                                     Text(
-                                                                      appLocalizations.Confirmation,
+                                                                      appLocalizations
+                                                                          .Confirmation,
                                                                       style: AppTextStyles.language(
                                                                               context)
                                                                           .copyWith(
@@ -274,17 +271,17 @@ class UserHomeScreen extends StatelessWidget {
                                                                         height:
                                                                             12.h),
                                                                     Text(
-                                                                      appLocalizations.AreYouSure(med.name),
+                                                                      appLocalizations
+                                                                          .AreYouSure(
+                                                                              med.name),
                                                                       textAlign:
                                                                           TextAlign
                                                                               .center,
-                                                                      style: AppTextStyles.language(
-                                                                              context)
-                                                                          .copyWith(
-                                                                        fontSize:
-                                                                            16.sp,
-                                                                        color:  AppColors.dark
-                                                                      ),
+                                                                      style: AppTextStyles.language(context).copyWith(
+                                                                          fontSize: 16
+                                                                              .sp,
+                                                                          color:
+                                                                              AppColors.dark),
                                                                     ),
                                                                     SizedBox(
                                                                         height:
@@ -296,20 +293,19 @@ class UserHomeScreen extends StatelessWidget {
                                                                           (context,
                                                                               state) {
                                                                         return CustomGreenButton(
-                                                                          buttonText:appLocalizations.ok,
+                                                                          buttonText:
+                                                                              appLocalizations.ok,
                                                                           isLoading:
                                                                               state is ConfirmMedLoading,
                                                                           onTap:
                                                                               () {
                                                                             context.read<ConfirmMedBloc>().add(
-                                                                                  ConfirmMed(med, appLocalizations.takeTheMedicine,
-                                                                                    appLocalizations.itsTime(med.name)),
+                                                                                  ConfirmMed(med, appLocalizations.takeTheMedicine, appLocalizations.itsTime(med.name)),
                                                                                 );
                                                                           },
                                                                         );
                                                                       },
                                                                     ),
-
                                                                   ],
                                                                 ),
                                                               ),
@@ -318,7 +314,7 @@ class UserHomeScreen extends StatelessWidget {
                                                         );
                                                       },
                                                     );
-                                              }
+                                                  }
                                                 : null,
                                       ));
                                 },
