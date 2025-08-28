@@ -91,11 +91,10 @@ class PatientResponse {
   }
 
   double percentage() {
-    double percentage;
-    if (dailyDosesNumber == null || dailyDosesNumber == null) {
+    if (dailyDosesNumber == null || takenDoses == null) {
       return 1.0;
     } else {
-      percentage = (takenDoses! / dailyDosesNumber!) * 100;
+      double percentage = (takenDoses! / dailyDosesNumber!);
       return percentage;
     }
   }

@@ -13,7 +13,9 @@ class PercentageSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    double completedPercentage = 1 - percentage;
+    // تحويل النسبة المئوية من 0-100 إلى 0-1
+    double normalizedPercentage = percentage / 100;
+    double completedPercentage = 1 - normalizedPercentage;
 
     return Stack(
       children: [
@@ -23,7 +25,7 @@ class PercentageSection extends StatelessWidget {
             animation: true,
             animationDuration: 1400,
             lineWidth: 36.w,
-            percent: percentage,
+            percent: normalizedPercentage,
             circularStrokeCap: CircularStrokeCap.butt,
             backgroundColor: AppColors.dark,
             progressColor: AppColors.darkGreen,
@@ -51,7 +53,7 @@ class PercentageSection extends StatelessWidget {
               ],
             );
           },
-          child: percentage == 1.0
+          child: normalizedPercentage == 1.0
               ? SizedBox(
                   key: const ValueKey("completeText"),
                   height: 260.h,
@@ -82,13 +84,15 @@ class PercentageSection extends StatelessWidget {
                         top: 85.h,
                         left: 20.w,
                         child: CirculeContainer(
-                            percentage: completedPercentage, offsetX: -6.0, offsetY: 0.0),
+                            percentage: completedPercentage,
+                            offsetX: -6.0,
+                            offsetY: 0.0),
                       ),
                       Positioned(
                         top: 85.h,
                         right: 15.w,
                         child: CirculeContainer(
-                            percentage: percentage,
+                            percentage: normalizedPercentage,
                             offsetX: 6.0,
                             offsetY: 0.0),
                       ),
