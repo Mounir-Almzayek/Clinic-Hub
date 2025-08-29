@@ -25,7 +25,10 @@ class ExaminationRepository {
       'medicines': examinationRequest.medicines.map((m) => m.toJson()).toList(),
     };
     if (examinationRequest.sessionId != null) {
-      body['session_id'] = examinationRequest.sessionId;
+      body['appointment_id'] = examinationRequest.sessionId;
+
+      print("DEBUG: Sending appointment_id: ${examinationRequest.sessionId}");
+      print("DEBUG: Full body: $body");
 
       final request = APIRequest(
         path: '/examination/add_examination_by_apointment_id',
