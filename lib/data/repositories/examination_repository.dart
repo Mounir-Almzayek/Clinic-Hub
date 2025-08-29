@@ -27,9 +27,6 @@ class ExaminationRepository {
     if (examinationRequest.sessionId != null) {
       body['appointment_id'] = examinationRequest.sessionId;
 
-      print("DEBUG: Sending appointment_id: ${examinationRequest.sessionId}");
-      print("DEBUG: Full body: $body");
-
       final request = APIRequest(
         path: '/examination/add_examination_by_apointment_id',
         method: HTTPMethod.post,
