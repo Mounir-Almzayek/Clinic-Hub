@@ -166,6 +166,8 @@
   "confirmed": "تم تأكيد أخذ الدواء .",
   "Confirmation": "تأكيد أخذ الدواء!",
   "AreYouSure": "هل أنت متأكد أنك أخذت {medicineName} ؟",
+  "paid": "مدفوع",
+  "unpaid": "غير مدفوع",
   "payNow": "ادفع الآن",
   "payAtExamination": "ادفع عند المعاينة",
   "paymentSuccess": "تم الدفع بنجاح",

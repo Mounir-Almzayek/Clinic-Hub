@@ -9,6 +9,8 @@ class DoctorArchiveState {
   final bool isCancelling;
   final bool hasMore;
   final int currentPage;
+  final String? cancelMessage;
+  final bool showCancelMessage;
 
   DoctorArchiveState({
     required this.selectedStatus,
@@ -18,6 +20,8 @@ class DoctorArchiveState {
     required this.isCancelling,
     required this.hasMore,
     required this.currentPage,
+    this.cancelMessage,
+    this.showCancelMessage = false,
   });
 
   factory DoctorArchiveState.initial() {
@@ -29,6 +33,8 @@ class DoctorArchiveState {
       isCancelling: false,
       hasMore: true,
       currentPage: 1,
+      cancelMessage: null,
+      showCancelMessage: false,
     );
   }
 
@@ -46,6 +52,8 @@ class DoctorArchiveState {
     bool? isCancelling,
     bool? hasMore,
     int? currentPage,
+    String? cancelMessage,
+    bool? showCancelMessage,
   }) {
     return DoctorArchiveState(
       selectedStatus: selectedStatus ?? this.selectedStatus,
@@ -56,6 +64,8 @@ class DoctorArchiveState {
       isCancelling: isCancelling ?? this.isCancelling,
       hasMore: hasMore ?? this.hasMore,
       currentPage: currentPage ?? this.currentPage,
+      cancelMessage: cancelMessage ?? this.cancelMessage,
+      showCancelMessage: showCancelMessage ?? this.showCancelMessage,
     );
   }
 }

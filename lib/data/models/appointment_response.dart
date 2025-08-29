@@ -5,6 +5,8 @@ class AppointmentResponse {
   final String doctorName;
   final String patientName;
   final String date;
+  final String startTime;
+  final bool paid;
   final RecipeResponse recipe;
   final String status;
 
@@ -13,6 +15,8 @@ class AppointmentResponse {
     this.doctorName,
     this.patientName,
     this.date,
+    this.startTime,
+    this.paid,
     this.recipe,
     this.status,
   );
@@ -23,6 +27,8 @@ class AppointmentResponse {
       json['doctorName'] as String,
       json['patientName'] as String,
       json['date'] as String,
+      json['start_time'] as String,
+      json['paid'] as bool,
       RecipeResponse.fromJson(json['recipe'] as Map<String, dynamic>),
       json['status'] as String,
     );

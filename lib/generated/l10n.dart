@@ -785,6 +785,16 @@ class S {
     );
   }
 
+  /// `Paid`
+  String get paid {
+    return Intl.message('Paid', name: 'paid', desc: '', args: []);
+  }
+
+  /// `Unpaid`
+  String get unpaid {
+    return Intl.message('Unpaid', name: 'unpaid', desc: '', args: []);
+  }
+
   /// `Pay Now`
   String get payNow {
     return Intl.message('Pay Now', name: 'payNow', desc: '', args: []);

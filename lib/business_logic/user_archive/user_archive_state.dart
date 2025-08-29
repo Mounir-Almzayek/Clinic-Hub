@@ -9,6 +9,8 @@ class UserArchiveState {
   final bool isCancelling;
   final bool hasMore;
   final int currentPage;
+  final String? cancelMessage;
+  final bool showCancelMessage;
 
   UserArchiveState({
     required this.selectedStatus,
@@ -18,6 +20,8 @@ class UserArchiveState {
     required this.isCancelling,
     required this.hasMore,
     required this.currentPage,
+    this.cancelMessage,
+    this.showCancelMessage = false,
   });
 
   factory UserArchiveState.initial() {
@@ -29,6 +33,8 @@ class UserArchiveState {
       isCancelling: false,
       hasMore: true,
       currentPage: 1,
+      cancelMessage: null,
+      showCancelMessage: false,
     );
   }
 
@@ -46,6 +52,8 @@ class UserArchiveState {
     bool? isCancelling,
     bool? hasMore,
     int? currentPage,
+    String? cancelMessage,
+    bool? showCancelMessage,
   }) {
     return UserArchiveState(
       selectedStatus: selectedStatus ?? this.selectedStatus,
@@ -56,6 +64,8 @@ class UserArchiveState {
       isCancelling: isCancelling ?? this.isCancelling,
       hasMore: hasMore ?? this.hasMore,
       currentPage: currentPage ?? this.currentPage,
+      cancelMessage: cancelMessage ?? this.cancelMessage,
+      showCancelMessage: showCancelMessage ?? this.showCancelMessage,
     );
   }
 }

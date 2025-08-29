@@ -204,6 +204,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "otpIncomplete": MessageLookupByLibrary.simpleMessage(
       "Please enter all 4 digits of the verification code",
     ),
+    "paid": MessageLookupByLibrary.simpleMessage("Paid"),
     "patient": MessageLookupByLibrary.simpleMessage("Patient"),
     "payAtExamination": MessageLookupByLibrary.simpleMessage(
       "Pay at Examination",
@@ -268,6 +269,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "unauthorizedRole": MessageLookupByLibrary.simpleMessage(
       "Sorry, you don\'t have permission to access with this role",
     ),
+    "unpaid": MessageLookupByLibrary.simpleMessage("Unpaid"),
     "upcoming": MessageLookupByLibrary.simpleMessage("Upcoming"),
     "uploadAnalysisImage": MessageLookupByLibrary.simpleMessage(
       "Upload analysis image",

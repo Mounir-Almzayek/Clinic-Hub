@@ -183,6 +183,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "otpIncomplete": MessageLookupByLibrary.simpleMessage(
       "الرجاء إدخال جميع الأرقام الأربعة لرمز التحقق",
     ),
+    "paid": MessageLookupByLibrary.simpleMessage("مدفوع"),
     "patient": MessageLookupByLibrary.simpleMessage("مريض"),
     "payAtExamination": MessageLookupByLibrary.simpleMessage(
       "ادفع عند المعاينة",
@@ -237,6 +238,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "unauthorizedRole": MessageLookupByLibrary.simpleMessage(
       "عذراً، ليس لديك الصلاحية للوصول بهذا الدور",
     ),
+    "unpaid": MessageLookupByLibrary.simpleMessage("غير مدفوع"),
     "upcoming": MessageLookupByLibrary.simpleMessage("القادم"),
     "uploadAnalysisImage": MessageLookupByLibrary.simpleMessage(
       "ارفع صورة التحليل",

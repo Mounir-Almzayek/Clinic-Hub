@@ -98,6 +98,8 @@
   "unauthorizedRole": "Sorry, you don't have permission to access with this role",
   "aiVoiceChat": "AI Voice chat",
   "congratulations": "Congratulations!",
+  "paid": "Paid",
+  "unpaid": "Unpaid",
   "payNow": "Pay Now",
   "payAtExamination": "Pay at Examination",
   "paymentSuccess": "Payment successful",

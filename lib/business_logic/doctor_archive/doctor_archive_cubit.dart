@@ -72,21 +72,21 @@ class DoctorArchiveCubit extends Cubit<DoctorArchiveState> {
         emit(state.copyWith(isCancelling: true));
       },
       onSuccess: (response) {
-        if (response.success == true) {
-          final updatedUpcoming = state.upcomingAppointments
-              .where((appointment) => appointment.id != appointmentId)
-              .toList();
+        emit(state.copyWith(isCancelling: false));
 
+        // عرض رسالة النجاح من الباك إند
+        if (response.success == true) {
+          print("رسالة الإلغاء: ${response.message}");
+          // إرسال الرسالة للعرض في UI
           emit(state.copyWith(
-            upcomingAppointments: updatedUpcoming,
-            isCancelling: false,
+            cancelMessage: response.message,
+            showCancelMessage: true,
           ));
-        } else {
-          emit(state.copyWith(isCancelling: false));
         }
       },
       onError: (error) {
         emit(state.copyWith(isCancelling: false));
+        print("خطأ في إلغاء الموعد: $error");
       },
     );
   }
@@ -114,5 +114,12 @@ class DoctorArchiveCubit extends Cubit<DoctorArchiveState> {
   void cancelRequests() {
     _runner.cancel();
     _cancelRunner.cancel();
+  }
+
+  void resetCancelMessage() {
+    emit(state.copyWith(
+      showCancelMessage: false,
+      cancelMessage: null,
+    ));
   }
 }

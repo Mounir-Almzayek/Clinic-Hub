@@ -5,6 +5,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:project1/app/routes/app_routes.dart';
 import 'package:project1/app/styles/app_colors.dart';
+import 'package:project1/app/styles/app_text_styles.dart';
 import 'package:project1/business_logic/doctor_archive/doctor_archive_cubit.dart';
 import 'package:project1/business_logic/doctor_archive/doctor_archive_state.dart';
 import 'package:project1/presentation/widget/custom_search_field.dart';
@@ -75,7 +76,32 @@ class _ArchiveList extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return BlocBuilder<DoctorArchiveCubit, DoctorArchiveState>(
+    return BlocListener<DoctorArchiveCubit, DoctorArchiveState>(
+        listener: (context, state) {
+      // عرض رسالة الإلغاء من الباك إند
+      if (state.showCancelMessage && state.cancelMessage != null) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(
+              state.cancelMessage!,
+              style: AppTextStyles.language(context).copyWith(
+                color: Colors.white,
+                fontSize: 14.sp,
+              ),
+            ),
+            backgroundColor: AppColors.darkGreen,
+            duration: const Duration(seconds: 3),
+            behavior: SnackBarBehavior.floating,
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(10.r),
+            ),
+          ),
+        );
+
+        // إعادة تعيين الرسالة
+        context.read<DoctorArchiveCubit>().resetCancelMessage();
+      }
+    }, child: BlocBuilder<DoctorArchiveCubit, DoctorArchiveState>(
       builder: (context, state) {
         final isUpcoming = isUpcomingTab;
         final isLoading = state.isLoading;
@@ -120,6 +146,9 @@ class _ArchiveList extends StatelessWidget {
               final appointmentCard = AppointmentCard(
                 name: appointment.patientName,
                 date: appointment.date,
+                startTime: appointment.startTime,
+                paid:
+                    appointment.status != "finished" ? appointment.paid : null,
                 onTap:
                     (isUpcoming && isToday && appointment.status == "upcoming")
                         ? () {
@@ -153,13 +182,13 @@ class _ArchiveList extends StatelessWidget {
                       return shouldDelete ?? false;
                     },
                     onDismissed: (_) {
-                      // Remove from list immediately
+                      // إزالة العنصر من القائمة فوراً
                       context
                           .read<DoctorArchiveCubit>()
                           .removeAppointmentFromList(
                             appointment.id,
                           );
-                      // Send cancel request in background
+                      // إرسال طلب الإلغاء في الخلفية
                       context.read<DoctorArchiveCubit>().cancelAppointment(
                             appointmentId: appointment.id,
                           );
@@ -192,6 +221,6 @@ class _ArchiveList extends StatelessWidget {
           ),
         );
       },
-    );
+    ));
   }
 }

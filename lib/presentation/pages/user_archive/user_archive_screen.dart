@@ -5,6 +5,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:project1/app/routes/app_routes.dart';
 import 'package:project1/app/styles/app_colors.dart';
+import 'package:project1/app/styles/app_text_styles.dart';
 import 'package:project1/business_logic/user_archive/user_archive_cubit.dart';
 import 'package:project1/business_logic/user_archive/user_archive_state.dart';
 import 'package:project1/presentation/widget/custom_search_field.dart';
@@ -64,118 +65,149 @@ class _ArchiveList extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return BlocBuilder<UserArchiveCubit, UserArchiveState>(
-      builder: (context, state) {
-        final isUpcoming = isUpcomingTab;
-        final isLoading = state.isLoading;
-        final appointments = isUpcoming
-            ? state.upcomingAppointments
-            : state.completedAppointments;
-
-        if (isLoading && appointments.isEmpty) {
-          return const Center(child: Loader());
-        } else if (appointments.isEmpty) {
-          return EmptyStateWidget(
-            state: isUpcoming
-                ? EmptyState.noAppointments
-                : EmptyState.noPreviousMedicalRecord,
+    return BlocListener<UserArchiveCubit, UserArchiveState>(
+      listener: (context, state) {
+        if (state.showCancelMessage && state.cancelMessage != null) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(
+              content: Text(
+                state.cancelMessage!,
+                style: AppTextStyles.language(context).copyWith(
+                  color: Colors.white,
+                  fontSize: 14.sp,
+                ),
+              ),
+              backgroundColor: AppColors.darkGreen,
+              duration: const Duration(seconds: 3),
+              behavior: SnackBarBehavior.floating,
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(10.r),
+              ),
+            ),
           );
+
+          // إعادة تعيين الرسالة
+          context.read<UserArchiveCubit>().resetCancelMessage();
         }
+      },
+      child: BlocBuilder<UserArchiveCubit, UserArchiveState>(
+        builder: (context, state) {
+          final isUpcoming = isUpcomingTab;
+          final isLoading = state.isLoading;
+          final appointments = isUpcoming
+              ? state.upcomingAppointments
+              : state.completedAppointments;
 
-        return NotificationListener<ScrollNotification>(
-          onNotification: (notification) {
-            if (notification is ScrollUpdateNotification) {
-              final metrics = notification.metrics;
-              final nearBottom =
-                  metrics.pixels >= metrics.maxScrollExtent - 100;
-              if (nearBottom && !state.isLoading && state.hasMore) {
-                context.read<UserArchiveCubit>().fetchAppointments();
+          if (isLoading && appointments.isEmpty) {
+            return const Center(child: Loader());
+          } else if (appointments.isEmpty) {
+            return EmptyStateWidget(
+              state: isUpcoming
+                  ? EmptyState.noAppointments
+                  : EmptyState.noPreviousMedicalRecord,
+            );
+          }
+
+          return NotificationListener<ScrollNotification>(
+            onNotification: (notification) {
+              if (notification is ScrollUpdateNotification) {
+                final metrics = notification.metrics;
+                final nearBottom =
+                    metrics.pixels >= metrics.maxScrollExtent - 100;
+                if (nearBottom && !state.isLoading && state.hasMore) {
+                  context.read<UserArchiveCubit>().fetchAppointments();
+                }
               }
-            }
-            return false;
-          },
-          child: ListView.builder(
-            itemCount: appointments.length + (isLoading ? 1 : 0),
-            itemBuilder: (context, index) {
-              if (index >= appointments.length) {
-                return Padding(
-                  padding: EdgeInsets.symmetric(vertical: 16.h),
-                  child: const Center(child: Loader()),
+              return false;
+            },
+            child: ListView.builder(
+              itemCount: appointments.length + (isLoading ? 1 : 0),
+              itemBuilder: (context, index) {
+                if (index >= appointments.length) {
+                  return Padding(
+                    padding: EdgeInsets.symmetric(vertical: 16.h),
+                    child: const Center(child: Loader()),
+                  );
+                }
+                final appointment = appointments[index];
+                final appointmentCard = AppointmentCard(
+                  name: appointment.doctorName,
+                  date: appointment.date,
+                  startTime: appointment.startTime,
+                  paid: appointment.status != "finished"
+                      ? appointment.paid
+                      : null,
+                  onTap: appointment.status == "finished"
+                      ? () {
+                          context.pushNamed(
+                            Routes.userRecipeDetails,
+                            extra: appointment.recipe,
+                          );
+                        }
+                      : null,
                 );
-              }
-              final appointment = appointments[index];
-              final appointmentCard = AppointmentCard(
-                name: appointment.doctorName,
-                date: appointment.date,
-                onTap: appointment.status == "finished"
-                    ? () {
-                        context.pushNamed(
-                          Routes.userRecipeDetails,
-                          extra: appointment.recipe,
-                        );
-                      }
-                    : null,
-              );
 
-              if (isUpcoming) {
-                final isRtl =
-                    Localizations.localeOf(context).languageCode == 'ar';
+                if (isUpcoming) {
+                  final isRtl =
+                      Localizations.localeOf(context).languageCode == 'ar';
+                  return Padding(
+                    padding: EdgeInsets.only(bottom: 15.h),
+                    child: Dismissible(
+                      key: ValueKey(appointment.doctorName + appointment.date),
+                      direction: DismissDirection.endToStart,
+                      confirmDismiss: (_) async {
+                        final bool? shouldDelete = await showDialog<bool>(
+                          context: context,
+                          builder: (context) => DeleteConfirmationDialog(
+                            onConfirm: () {
+                              Navigator.of(context).pop(true);
+                            },
+                          ),
+                        );
+                        return shouldDelete ?? false;
+                      },
+                      onDismissed: (_) {
+                        // إزالة العنصر من القائمة فوراً
+                        context
+                            .read<UserArchiveCubit>()
+                            .removeAppointmentFromList(
+                              appointment.id,
+                            );
+                        // إرسال طلب الإلغاء في الخلفية
+                        context.read<UserArchiveCubit>().cancelAppointment(
+                              appointmentId: appointment.id,
+                            );
+                      },
+                      background: Container(
+                        alignment: isRtl
+                            ? Alignment.centerLeft
+                            : Alignment.centerRight,
+                        padding: EdgeInsets.symmetric(horizontal: 20.w),
+                        decoration: BoxDecoration(
+                          color: AppColors.red,
+                          borderRadius: BorderRadius.circular(16.r),
+                        ),
+                        child: SvgPicture.asset(
+                          'assets/trash-2.svg',
+                          width: 24.w,
+                          height: 24.h,
+                          colorFilter: const ColorFilter.mode(
+                              Colors.white, BlendMode.srcIn),
+                        ),
+                      ),
+                      child: appointmentCard,
+                    ),
+                  );
+                }
                 return Padding(
                   padding: EdgeInsets.only(bottom: 15.h),
-                  child: Dismissible(
-                    key: ValueKey(appointment.doctorName + appointment.date),
-                    direction: DismissDirection.endToStart,
-                    confirmDismiss: (_) async {
-                      final bool? shouldDelete = await showDialog<bool>(
-                        context: context,
-                        builder: (context) => DeleteConfirmationDialog(
-                          onConfirm: () {
-                            Navigator.of(context).pop(true);
-                          },
-                        ),
-                      );
-                      return shouldDelete ?? false;
-                    },
-                    onDismissed: (_) {
-                      // Remove from list immediately
-                      context
-                          .read<UserArchiveCubit>()
-                          .removeAppointmentFromList(
-                            appointment.id,
-                          );
-                      // Send cancel request in background
-                      context.read<UserArchiveCubit>().cancelAppointment(
-                            appointmentId: appointment.id,
-                          );
-                    },
-                    background: Container(
-                      alignment:
-                          isRtl ? Alignment.centerLeft : Alignment.centerRight,
-                      padding: EdgeInsets.symmetric(horizontal: 20.w),
-                      decoration: BoxDecoration(
-                        color: AppColors.red,
-                        borderRadius: BorderRadius.circular(16.r),
-                      ),
-                      child: SvgPicture.asset(
-                        'assets/trash-2.svg',
-                        width: 24.w,
-                        height: 24.h,
-                        colorFilter: const ColorFilter.mode(
-                            Colors.white, BlendMode.srcIn),
-                      ),
-                    ),
-                    child: appointmentCard,
-                  ),
+                  child: appointmentCard,
                 );
-              }
-              return Padding(
-                padding: EdgeInsets.only(bottom: 15.h),
-                child: appointmentCard,
-              );
-            },
-          ),
-        );
-      },
+              },
+            ),
+          );
+        },
+      ),
     );
   }
 }

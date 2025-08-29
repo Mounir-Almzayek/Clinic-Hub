@@ -48,7 +48,7 @@ class DeleteConfirmationDialog extends StatelessWidget {
             ),
             SizedBox(height: 50.h),
             ElevatedButton(
-              onPressed:onConfirm,
+              onPressed: onConfirm,
               style: ElevatedButton.styleFrom(
                 backgroundColor: AppColors.dark,
                 minimumSize: Size(220.w, 48.h),
@@ -58,7 +58,7 @@ class DeleteConfirmationDialog extends StatelessWidget {
               ),
               child: Text(
                 appLocalizations.done,
-                style: TextStyle(
+                style: AppTextStyles.language(context).copyWith(
                   color: Colors.white,
                   fontSize: 16.sp,
                 ),
