@@ -7,7 +7,7 @@ class MedicineResponse {
   int totalNumberOfDoses;
   int theNumberOfDosesTaken;
   String theDifferenceBetweenDoses;
-  String lastTimeTaken;
+  String? lastTimeTaken;
 
   String? expectedTime;
   DoseStatus? rawStatus;
@@ -18,7 +18,7 @@ class MedicineResponse {
     required this.totalNumberOfDoses,
     required this.theNumberOfDosesTaken,
     required this.theDifferenceBetweenDoses,
-    required this.lastTimeTaken,
+    this.lastTimeTaken,
     this.expectedTime,
     this.rawStatus,
   });
@@ -34,17 +34,16 @@ class MedicineResponse {
       );
 
   Map<String, dynamic> toJson() => {
-    "name": name,
-    "id": id,
-    "totalNumberOfDoses": totalNumberOfDoses,
-    "TheNumberOfDosesTaken": theNumberOfDosesTaken,
-    "TheDifferenceBetweenDoses": theDifferenceBetweenDoses,
-    "LastTimeTaken": lastTimeTaken,
-    "expectedTime": expectedTime,
-    "rawStatus": rawStatus?.name,
-  };
+        "name": name,
+        "id": id,
+        "totalNumberOfDoses": totalNumberOfDoses,
+        "TheNumberOfDosesTaken": theNumberOfDosesTaken,
+        "TheDifferenceBetweenDoses": theDifferenceBetweenDoses,
+        "LastTimeTaken": lastTimeTaken,
+        "expectedTime": expectedTime,
+        "rawStatus": rawStatus?.name,
+      };
 
-  /// إرجاع كل مواعيد الجرعات المتوقعة لليوم
   List<String> getDoseTimesForDay() {
     List<String> doseTimes = [];
     int intervalHours = int.parse(theDifferenceBetweenDoses);
@@ -56,9 +55,10 @@ class MedicineResponse {
     // نسخة مؤقتة من lastTimeTaken أو الآن
     DateTime now = DateTime.now();
     print(lastTimeTaken);
-    DateTime lastTakenTemp = lastTimeTaken != "لم يأخذ أي جرعة بعد"
-        ? DateTime.parse(lastTimeTaken)
-        : now;
+    DateTime lastTakenTemp =
+        lastTimeTaken != "لم يأخذ أي جرعة بعد" && lastTimeTaken != null
+            ? DateTime.parse(lastTimeTaken!)
+            : now;
 
     DateTime nextDoseTime = lastTakenTemp;
 
@@ -116,13 +116,12 @@ class MedicineResponse {
         theNumberOfDosesTaken: theNumberOfDosesTaken,
         theDifferenceBetweenDoses: theDifferenceBetweenDoses,
         lastTimeTaken: lastTimeTaken,
-        expectedTime: DateFormat('HH:mm', 'en').format(
-            DateTime(now.year, now.month, now.day, expectedMinutes ~/ 60, expectedMinutes % 60)),
+        expectedTime: DateFormat('HH:mm', 'en').format(DateTime(now.year,
+            now.month, now.day, expectedMinutes ~/ 60, expectedMinutes % 60)),
         rawStatus: status,
       ));
     }
 
     return result;
   }
-
 }

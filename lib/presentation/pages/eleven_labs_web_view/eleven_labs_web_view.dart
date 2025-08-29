@@ -14,7 +14,7 @@ class _ElevenLabsWebViewState extends State<ElevenLabsWebView> {
 
   @override
   Widget build(BuildContext context) {
-    final userName = "John";
+    final userName = "Mounir";
     return Scaffold(
       appBar: CustomAppBar(
         title: S.of(context).aiVoiceChat,

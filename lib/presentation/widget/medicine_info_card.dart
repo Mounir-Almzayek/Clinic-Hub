@@ -63,14 +63,14 @@ class MedicineInfoCard extends StatelessWidget {
                   ),
                 ),
                 Text(
-                  "${medicine.theNumberOfDosesTaken}" +" dose out of " + "${medicine.totalNumberOfDoses}" + " was taken.",
+                  "${medicine.theNumberOfDosesTaken} ${appLocalizations.dose} ${appLocalizations.outOf} ${medicine.totalNumberOfDoses} ${appLocalizations.wasTaken}",
                   style: AppTextStyles.language(context).copyWith(
                     fontSize: 14.sp,
                     color: AppColors.mediumGray,
                   ),
                 ),
                 Text(
-                  "Interval in " + "${medicine.theDifferenceBetweenDoses}" + " hours",
+                  "${appLocalizations.intervalIn} ${medicine.theDifferenceBetweenDoses} ${appLocalizations.hours}",
                   style: AppTextStyles.language(context).copyWith(
                     fontSize: 14.sp,
                     color: AppColors.mediumGray,

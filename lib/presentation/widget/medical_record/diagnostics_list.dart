@@ -48,7 +48,7 @@ class DiagnosticsList extends StatelessWidget {
                   Padding(
                     padding: EdgeInsets.only(left: 25.w, right: 25.w),
                     child: Text(
-                      '• ${item.name}${item.status != null ? ' (${item.status})' : ''}',
+                      '${item.name}${item.status != null ? ' (${item.status})' : ''}',
                       style: AppTextStyles.language(context)
                           .copyWith(color: AppColors.mediumGray),
                     ),

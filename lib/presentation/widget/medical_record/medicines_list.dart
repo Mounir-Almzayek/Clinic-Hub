@@ -42,13 +42,13 @@ class MedicinesList extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   ProfileTabs(
-                    svgPath: 'assets/medicine.svg',
+                    svgPath: 'assets/Pharmacy Symbol.svg',
                     title: appLocalizations.medicine,
                   ),
                   Padding(
                     padding: EdgeInsets.only(left: 25.w, right: 25.w),
                     child: Text(
-                      '• ${item.name} — ${item.totalNumberOfDoses} / ${item.theNumberOfDosesTaken} (${item.theDifferenceBetweenDoses}h)',
+                      '${item.name} — ${item.theNumberOfDosesTaken} ${appLocalizations.outOf} ${item.totalNumberOfDoses} ${appLocalizations.dose} (${item.theDifferenceBetweenDoses} ${appLocalizations.hours})',
                       style: AppTextStyles.language(context)
                           .copyWith(color: AppColors.mediumGray),
                     ),

@@ -6,7 +6,7 @@ class AppointmentResponse {
   final String patientName;
   final String date;
   final String startTime;
-  final bool paid;
+  final bool? paid;
   final RecipeResponse recipe;
   final String status;
 
@@ -28,7 +28,7 @@ class AppointmentResponse {
       json['patientName'] as String,
       json['date'] as String,
       json['start_time'] as String,
-      json['paid'] as bool,
+      json['paid'] as bool?,
       RecipeResponse.fromJson(json['recipe'] as Map<String, dynamic>),
       json['status'] as String,
     );

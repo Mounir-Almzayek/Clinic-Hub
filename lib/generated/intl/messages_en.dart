@@ -99,6 +99,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "doctor": MessageLookupByLibrary.simpleMessage("Doctor"),
     "doctorDetail": MessageLookupByLibrary.simpleMessage("Doctor Detail"),
     "done": MessageLookupByLibrary.simpleMessage("Done"),
+    "dose": MessageLookupByLibrary.simpleMessage("dose"),
     "drug": MessageLookupByLibrary.simpleMessage("Drug"),
     "english": MessageLookupByLibrary.simpleMessage("English"),
     "enterAnalysisDescription": MessageLookupByLibrary.simpleMessage(
@@ -145,6 +146,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "gender": MessageLookupByLibrary.simpleMessage("Gender"),
     "hello": m4,
     "home": MessageLookupByLibrary.simpleMessage("Home"),
+    "hours": MessageLookupByLibrary.simpleMessage("hours"),
     "howCanIHelpYou": MessageLookupByLibrary.simpleMessage(
       "How can i help you",
     ),
@@ -154,6 +156,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "imageUploaded": MessageLookupByLibrary.simpleMessage(
       "Image uploaded successfully",
     ),
+    "intervalIn": MessageLookupByLibrary.simpleMessage("Interval in"),
     "intervalInHours": MessageLookupByLibrary.simpleMessage(
       "Interval in hours:",
     ),
@@ -205,6 +208,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "otpIncomplete": MessageLookupByLibrary.simpleMessage(
       "Please enter all 4 digits of the verification code",
     ),
+    "outOf": MessageLookupByLibrary.simpleMessage("out of"),
     "paid": MessageLookupByLibrary.simpleMessage("Paid"),
     "patient": MessageLookupByLibrary.simpleMessage("Patient"),
     "payAtExamination": MessageLookupByLibrary.simpleMessage(
@@ -289,6 +293,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Verification successful",
     ),
     "waiting": MessageLookupByLibrary.simpleMessage("Waiting"),
+    "wasTaken": MessageLookupByLibrary.simpleMessage("was taken"),
     "youWantToLogOut": MessageLookupByLibrary.simpleMessage(
       "Are you sure you want to log out? ",
     ),

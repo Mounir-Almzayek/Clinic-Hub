@@ -88,6 +88,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "doctor": MessageLookupByLibrary.simpleMessage("طبيب"),
     "doctorDetail": MessageLookupByLibrary.simpleMessage("معلومات الطبيب"),
     "done": MessageLookupByLibrary.simpleMessage("تأكيد"),
+    "dose": MessageLookupByLibrary.simpleMessage("جرعة"),
     "drug": MessageLookupByLibrary.simpleMessage("دواء"),
     "english": MessageLookupByLibrary.simpleMessage("الانجليزية"),
     "enterAnalysisDescription": MessageLookupByLibrary.simpleMessage(
@@ -128,6 +129,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "gender": MessageLookupByLibrary.simpleMessage("الجنس"),
     "hello": m4,
     "home": MessageLookupByLibrary.simpleMessage("رئيسية"),
+    "hours": MessageLookupByLibrary.simpleMessage("ساعات"),
     "howCanIHelpYou": MessageLookupByLibrary.simpleMessage(
       "كيف يمكنني تقديم المساعدة",
     ),
@@ -137,6 +139,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "imageUploaded": MessageLookupByLibrary.simpleMessage(
       "تم رفع الصورة بنجاح",
     ),
+    "intervalIn": MessageLookupByLibrary.simpleMessage("الفاصل الزمني"),
     "intervalInHours": MessageLookupByLibrary.simpleMessage(
       "الفاصل بين الجرعات (بالساعات):",
     ),
@@ -184,6 +187,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "otpIncomplete": MessageLookupByLibrary.simpleMessage(
       "الرجاء إدخال جميع الأرقام الأربعة لرمز التحقق",
     ),
+    "outOf": MessageLookupByLibrary.simpleMessage("من أصل"),
     "paid": MessageLookupByLibrary.simpleMessage("مدفوع"),
     "patient": MessageLookupByLibrary.simpleMessage("مريض"),
     "payAtExamination": MessageLookupByLibrary.simpleMessage(
@@ -258,6 +262,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "تم التحقق بنجاح",
     ),
     "waiting": MessageLookupByLibrary.simpleMessage("قيد الانتظار"),
+    "wasTaken": MessageLookupByLibrary.simpleMessage("تم تناولها"),
     "youWantToLogOut": MessageLookupByLibrary.simpleMessage(
       "هل انت متاكد من أنك تود القيام بتسجيل الخروج",
     ),

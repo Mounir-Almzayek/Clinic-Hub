@@ -961,6 +961,31 @@ class S {
     );
   }
 
+  /// `dose`
+  String get dose {
+    return Intl.message('dose', name: 'dose', desc: '', args: []);
+  }
+
+  /// `out of`
+  String get outOf {
+    return Intl.message('out of', name: 'outOf', desc: '', args: []);
+  }
+
+  /// `was taken`
+  String get wasTaken {
+    return Intl.message('was taken', name: 'wasTaken', desc: '', args: []);
+  }
+
+  /// `Interval in`
+  String get intervalIn {
+    return Intl.message('Interval in', name: 'intervalIn', desc: '', args: []);
+  }
+
+  /// `hours`
+  String get hours {
+    return Intl.message('hours', name: 'hours', desc: '', args: []);
+  }
+
   /// `Interval in hours:`
   String get intervalInHours {
     return Intl.message(
