@@ -174,6 +174,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "noPreviousMedicalRecord": MessageLookupByLibrary.simpleMessage(
       "لا يوجد سجلات طبية سابقة.",
     ),
+    "nonTemporary": MessageLookupByLibrary.simpleMessage("غير مؤقت"),
     "notCompleted": MessageLookupByLibrary.simpleMessage("غير مكتمل"),
     "now": MessageLookupByLibrary.simpleMessage("الآن"),
     "numberOfDoses": MessageLookupByLibrary.simpleMessage("عدد الجرعات:"),
@@ -221,6 +222,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "scanQrCode": MessageLookupByLibrary.simpleMessage("مسح رمز QR"),
     "search": MessageLookupByLibrary.simpleMessage("ابحث هنا..."),
     "selectBirthdate": MessageLookupByLibrary.simpleMessage("حدد تاريخ ميلادك"),
+    "selectDiagnosisType": MessageLookupByLibrary.simpleMessage(
+      "اختر نوع التشخيص",
+    ),
     "sendCode": MessageLookupByLibrary.simpleMessage("إرسال الرمز"),
     "sessionCost": MessageLookupByLibrary.simpleMessage("كلفة الجلسة"),
     "skipped": MessageLookupByLibrary.simpleMessage("فائت"),
@@ -232,6 +236,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "takeTheMedicine": MessageLookupByLibrary.simpleMessage("خذ الدواء "),
     "tapToScan": MessageLookupByLibrary.simpleMessage("اضغط لمسح QR المريض"),
+    "temporary": MessageLookupByLibrary.simpleMessage("مؤقت"),
     "theme": MessageLookupByLibrary.simpleMessage("النمط"),
     "time": MessageLookupByLibrary.simpleMessage("الوقت"),
     "todaySessions": MessageLookupByLibrary.simpleMessage("جلسات اليوم"),

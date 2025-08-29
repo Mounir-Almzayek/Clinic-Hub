@@ -4,6 +4,7 @@ import 'package:flutter_svg/svg.dart';
 import 'package:project1/app/styles/app_colors.dart';
 import 'package:project1/app/styles/app_text_styles.dart';
 import 'package:project1/presentation/widget/custom_text_field.dart';
+import 'package:project1/presentation/widget/custom_dropdown.dart';
 import 'package:project1/generated/l10n.dart';
 
 class DiagnosisSection extends StatefulWidget {
@@ -29,22 +30,24 @@ class DiagnosisSection extends StatefulWidget {
 
 class _DiagnosisSectionState extends State<DiagnosisSection> {
   late TextEditingController nameController;
-  late TextEditingController typeController;
   late TextEditingController descriptionController;
+  String? selectedType;
+
+  // قائمة أنواع التشخيص
+  final List<String> diagnosisTypes = ['temporary', 'non-temporary'];
 
   @override
   void initState() {
     super.initState();
     nameController = TextEditingController(text: widget.initialName);
-    typeController = TextEditingController(text: widget.initialType);
     descriptionController =
         TextEditingController(text: widget.initialDescription);
+    selectedType = widget.initialType.isNotEmpty ? widget.initialType : null;
   }
 
   @override
   void dispose() {
     nameController.dispose();
-    typeController.dispose();
     descriptionController.dispose();
     super.dispose();
   }
@@ -99,15 +102,30 @@ class _DiagnosisSectionState extends State<DiagnosisSection> {
             hintText: S.of(context).enterDiagnosisName,
             keyboardType: TextInputType.name,
             onChanged: (val) => widget.onChanged
-                ?.call(val, typeController.text, descriptionController.text),
+                ?.call(val, selectedType ?? '', descriptionController.text),
           ),
           SizedBox(height: 12.h),
-          CustomTextField(
-            controller: typeController,
-            hintText: S.of(context).enterDiagnosisType,
-            keyboardType: TextInputType.name,
-            onChanged: (val) => widget.onChanged
-                ?.call(nameController.text, val, descriptionController.text),
+          CustomDropdown<String>(
+            value: selectedType,
+            items: diagnosisTypes,
+            hintText: S.of(context).selectDiagnosisType,
+            itemText: (type) {
+              switch (type) {
+                case 'temporary':
+                  return S.of(context).temporary;
+                case 'non-temporary':
+                  return S.of(context).nonTemporary;
+                default:
+                  return type;
+              }
+            },
+            onChanged: (val) {
+              setState(() {
+                selectedType = val;
+              });
+              widget.onChanged?.call(
+                  nameController.text, val ?? '', descriptionController.text);
+            },
           ),
           SizedBox(height: 12.h),
           CustomTextField(
@@ -115,7 +133,7 @@ class _DiagnosisSectionState extends State<DiagnosisSection> {
             hintText: S.of(context).enterDiagnosisDescription,
             keyboardType: TextInputType.text,
             onChanged: (val) => widget.onChanged
-                ?.call(nameController.text, typeController.text, val),
+                ?.call(nameController.text, selectedType ?? '', val),
           ),
         ],
       ),

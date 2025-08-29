@@ -800,6 +800,31 @@ class S {
     return Intl.message('Pay Now', name: 'payNow', desc: '', args: []);
   }
 
+  /// `Temporary`
+  String get temporary {
+    return Intl.message('Temporary', name: 'temporary', desc: '', args: []);
+  }
+
+  /// `Non-Temporary`
+  String get nonTemporary {
+    return Intl.message(
+      'Non-Temporary',
+      name: 'nonTemporary',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Select diagnosis type`
+  String get selectDiagnosisType {
+    return Intl.message(
+      'Select diagnosis type',
+      name: 'selectDiagnosisType',
+      desc: '',
+      args: [],
+    );
+  }
+
   /// `Pay at Examination`
   String get payAtExamination {
     return Intl.message(

@@ -193,6 +193,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "noPreviousMedicalRecord": MessageLookupByLibrary.simpleMessage(
       "There is no previous medical record.",
     ),
+    "nonTemporary": MessageLookupByLibrary.simpleMessage("Non-Temporary"),
     "notCompleted": MessageLookupByLibrary.simpleMessage("Not Completed"),
     "now": MessageLookupByLibrary.simpleMessage("Now"),
     "numberOfDoses": MessageLookupByLibrary.simpleMessage("Number of doses:"),
@@ -248,6 +249,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "selectBirthdate": MessageLookupByLibrary.simpleMessage(
       "Select your birthdate",
     ),
+    "selectDiagnosisType": MessageLookupByLibrary.simpleMessage(
+      "Select diagnosis type",
+    ),
     "sendCode": MessageLookupByLibrary.simpleMessage("Send code"),
     "sessionCost": MessageLookupByLibrary.simpleMessage("session cost"),
     "skipped": MessageLookupByLibrary.simpleMessage("Skipped"),
@@ -263,6 +267,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "tapToScan": MessageLookupByLibrary.simpleMessage(
       "Tap to scan patient\'s QR code",
     ),
+    "temporary": MessageLookupByLibrary.simpleMessage("Temporary"),
     "theme": MessageLookupByLibrary.simpleMessage("Theme"),
     "time": MessageLookupByLibrary.simpleMessage("Time"),
     "todaySessions": MessageLookupByLibrary.simpleMessage("Today\'s Sessions"),
