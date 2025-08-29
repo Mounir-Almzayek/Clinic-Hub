@@ -41,7 +41,7 @@ class ExaminationRequest {
     };
 
     if (sessionId != null) {
-      json['appointment_id'] = sessionId;
+      json['apointment_id'] = sessionId;
     } else {
       json['patient_id'] = patientId;
     }
